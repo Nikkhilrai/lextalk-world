@@ -349,7 +349,7 @@ A recognized member of the Ethical Alliance and Compliance Community, Dr. Chatur
     },
     {
         name: "Adv. Aditya Goenka",
-        title: "President - Chief Legal & Compliance Officer",
+        title: "Legal and GRC Industry Leader",
         image: "/mumbai-2026/Mumbai_Speakers/Adv. Aditya Goenka.png",
     },
 ];

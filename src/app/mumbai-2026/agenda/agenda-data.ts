@@ -87,7 +87,7 @@ export const MUMBAI_AGENDA: AgendaDay[] = [
                     { name: "Kumudini Aggarwal", role: "General Counsel & Company Secretary (Head Legal & CS), Lendingkart Finance Ltd" },
                     { name: "Bireshwar Chatterjee", role: "Chief Compliance Officer & Head - Business Legal, Shriram Life Insurance" },
                     { name: "Debasish Roychowdhury", role: "General Counsel and Governance, Legal and Compliance Leader, Skechers South Asia Pvt Ltd" },
-                    { name: "Adv. Aditya Goenka", role: "President - Chief Legal & Compliance Officer, YES Securities (India) Ltd" },
+                    { name: "Adv. Aditya Goenka", role: "Legal and GRC Industry Leader" },
                     { name: "Sandesh Laxman Jadhav", role: "Global Data Privacy Officer, Wipro" },
                 ],
             },
