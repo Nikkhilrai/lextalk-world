@@ -247,11 +247,6 @@ Working closely with regional and global business leadership, Vipul focuses on t
         image: "https://res.cloudinary.com/djagw0s4d/image/upload/v1792664141/lextalk/mumbai-speakers/florra-k-das.png",
     },
     {
-        name: "Anubhav Kapoor",
-        title: "General Counsel & Senior Vice President (COSA), Samvardhana Motherson Group",
-        image: "https://res.cloudinary.com/djagw0s4d/image/upload/v1792664142/lextalk/mumbai-speakers/anubhav-kapoor.png",
-    },
-    {
         name: "Debasish Roychowdhury",
         title: "General Counsel and Governance, Legal and Compliance leader",
         image: "https://res.cloudinary.com/djagw0s4d/image/upload/v1793095663/lextalk/mumbai-speakers/debasish-roychowdhury.png",
@@ -306,11 +301,6 @@ A recognized member of the Ethical Alliance and Compliance Community, Dr. Chatur
         name: "Pradyumna Vengurlekar",
         title: "Global General Counsel, Knack RCM",
         image: "https://res.cloudinary.com/djagw0s4d/image/upload/v1793610235/lextalk/mumbai-speakers/pradyumna-vengurlekar.png",
-    },
-    {
-        name: "Saikat Sarkar",
-        title: "Group Chief Legal Officer and General Counsel, TAFE - Tractors & Farm Equipment Ltd",
-        image: "https://res.cloudinary.com/djagw0s4d/image/upload/v1793946899/lextalk/mumbai-speakers/saikat-sarkar.png",
     },
     {
         name: "Subramanyam Yadav Daraboina",

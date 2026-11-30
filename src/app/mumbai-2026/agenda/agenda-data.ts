@@ -170,7 +170,6 @@ export const MUMBAI_AGENDA: AgendaDay[] = [
                     { name: "Dr. Priti Dahotre", role: "Head Legal (SSS Vertical), Writer Business Services Pvt Ltd" },
                     { name: "Neha Shah", role: "Senior Group Legal Counsel, Ericsson India Pvt Ltd" },
                     { name: "Vijayalakshmy Malkani", role: "AVP - Head Trademarks India Business, Emerging Markets & Japan, Sun Pharmaceuticals" },
-                    { name: "Saikat Sarkar", role: "Group Chief Legal Officer and General Counsel, TAFE - Tractors & Farm Equipment Ltd" },
                     { name: "Suvajit Chakraborty", role: "Associate General Counsel & Regional Director - Legal & Compliance, Revvity" },
                 ],
             },
@@ -196,7 +195,6 @@ export const MUMBAI_AGENDA: AgendaDay[] = [
                     { name: "Vipul Dhingra", role: "Lead Counsel - India, Greater Thailand and Australia, Weatherford" },
                     { name: "Sachin Mishra", role: "General Counsel & Company Secretary, Compliance Officer, Tata Consulting Engineers" },
                     { name: "Shilpi Jaiswal", role: "Vice President Legal, M&G" },
-                    { name: "Anubhav Kapoor", role: "General Counsel & Senior Vice President (COSA), Samvardhana Motherson Group" },
                 ],
             },
             {
