@@ -174,16 +174,10 @@ In her 2 decades plus of extensive experience in financial services, risk manage
         badge: "Featured Speaker",
     },
     {
-        name: "Attreyi Mukherjee",
-        title: "VP & Legal Head (EV Business), Mahindra Group",
-        image: "/mumbai-2026/Mumbai_Speakers/Attreyi Mukherjee.png",
-        bio: `Qualified to practice in India and in England & Wales, Attreyi is a senior legal professional in leadership role with rich experience of business partnering as well as complex transactional matters including domestic and cross-border M&As, JVs and Technology Licensing deals.
-
-With a focus on time-bound and successful outcomes, has advised businesses in diverse sectors including Automotive, Aviation, Aerospace Manufacturing, E-commerce, EdTech, Digital Health, Fintech, Lifesciences, Management Services and Consumer Products.
-
-Attreyi is the Chairperson of the Legal Affairs and IPR Committee of the Bombay Chamber of Commerce and Industry and is involved in designing and speaking at seminars on diverse topics. She also speaks at various forums including domestic and international seminars and chambers of commerce, on topical issues like Tech Laws, Data Privacy, Corporate Governance, AI, Ethics, ABAC and DEI.
-
-Attreyi has co-authored successive editions of the top selling book on POSH - Handbook on the Law on Sexual Harassment at Workplace - published by Thomson Reuters (2015 and 2019).`,
+        name: "Ramu S",
+        title: "General Counsel and Head - Legal & Recovery, Karur Vysya Bank (KVB)",
+        image: "/mumbai-2026/Mumbai_Speakers/Ramu S..png",
+        bio: `Successfully transitioned from Head HR Legal to one of the youngest General Counsels in the industry to Head Legal & Recovery and designated Senior Management Personnel now. Specialising in all legal and recovery aspects of a scheduled commercial bank with an added flair for RBI regulatory compliance, Board Executive level engagement, Leadership Management, NPA Recovery, Industrial Relations, Employee Relations / Engagement, Policy formulation and Execution, Statutory liaisoning etc for the past 16 years. Youngest Senior Management Personnel (SMP) in the Bank.`,
     },
     {
         name: "Agnipushp Singh",

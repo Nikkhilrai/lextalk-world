@@ -150,7 +150,7 @@ export const MUMBAI_AGENDA: AgendaDay[] = [
                 speakers: [
                     { name: "Lakshmi S Nayak", role: "Sr. Director, Head of Legal & Compliance, Yield Engineering Systems" },
                     { name: "Karthik Narayanadoss", role: "Head Legal, Montra Electric" },
-                    { name: "Attreyi Mukherjee", role: "VP & Legal Head (EV Business), Mahindra Group" },
+                    { name: "Ramu S", role: "General Counsel and Head - Legal & Recovery, Karur Vysya Bank (KVB)" },
                     { name: "Dr. Richa Pathak Purohit", role: "Senior Advisor to Government of Maharashtra, RP Legal" },
                 ],
             },
