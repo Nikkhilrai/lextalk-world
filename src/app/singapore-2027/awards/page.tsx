@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Trophy, Plus, Minus, Check, Loader2 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { SG_IN_HOUSE_GROUPS } from "@/lib/nominations/events";
 
 const PROGRAM = "LexTalk World Singapore 2027 — The Medal of Excellence";
 
@@ -143,7 +144,10 @@ const faqItems = [
     { q: "How are conflicts of interest handled?", a: "Reviewers declare conflicts and do not assess related entries. The conflict and recusal record is maintained by the awards administrator." },
 ];
 
-const categoryOptions = categoryGroups.flatMap((g) => g.items.map((i) => i.title));
+const categoryOptions = [
+    ...categoryGroups.flatMap((g) => g.items.map((i) => i.title)),
+    ...SG_IN_HOUSE_GROUPS.flatMap((g) => g.options),
+];
 
 // ===================== Small building blocks =====================
 
@@ -490,9 +494,9 @@ export default function SingaporeAwardsPage() {
             <section id="categories" className="py-20 md:py-28 bg-white">
                 <div className="container mx-auto px-4">
                     <div className="max-w-2xl mb-12">
-                        <SectionEyebrow>30 Categories</SectionEyebrow>
+                        <SectionEyebrow>{categoryOptions.length} Categories</SectionEyebrow>
                         <h2 className="font-serif text-2xl md:text-4xl font-bold text-slate-900 leading-tight mb-5">
-                            A focused portfolio across <span className="text-amber-600">five recognition streams</span>
+                            A focused portfolio across <span className="text-amber-600">six recognition streams</span>
                         </h2>
                         <p className="text-slate-600 leading-relaxed">
                             Nominate in the category that best represents the achievement. A second category may be considered only where the evidence is materially different. Categories may be withheld where the evaluation standard is not met.
@@ -521,6 +525,34 @@ export default function SingaporeAwardsPage() {
                                 </div>
                             </div>
                         ))}
+                    </div>
+
+                    {/* In-House Counsel awards */}
+                    <div className="max-w-3xl mt-20">
+                        <div className="max-w-2xl mb-10">
+                            <h3 className="font-serif text-xl md:text-3xl font-bold text-slate-900 leading-tight mb-4">
+                                In-House Counsel <span className="text-amber-600">Awards</span>
+                            </h3>
+                            <p className="text-slate-600 leading-relaxed">
+                                Recognition for General Counsel, in-house lawyers and corporate legal teams, across career stages, legal functions, technology, privacy and business impact.
+                            </p>
+                        </div>
+                        <div className="space-y-12">
+                            {SG_IN_HOUSE_GROUPS.map((group) => (
+                                <div key={group.group}>
+                                    <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-amber-600 mb-2">{group.group}</h4>
+                                    <p className="text-sm text-slate-500 mb-4">{group.intro}</p>
+                                    <ul className="grid sm:grid-cols-2 gap-2.5">
+                                        {group.options.map((title) => (
+                                            <li key={title} className="flex items-start gap-2.5 rounded-lg border border-slate-200 bg-slate-50/60 px-4 py-3 text-sm font-medium text-slate-800">
+                                                <Trophy className="w-4 h-4 mt-0.5 shrink-0 text-amber-600" />
+                                                {title}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            ))}
+                        </div>
                     </div>
                 </div>
             </section>

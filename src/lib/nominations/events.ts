@@ -112,11 +112,85 @@ export const MUMBAI_EVENT = build({
 /* Categories from /singapore-2027/awards; questions as on Mumbai     */
 /* ------------------------------------------------------------------ */
 
+/**
+ * In-House Counsel awards — six groups, shared by the nomination form and the
+ * /singapore-2027/awards page so the two always list the same categories.
+ */
+export const SG_IN_HOUSE_GROUPS: (CategoryGroup & { intro: string })[] = [
+    {
+        group: "In-House Counsel – Career & Leadership",
+        intro: "Recognition levels across an in-house career, from rising talent to lifetime achievement.",
+        options: [
+            "Rising In-House Counsel of the Year", "Emerging In-House Counsel of the Year",
+            "Inspiring In-House Counsel of the Year", "Leading In-House Counsel of the Year",
+            "Next Generation In-House Legal Leader", "Outstanding In-House Counsel of the Year",
+            "Strategic In-House Counsel of the Year", "Visionary General Counsel of the Year",
+            "Transformational Legal Leader of the Year", "Lifetime Achievement in In-House Legal Leadership",
+        ],
+    },
+    {
+        group: "In-House Counsel – Key Functional",
+        intro: "For professionals working across the core legal functions of an in-house team.",
+        options: [
+            "Excellence in Legal Strategy & Business Partnership", "Excellence in Corporate Governance",
+            "Excellence in Commercial & Corporate Legal Advisory", "Excellence in Contract Lifecycle Management",
+            "Excellence in Regulatory Affairs & Legal Compliance", "Excellence in Dispute Resolution Management",
+            "Excellence in Mergers & Acquisitions Legal Advisory", "Excellence in Employment & Labour Law",
+            "Excellence in Competition & Antitrust Law", "Excellence in Corporate Litigation Management",
+            "Excellence in In-House Legal Operations", "Excellence in Legal Risk Management",
+        ],
+    },
+    {
+        group: "In-House Counsel – Technology, AI & Innovation",
+        intro: "For in-house lawyers and teams leading AI adoption, LegalTech and digital transformation.",
+        options: [
+            "AI Innovation in In-House Legal Practice Award", "Legal Technology Leadership Award",
+            "Digital Transformation in Legal Departments Award", "Excellence in AI Governance & Responsible Adoption",
+            "Excellence in Legal Process Automation", "Innovation in Contract Technology Award",
+            "Excellence in Legal Analytics & Intelligence", "Innovative In-House Legal Team Award",
+            "Digital Legal Strategy Leadership Award",
+        ],
+    },
+    {
+        group: "In-House Counsel – Privacy, Data & Cybersecurity",
+        intro: "For General Counsel, Chief Privacy Officers, DPOs and legal professionals handling technology-related regulatory matters.",
+        options: [
+            "Privacy Leadership in In-House Legal Practice Award", "Excellence in Data Protection & Privacy Compliance",
+            "Excellence in Cyber Law & Digital Risk Advisory", "Excellence in Data Governance & Regulatory Strategy",
+            "Excellence in Cross-Border Data Protection", "Excellence in Digital Trust & Compliance",
+            "Excellence in Cybersecurity Legal Advisory", "Excellence in Technology Contracts & Data Protection",
+        ],
+    },
+    {
+        group: "In-House Counsel – Business & Strategic Impact",
+        intro: "For lawyers who contribute beyond traditional legal advisory responsibilities.",
+        options: [
+            "Business Partner of the Year – In-House Legal", "Excellence in Strategic Business Advisory",
+            "Excellence in Legal Cost Optimisation", "Excellence in Enterprise Risk & Legal Strategy",
+            "Excellence in Cross-Border Legal Advisory", "Excellence in Corporate Restructuring & Transactions",
+            "Excellence in Business-Aligned Legal Strategy", "Excellence in Legal Department Transformation",
+            "Outstanding Contribution to Business Growth", "Excellence in Legal & Commercial Negotiations",
+        ],
+    },
+    {
+        group: "In-House Counsel – Special Recognition",
+        intro: "Recognition for in-house professionals across industries and experience levels.",
+        options: [
+            "Women in In-House Legal Leadership Award", "Young In-House Legal Professional of the Year",
+            "In-House Legal Mentor of the Year", "General Counsel of the Year", "Deputy General Counsel of the Year",
+            "Head of Legal Department of the Year", "Corporate Counsel of the Year", "In-House Legal Team of the Year",
+            "Regional General Counsel of the Year", "Global General Counsel of the Year",
+            "Outstanding Contribution to the Legal Profession", "Excellence in Legal Team Development",
+        ],
+    },
+];
+
 const SG_CATEGORY_GROUPS: CategoryGroup[] = [
     {
         group: "Individual Categories",
         options: ["Lawyer in a Law Firm"],
     },
+    ...SG_IN_HOUSE_GROUPS,
     {
         group: "AI & Responsible Innovation",
         options: [
