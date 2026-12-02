@@ -29,6 +29,67 @@ const whoCanParticipate = [
     { title: "Individual leaders", text: "General counsel, risk and compliance leaders, CISOs, privacy officers, data and AI leaders, founders and managing partners with a proven record of impact." },
 ];
 
+interface CategoryItem { title: string; type: string; desc: string; }
+interface CategoryGroup { group: string; items: CategoryItem[]; }
+
+const categoryGroups: CategoryGroup[] = [
+    {
+        group: "AI & Responsible Innovation",
+        items: [
+            { title: "AI Leadership Award", type: "Individual", desc: "For a senior leader who sets a clear AI strategy and mobilises functions, investment and governance around it. Evidence: strategy, scale metrics, outcomes and references." },
+            { title: "Enterprise AI Transformation Award", type: "Organisation / team", desc: "For AI deployed across material workflows with adoption, governance and measurable change. Evidence: baseline-to-current KPIs, deployment map and risk controls." },
+            { title: "Applied AI Innovation Award", type: "Organisation / product team", desc: "For a material AI solution in live use, with a novel approach and verified adoption or results." },
+            { title: "Responsible AI Excellence Award", type: "Organisation / team", desc: "For accountability, fairness, transparency, human oversight and lifecycle assurance in practice." },
+            { title: "AI Governance Excellence Award", type: "Organisation / team", desc: "For a formal AI governance framework: ownership, inventory, classification, approvals, monitoring and escalation." },
+            { title: "Agentic AI Implementation Award", type: "Organisation / product team", desc: "For live deployment of AI agents with defined autonomy boundaries, human oversight, testing, security and business value." },
+            { title: "AI Business Impact Award", type: "Organisation / team", desc: "For quantified gains in revenue, cost, decision quality, speed, resilience or customer outcomes." },
+        ],
+    },
+    {
+        group: "Legal Innovation",
+        items: [
+            { title: "Legal Technology Innovation Award", type: "Organisation / product team", desc: "For meaningful improvement to legal delivery, matter work, research, workflow or access to legal services." },
+            { title: "AI, Technology & Legal Leadership Award", type: "Individual", desc: "For a senior legal leader guiding AI, technology or digital-risk decisions with strategic counsel and governance influence." },
+            { title: "AI Regulation & Compliance Excellence Award", type: "Organisation / team", desc: "For translating regulatory change into usable controls, policy and assurance." },
+            { title: "Legal Operations Excellence Award", type: "Organisation / team", desc: "For measurable workflow, contracting, matter-management or sourcing improvement." },
+            { title: "AI Contracting & Legal Risk Excellence Award", type: "Organisation / team", desc: "For practical management of data, IP, liability, procurement, model-use and third-party terms in AI contracting." },
+            { title: "Technology, Privacy & Cyber Law Excellence Award", type: "Individual / team", desc: "For depth of applied legal work across technology, privacy and cyber, including complexity managed and impact delivered." },
+        ],
+    },
+    {
+        group: "Privacy, Data & Trust",
+        items: [
+            { title: "Privacy Leadership Award", type: "Individual", desc: "For a strategic privacy programme, leadership, culture-building and measurable organisational change." },
+            { title: "AI Privacy Excellence Award", type: "Organisation / team", desc: "For managing personal data through the AI lifecycle: assessments, lawful use, minimisation, transparency and safeguards." },
+            { title: "Data Governance Excellence Award", type: "Organisation / team", desc: "For data ownership, quality, lineage, access, accountability and trustworthy use." },
+            { title: "Privacy-by-Design Excellence Award", type: "Organisation / product team", desc: "For early integration of privacy requirements into design, testing and release management." },
+            { title: "Digital Trust Excellence Award", type: "Organisation / team", desc: "For strengthening trust across digital experiences through transparency, security, privacy, reliability and accountability." },
+        ],
+    },
+    {
+        group: "Cyber, Risk & Compliance",
+        items: [
+            { title: "Cybersecurity Leadership Award", type: "Individual", desc: "For security leadership, resilience, workforce influence and risk reduction." },
+            { title: "AI Security Excellence Award", type: "Organisation / team", desc: "For protecting AI systems, models, data and AI-enabled workflows through threat modelling, controls, testing and response." },
+            { title: "Cyber Risk Management Excellence Award", type: "Organisation / team", desc: "For risk identification, prioritisation, control testing, reporting and recovery readiness at enterprise level." },
+            { title: "Enterprise Risk Management Excellence Award", type: "Organisation / team", desc: "For integrating technology and digital risks into overall risk governance, appetite and decision-making." },
+            { title: "GRC Transformation Award", type: "Organisation / team", desc: "For modernising governance, risk and compliance processes or technology with better visibility and efficiency." },
+            { title: "Third-Party Risk Management Excellence Award", type: "Organisation / team", desc: "For risk-tiering, due diligence, monitoring, remediation and executive oversight of vendor and ecosystem risk." },
+            { title: "AI Compliance & Controls Excellence Award", type: "Organisation / team", desc: "For operational controls, monitoring, documentation, auditability and issue management for AI use." },
+        ],
+    },
+    {
+        group: "Leadership & Cross-Functional Impact",
+        items: [
+            { title: "Digital Transformation Leadership Award", type: "Individual", desc: "For strategic vision, execution, adoption and sustainable business outcomes in technology-driven change." },
+            { title: "Chief Data & AI Leadership Award", type: "Individual", desc: "For enterprise accountability across data and AI strategy, responsible deployment, talent and measurable impact." },
+            { title: "AI Risk Leadership Award", type: "Individual", desc: "For risk framing, controls, stakeholder influence and practical governance of AI-specific risk." },
+            { title: "Emerging AI & Digital Trust Leader Award", type: "Individual", desc: "For demonstrable leadership, innovation, contribution and a credible upward trajectory, normally under 40 or with under ten years in the field." },
+            { title: "Enterprise Digital Trust Initiative Award", type: "Cross-functional team", desc: "For a joint initiative across two or more functions with executive sponsorship, adoption and a measurable trust outcome." },
+        ],
+    },
+];
+
 const eligibilityRows = [
     { area: "Eligibility period", standard: "Achievement, deployment, leadership or material outcome active between 1 January 2025 and 31 December 2026." },
     { area: "Geography", standard: "Singapore-based organisations and individuals, plus APAC entrants with a material Singapore or regional deployment, client base, team, leadership remit or impact." },
@@ -83,7 +144,10 @@ const faqItems = [
     { q: "How are conflicts of interest handled?", a: "Reviewers declare conflicts and do not assess related entries. The conflict and recusal record is maintained by the awards administrator." },
 ];
 
-const categoryOptions = SG_IN_HOUSE_GROUPS.flatMap((g) => g.options);
+const categoryOptions = [
+    ...categoryGroups.flatMap((g) => g.items.map((i) => i.title)),
+    ...SG_IN_HOUSE_GROUPS.flatMap((g) => g.options),
+];
 
 // ===================== Small building blocks =====================
 
@@ -120,6 +184,7 @@ function Accordion({ summary, badge, children, open, onToggle }: { summary: stri
 // ===================== Page =====================
 
 export default function SingaporeAwardsPage() {
+    const [openCategory, setOpenCategory] = useState<string | null>(null);
     const [openFaq, setOpenFaq] = useState<number | null>(null);
 
     // Form state
@@ -431,14 +496,47 @@ export default function SingaporeAwardsPage() {
                     <div className="max-w-2xl mb-12">
                         <SectionEyebrow>{categoryOptions.length} Categories</SectionEyebrow>
                         <h2 className="font-serif text-2xl md:text-4xl font-bold text-slate-900 leading-tight mb-5">
-                            In-House Counsel awards across <span className="text-amber-600">six recognition streams</span>
+                            A focused portfolio across <span className="text-amber-600">six recognition streams</span>
                         </h2>
                         <p className="text-slate-600 leading-relaxed">
                             Nominate in the category that best represents the achievement. A second category may be considered only where the evidence is materially different. Categories may be withheld where the evaluation standard is not met.
                         </p>
                     </div>
 
-                    <div className="max-w-3xl">
+                    <div className="space-y-12 max-w-3xl">
+                        {categoryGroups.map((group) => (
+                            <div key={group.group}>
+                                <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-amber-600 mb-4">{group.group}</h3>
+                                <div className="space-y-2.5">
+                                    {group.items.map((item) => {
+                                        const key = `${group.group}__${item.title}`;
+                                        return (
+                                            <Accordion
+                                                key={key}
+                                                summary={item.title}
+                                                badge={item.type}
+                                                open={openCategory === key}
+                                                onToggle={() => setOpenCategory(openCategory === key ? null : key)}
+                                            >
+                                                {item.desc}
+                                            </Accordion>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+
+                    {/* In-House Counsel awards */}
+                    <div className="max-w-3xl mt-20">
+                        <div className="max-w-2xl mb-10">
+                            <h3 className="font-serif text-xl md:text-3xl font-bold text-slate-900 leading-tight mb-4">
+                                In-House Counsel <span className="text-amber-600">Awards</span>
+                            </h3>
+                            <p className="text-slate-600 leading-relaxed">
+                                Recognition for General Counsel, in-house lawyers and corporate legal teams, across career stages, legal functions, technology, privacy and business impact.
+                            </p>
+                        </div>
                         <div className="space-y-12">
                             {SG_IN_HOUSE_GROUPS.map((group) => (
                                 <div key={group.group}>

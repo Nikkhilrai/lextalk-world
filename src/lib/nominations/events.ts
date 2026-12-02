@@ -109,7 +109,7 @@ export const MUMBAI_EVENT = build({
 
 /* ------------------------------------------------------------------ */
 /* Singapore 2027 — The Medal of Excellence                            */
-/* In-House Counsel categories; questions as on Mumbai                */
+/* Categories from /singapore-2027/awards; questions as on Mumbai     */
 /* ------------------------------------------------------------------ */
 
 /**
@@ -185,8 +185,52 @@ export const SG_IN_HOUSE_GROUPS: (CategoryGroup & { intro: string })[] = [
     },
 ];
 
-// Only the In-House Counsel awards are open for Singapore 2027.
-const SG_CATEGORY_GROUPS: CategoryGroup[] = SG_IN_HOUSE_GROUPS;
+const SG_CATEGORY_GROUPS: CategoryGroup[] = [
+    {
+        group: "Individual Categories",
+        options: ["Lawyer in a Law Firm"],
+    },
+    {
+        group: "AI & Responsible Innovation",
+        options: [
+            "AI Leadership Award", "Enterprise AI Transformation Award", "Applied AI Innovation Award",
+            "Responsible AI Excellence Award", "AI Governance Excellence Award", "Agentic AI Implementation Award",
+            "AI Business Impact Award",
+        ],
+    },
+    {
+        group: "Legal Innovation",
+        options: [
+            "Legal Technology Innovation Award", "AI, Technology & Legal Leadership Award",
+            "AI Regulation & Compliance Excellence Award", "Legal Operations Excellence Award",
+            "AI Contracting & Legal Risk Excellence Award", "Technology, Privacy & Cyber Law Excellence Award",
+        ],
+    },
+    {
+        group: "Privacy, Data & Trust",
+        options: [
+            "Privacy Leadership Award", "AI Privacy Excellence Award", "Data Governance Excellence Award",
+            "Privacy-by-Design Excellence Award", "Digital Trust Excellence Award",
+        ],
+    },
+    {
+        group: "Cyber, Risk & Compliance",
+        options: [
+            "Cybersecurity Leadership Award", "AI Security Excellence Award", "Cyber Risk Management Excellence Award",
+            "Enterprise Risk Management Excellence Award", "GRC Transformation Award",
+            "Third-Party Risk Management Excellence Award", "AI Compliance & Controls Excellence Award",
+        ],
+    },
+    {
+        group: "Leadership & Cross-Functional Impact",
+        options: [
+            "Digital Transformation Leadership Award", "Chief Data & AI Leadership Award", "AI Risk Leadership Award",
+            "Emerging AI & Digital Trust Leader Award", "Enterprise Digital Trust Initiative Award",
+        ],
+    },
+    // New In-House Counsel awards, listed after the original categories.
+    ...SG_IN_HOUSE_GROUPS,
+];
 
 // Mumbai's roles plus the leaders the Singapore programme is aimed at, kept
 // before "None of the above" (which hides the category question).
