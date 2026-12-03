@@ -23,12 +23,12 @@ export function EventsList() {
             link: "/mumbai-2026",
             agendaLink: "/mumbai-2026/agenda",
             publishedAgenda: true,
-            stats: { delegates: "400+", delegatesLabel: "Legal Professionals", type: "Conference", duration: "1 Day" },
+            stats: { delegates: "250+", delegatesLabel: "Legal Professionals", type: "Conference", duration: "1 Day" },
             highlights: [
-                "400+ Legal Professionals",
-                "60+ Renowned Speakers",
-                "50+ Awardees",
-                "20+ Exhibitors"
+                "250+ Legal Professionals",
+                "50+ Speakers",
+                "10+ Awardees",
+                "10+ Exhibitors"
             ]
         },
         {
