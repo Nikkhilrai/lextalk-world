@@ -31,9 +31,9 @@ const BENEFITS = [
 ];
 
 const STATS = [
-    { value: "400+", label: "Legal Professionals" },
-    { value: "60+", label: "Renowned Speakers" },
-    { value: "20+", label: "Exhibitors" },
+    { value: "250+", label: "Legal Professionals" },
+    { value: "50+", label: "Speakers" },
+    { value: "10+", label: "Exhibitors" },
 ];
 
 interface FormData {

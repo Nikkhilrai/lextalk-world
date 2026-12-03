@@ -5,10 +5,10 @@ import { Users, Mic, Award, Building } from "lucide-react";
 import { motion } from "framer-motion";
 
 const highlights = [
-    { icon: Users, number: "400+", label: "Legal Professionals" },
-    { icon: Mic, number: "60+", label: "Renowned Speakers" },
-    { icon: Award, number: "50+", label: "Awardees" },
-    { icon: Building, number: "20+", label: "Exhibitors" },
+    { icon: Users, number: "250+", label: "Legal Professionals" },
+    { icon: Mic, number: "50+", label: "Speakers" },
+    { icon: Award, number: "10+", label: "Awardees" },
+    { icon: Building, number: "10+", label: "Exhibitors" },
 ];
 
 function AnimatedCounter({ target, suffix, duration = 2000 }: { target: number; suffix: string; duration?: number }) {
