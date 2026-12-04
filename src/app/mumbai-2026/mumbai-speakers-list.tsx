@@ -91,10 +91,18 @@ His career highlights include spearheading enterprise-wide governance, complianc
 He is a Fellow Member (FCS) of the Institute of Company Secretaries of India, and holds an LLB and a B.Com from Delhi University. His expertise spans corporate governance and regulatory strategy, legal risk management and compliance leadership, ESG and sustainability integration, litigation, M&A and corporate advisory, and stakeholder engagement and ethical leadership.`,
     },
     {
-        name: "Renuka L. Chaudhari",
-        title: "Senior Director, Legal/Commercial Contracts, Automation Anywhere",
-        image: "https://res.cloudinary.com/djagw0s4d/image/upload/v1789650259/lextalk/mumbai-speakers/renuka-l-chaudhari.png",
-        bio: `Legal professional with 18+ years of experience across industries. Senior Director, Legal & Commercial Contracting (IMEA and APJ) at Automation Anywhere, where she progressed from Director in the same function. Earlier in-house roles include General Manager – Associate Counsel at Cummins India and positions at Zensar Technologies. PG Diploma in Law of International Trade, Holborn College, London.`,
+        name: "Sweta Sharma",
+        title: "Director Legal, Flipkart Internet Private Limited",
+        image: "/mumbai-2026/Mumbai_Speakers/Sweta Sharma.png",
+        bio: `Experienced legal professional with a demonstrated history of working in the legal services industry, with an LL.B, LL.M (Business Law) and a Diploma in Labour & Employment Laws from XLRI.
+
+Started career as a practising advocate at the High Court, Calcutta, and then joined corporate legal. In 19+ years of experience, worked as a practising advocate at the Calcutta High Court and with leading companies such as HDFC Life Insurance Company, Tata AIA Life Insurance Company and C K Birla Hospitals as their Group Head Legal / General Counsel. Currently Director Legal at Flipkart Internet Private Limited.
+
+Rich experience in Labour and Employment Laws, Litigation Management, Contract Management and Compliance Management. In a leadership position, advises top management on legal and compliance issues and risk.
+
+Regularly speaks on contemporary legal and compliance issues such as Labour and Employment Laws, POSH, Medico-Legal, Diversity and Inclusion, Leadership and Women's Rights. Guest Speaker at IIM Sambalpur and IIT Roorkee.
+
+Represented India in Japan at the South Asian Youth Conference hosted by the Ministry of Foreign Affairs, Japan. Two-time winner of the Youth Parliament Competition organised by the Government of West Bengal, and winner of several national-level prizes in debate, youth parliament and moot courts.`,
     },
     {
         name: "Vishal Lohire",
