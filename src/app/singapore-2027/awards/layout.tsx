@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { SINGAPORE_2027_VENUE } from "@/lib/singapore-2027";
 
 const TITLE = "The Medal of Excellence 2027 | LexTalk World Singapore";
 const DESCRIPTION =
-    "An evidence-led recognition programme for leaders and organisations advancing responsible AI, legal innovation, governance, cybersecurity and digital trust across Singapore and APAC. Presented at LexTalk World Singapore, 4 February 2027.";
+    `The Medal of Excellence recognises leaders in responsible AI, law and digital trust on 4 February 2027 at ${SINGAPORE_2027_VENUE}.`;
 const IMAGE = { url: "/og/singapore-2027.jpg", width: 1200, height: 630, alt: "LexTalk World Singapore 2027 — The Medal of Excellence" };
 
 export const metadata: Metadata = {

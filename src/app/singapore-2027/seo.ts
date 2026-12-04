@@ -1,12 +1,12 @@
 // Shared SEO text for the Singapore 2027 pages (used by layout.tsx metadata and the
 // Event structured data rendered in page.tsx).
 import { SINGAPORE_CURRENCY, SINGAPORE_PASS_PRICES } from "@/lib/singapore-pass-prices";
-import { SINGAPORE_2027_VENUE_NAME, SINGAPORE_2027_VENUE_STREET } from "@/lib/singapore-2027";
+import { SINGAPORE_2027_VENUE, SINGAPORE_2027_VENUE_NAME, SINGAPORE_2027_VENUE_STREET } from "@/lib/singapore-2027";
 
 export const SG_URL = "https://lextalkworld.in/singapore-2027";
 export const SG_TITLE = "LexTalk World APAC Singapore 2027 | AI, Law, Risk & Digital Trust Conference | 4 Feb 2027";
 export const SG_DESCRIPTION =
-    "LexTalk World APAC Singapore 2027 — the AI, Law, Risk & Digital Trust Conference & Exhibition on 4 February 2027 in Singapore. Senior leaders in legal, AI governance, cybersecurity, privacy, risk and compliance meet to govern enterprise AI. Includes the Legal Honor Global Awards.";
+    `LexTalk World APAC Singapore 2027 takes place on 4 February at ${SINGAPORE_2027_VENUE}. Explore AI governance, law, risk and digital trust.`;
 export const SG_IMAGE = { url: "/og/singapore-2027.jpg", width: 1200, height: 630, alt: "LexTalk World APAC Singapore 2027 — 4 February 2027" };
 
 const PASS_NAMES: Record<string, string> = {

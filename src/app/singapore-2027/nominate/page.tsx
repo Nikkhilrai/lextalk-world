@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { NominationFooter } from "@/components/award-nominations/NominationFooter";
 import { AwardNominationForm } from "@/components/award-nominations/AwardNominationForm";
 import { LegalHonorTerms } from "@/components/award-nominations/LegalHonorTerms";
+import { SINGAPORE_2027_VENUE } from "@/lib/singapore-2027";
 
 const TITLE = "Nominate — The Medal of Excellence 2027 | LexTalk World Singapore";
-const DESCRIPTION = "Submit a nomination for The Medal of Excellence at LexTalk World Singapore, 4 February 2027 — recognising responsible AI, legal innovation, governance, cybersecurity and digital trust across Singapore and APAC.";
+const DESCRIPTION = `Submit a nomination for The Medal of Excellence, presented at LexTalk World on 4 February 2027 at ${SINGAPORE_2027_VENUE}.`;
 
 export const metadata: Metadata = {
     title: { absolute: TITLE },

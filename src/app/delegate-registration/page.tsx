@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { SINGAPORE_2027_VENUE } from "@/lib/singapore-2027";
 import {
     Calendar,
     MapPin,
@@ -138,6 +139,7 @@ const EVENTS = [
         id: "singapore",
         city: "Singapore",
         country: "Singapore",
+        venue: SINGAPORE_2027_VENUE,
         year: "2027",
         tagline: "AI, Law, Risk & Digital Trust Conference & Exhibition",
         date: "February 4, 2027",
@@ -262,7 +264,7 @@ function EventCard({
                             {
                                 icon: MapPin,
                                 label: "Location",
-                                value: `${event.city}, ${event.country}`,
+                                value: event.venue ?? `${event.city}, ${event.country}`,
                             },
                             {
                                 icon: Users,

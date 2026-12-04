@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
+import { SINGAPORE_2027_VENUE } from "@/lib/singapore-2027";
+
+const TITLE = "Upcoming Legal Conferences & Summits | LexTalk World";
+const DESCRIPTION = `Explore LexTalk World's upcoming legal conferences, including APAC Singapore on 4 February 2027 at ${SINGAPORE_2027_VENUE}.`;
 
 export const metadata: Metadata = {
-    title: "Upcoming Legal Conferences & Summits | LexTalk World",
-    description: "Discover premier global legal conferences. Join top legal minds in Dubai, Mumbai and Singapore for unparalleled networking and legal innovation.",
+    title: TITLE,
+    description: DESCRIPTION,
     keywords: [
         "Upcoming Legal Conferences",
         "Legal Tech Events 2026",
@@ -12,9 +16,15 @@ export const metadata: Metadata = {
         "LexTalk World Conferences",
     ],
     openGraph: {
-        title: "Upcoming Legal Conferences & Summits | LexTalk World",
-        description: "Join the world's leading legal professionals at our flagship conferences. Connect, learn, and shape the future of law.",
+        title: TITLE,
+        description: DESCRIPTION,
         url: "https://lextalkworld.in/conferences",
+    },
+    twitter: {
+        card: "summary_large_image",
+        title: TITLE,
+        description: DESCRIPTION,
+        images: ["/og/default.jpg"],
     },
 };
 

@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     twitter: {
         card: "summary_large_image",
         title: "LexTalk World APAC Singapore 2027 | 4 February 2027",
-        description: "The AI, Law, Risk & Digital Trust Conference & Exhibition — governing enterprise AI. Singapore, 4 February 2027.",
+        description: DESCRIPTION,
         images: [IMAGE.url],
     },
 };

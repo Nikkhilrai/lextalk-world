@@ -7,7 +7,7 @@ import { SINGAPORE_2027_VENUE } from "@/lib/singapore-2027";
 // Kept out of search results since it's shared individually via LinkedIn/email.
 export const metadata = {
     title: "Delegate Registration & Consent | LexTalk World APAC Singapore 2027",
-    description: "Private delegate registration and consent form for LexTalk World APAC Singapore 2027.",
+    description: `Private delegate registration for LexTalk World APAC Singapore 2027 at ${SINGAPORE_2027_VENUE}.`,
     robots: { index: false, follow: false },
 };
 
