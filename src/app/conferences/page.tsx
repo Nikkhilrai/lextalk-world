@@ -10,6 +10,7 @@ import {
     Globe, Award, Mic, BookOpen, Sparkles, Star
 } from "lucide-react";
 import { PastConferencesSection } from "@/components/PastConferencesSection";
+import { SINGAPORE_2027_VENUE } from "@/lib/singapore-2027";
 
 const upcomingConferences = [
     {
@@ -48,7 +49,7 @@ const upcomingConferences = [
         country: "Singapore",
         region: "Asia Pacific",
         date: "4 February 2027",
-        venue: "Singapore",
+        venue: SINGAPORE_2027_VENUE,
         tagline: "AI, Law, Risk & Digital Trust Conference & Exhibition 2027",
         duration: "1 Day",
         image: "https://images.unsplash.com/photo-1774075884764-be7319c06e08?q=80&w=1200&auto=format&fit=crop",

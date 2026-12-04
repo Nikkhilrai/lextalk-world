@@ -9,6 +9,7 @@ import {
     User, Ticket, ArrowRight, Loader2, RefreshCw
 } from "lucide-react";
 import { motion } from "framer-motion";
+import { SINGAPORE_2027_VENUE } from "@/lib/singapore-2027";
 
 function ConfirmationContent() {
     const searchParams = useSearchParams();
@@ -120,7 +121,7 @@ function ConfirmationContent() {
                         <div className="space-y-4">
                             <p className="text-[9px] font-black uppercase tracking-[0.25em] text-slate-400 border-b border-slate-100 pb-2">Event Information</p>
                             <DetailItem icon={Calendar} label="Date" value="4 February, Thursday, 2027" />
-                            <DetailItem icon={MapPin} label="Venue" value="Singapore · Venue to be announced" />
+                            <DetailItem icon={MapPin} label="Venue" value={SINGAPORE_2027_VENUE} />
                             <DetailItem icon={CheckCircle} label="Registration ID" value={registration.ticketNumber} />
                         </div>
                     </div>

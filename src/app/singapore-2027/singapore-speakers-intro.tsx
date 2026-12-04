@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { SpeakerApplyModal } from "@/components/SpeakerApplyModal";
+import { SINGAPORE_2027_VENUE } from "@/lib/singapore-2027";
 
 // Verbatim from the Singapore 2027 brief's Key Focus Areas.
 const focusAreas = [
@@ -152,9 +153,9 @@ export default function SingaporeSpeakersIntro() {
 
                                     <div className="absolute bottom-0 left-0 right-0 p-5">
                                         <div className="flex items-center gap-2">
-                                            <div className="w-5 h-[2px] bg-amber-400" />
+                                            <div className="w-5 h-[2px] bg-amber-400 shrink-0" />
                                             <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/90 drop-shadow-sm">
-                                                Singapore · Venue to be announced
+                                                {SINGAPORE_2027_VENUE}
                                             </span>
                                         </div>
                                     </div>

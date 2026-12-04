@@ -5,6 +5,7 @@ import Link from "next/link";
 import { MapPin, ArrowRight, Users, Clock } from "lucide-react";
 import { useState } from "react";
 import { AgendaModal } from "./AgendaModal";
+import { SINGAPORE_2027_VENUE } from "@/lib/singapore-2027";
 
 export function EventsList() {
     const [selectedAgendaSlug, setSelectedAgendaSlug] = useState<string | null>(null);
@@ -36,7 +37,7 @@ export function EventsList() {
             month: "FEB",
             days: "4",
             year: "2027",
-            venue: "Singapore",
+            venue: SINGAPORE_2027_VENUE,
             tagline: "AI, Law, Risk & Digital Trust Conference & Exhibition 2027",
             image: "https://images.unsplash.com/photo-1774075884764-be7319c06e08?q=80&w=1200&auto=format&fit=crop",
             status: "Details Live",
@@ -176,7 +177,7 @@ export function EventsList() {
 
                                 {/* Venue */}
                                 <p className="text-slate-500 text-[11px] sm:text-xs mb-1 sm:mb-2 flex items-center gap-2">
-                                    <span className="w-3 sm:w-4 h-px bg-amber-400" />
+                                    <span className="w-3 sm:w-4 h-px bg-amber-400 shrink-0" />
                                     {event.venue}
                                 </p>
                                 {event.tagline && (

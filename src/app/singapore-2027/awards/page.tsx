@@ -7,6 +7,7 @@ import { ArrowLeft, ArrowRight, Trophy, Plus, Minus, Check, Loader2 } from "luci
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SG_IN_HOUSE_GROUPS } from "@/lib/nominations/events";
+import { SINGAPORE_2027_VENUE } from "@/lib/singapore-2027";
 
 const PROGRAM = "LexTalk World Singapore 2027 — The Medal of Excellence";
 
@@ -717,8 +718,9 @@ export default function SingaporeAwardsPage() {
                     </div>
                     <SectionEyebrow dark>The Ceremony</SectionEyebrow>
                     <p className="font-serif text-xl md:text-2xl text-white/85 leading-relaxed">
-                        Awardees will be recognised during the closing ceremony of LexTalk World Singapore on <span className="text-amber-400">4 February 2027</span>. The one-day conference convenes senior legal, risk, compliance, privacy, cybersecurity and technology leaders around AI, law, risk and digital trust, with 150 or more senior delegates, 40 or more speakers and 15 or more exhibitors. Venue to be confirmed.
+                        Awardees will be recognised during the closing ceremony of LexTalk World Singapore on <span className="text-amber-400">4 February 2027</span>. The one-day conference convenes senior legal, risk, compliance, privacy, cybersecurity and technology leaders around AI, law, risk and digital trust, with 150 or more senior delegates, 40 or more speakers and 15 or more exhibitors.
                     </p>
+                    <p className="mt-4 text-sm font-medium text-amber-400">{SINGAPORE_2027_VENUE}</p>
                 </motion.div>
             </section>
 

@@ -11,6 +11,7 @@ import { InterestPicker } from "@/components/InterestPicker";
 import { CountrySelect } from "@/components/CountrySelect";
 import { MIN_INTERESTS } from "@/lib/delegate-interests";
 import { SINGAPORE_PASS_PRICES } from "@/lib/singapore-pass-prices";
+import { SINGAPORE_2027_VENUE } from "@/lib/singapore-2027";
 import {
     Briefcase, Scale, Cpu, Check, Calendar, MapPin, ArrowRight,
     X, Loader2, AlertCircle, Sparkles, ShieldCheck,
@@ -458,8 +459,8 @@ export default function Singapore2027DelegatePasses() {
                             <span>4 February 2027</span>
                         </div>
                         <div className="flex items-center gap-1.5">
-                            <MapPin className="w-3.5 h-3.5 text-amber-600" />
-                            <span>Singapore · Venue to be announced</span>
+                            <MapPin className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                            <span>{SINGAPORE_2027_VENUE}</span>
                         </div>
                         <div className="flex items-center gap-1.5">
                             <ShieldCheck className="w-3.5 h-3.5 text-amber-600" />

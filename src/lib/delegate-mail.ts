@@ -1,4 +1,5 @@
 import { Resend } from "resend";
+import { SINGAPORE_2027_VENUE } from "@/lib/singapore-2027";
 
 const resend = new Resend(process.env.RESEND_API_KEY || "re_dummy_key_for_dev");
 
@@ -316,7 +317,7 @@ function singaporeEmailHtml(data: EmailData): string {
               </tr>
               <tr>
                 <td style="padding:7px 0;color:#64748b;font-size:13px;">Venue</td>
-                <td style="padding:7px 0;color:#0f172a;font-size:13px;font-weight:600;text-align:right;">Singapore · Venue to be announced</td>
+                <td style="padding:7px 0;color:#0f172a;font-size:13px;font-weight:600;text-align:right;">${SINGAPORE_2027_VENUE}</td>
               </tr>
               <tr>
                 <td style="padding:7px 0;color:#64748b;font-size:13px;">Pass Type</td>
@@ -331,7 +332,7 @@ function singaporeEmailHtml(data: EmailData): string {
         </table>
 
         <p style="margin:0 0 24px;color:#475569;font-size:14px;line-height:1.8;">
-          Tap the button below to view your digital ticket details. The venue is still to be confirmed — we'll email you as soon as it's announced.
+          Tap the button below to view your digital ticket details.
         </p>
 
         <div style="text-align:center;margin-top:32px;">

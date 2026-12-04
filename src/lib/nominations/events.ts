@@ -7,6 +7,7 @@ import {
     CATEGORY_GROUPS, FIELD_LABELS, FIRM_TYPES, FieldKey, INDIVIDUAL_ROLES, MUMBAI_2026_NOMINATION,
     NominationRules, categoryValuesOf,
 } from "@/lib/nominations/mumbai-2026";
+import { SINGAPORE_2027_VENUE } from "@/lib/singapore-2027";
 
 export type CategoryGroup = { group: string; options: string[] };
 
@@ -240,7 +241,7 @@ export const SINGAPORE_EVENT = build({
     event: "singapore-2027",
     eventName: "The Medal of Excellence 2027 - Singapore",
     conferenceName: "LexTalk World Singapore 2027",
-    details: "4 February 2027 · Singapore",
+    details: `4 February 2027 · ${SINGAPORE_2027_VENUE}`,
     feeUsd: 50,
     jury: "Legal Honor Global Awards Jury Panel",
     categoryGroups: SG_CATEGORY_GROUPS,
@@ -262,7 +263,7 @@ export const SINGAPORE_EVENT = build({
         heroHighlight: "Singapore 2027",
         heroBlurb: "Recognising leaders and organisations advancing responsible AI, legal innovation, governance, cybersecurity and digital trust across Singapore and APAC.",
         dateChip: "4 February 2027",
-        venueChip: "Singapore",
+        venueChip: SINGAPORE_2027_VENUE,
         defaultCountry: "Singapore",
         juryNote: "Every nomination is screened by the Legal Honor Global Awards Jury Panel. Qualifying score: 80/100.",
         essayHints: MUMBAI_ESSAY_HINTS,

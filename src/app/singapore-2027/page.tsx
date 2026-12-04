@@ -4,10 +4,10 @@ import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { SINGAPORE_2027_VENUE } from "@/lib/singapore-2027";
 import {
     Calendar,
     MapPin,
-    Clock,
     ArrowRight,
     ArrowLeft,
     Bell,
@@ -280,11 +280,7 @@ export default function Singapore2027Page() {
                             </div>
                             <div className="flex items-center gap-2.5 sm:px-8">
                                 <MapPin className="w-4 h-4 text-amber-500 shrink-0" />
-                                <span className="text-white font-medium text-sm md:text-base whitespace-nowrap">Singapore</span>
-                            </div>
-                            <div className="flex items-center gap-2.5 sm:px-8">
-                                <Clock className="w-4 h-4 text-amber-500/70 shrink-0" />
-                                <span className="text-slate-300 font-medium text-sm md:text-base whitespace-nowrap">Venue to be announced</span>
+                                <span className="text-white font-medium text-sm md:text-base">{SINGAPORE_2027_VENUE}</span>
                             </div>
                         </motion.div>
 
@@ -1082,9 +1078,7 @@ export default function Singapore2027Page() {
                     <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-white/40 text-xs font-semibold uppercase tracking-widest">
                         <span>4 February 2027</span>
                         <span className="text-white/20">·</span>
-                        <span>Singapore</span>
-                        <span className="text-white/20">·</span>
-                        <span>Venue to be announced</span>
+                        <span>{SINGAPORE_2027_VENUE}</span>
                         <span className="text-white/20">·</span>
                         <span>lextalkworld.in</span>
                     </div>

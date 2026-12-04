@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Calendar, MapPin, ShieldCheck } from "lucide-react";
 import { DelegateConsentForm } from "./DelegateConsentForm";
+import { SINGAPORE_2027_VENUE } from "@/lib/singapore-2027";
 
 // Private, invitation-only link — not linked from any public page or nav.
 // Kept out of search results since it's shared individually via LinkedIn/email.
@@ -48,8 +49,8 @@ export default function SingaporeDelegateRegistration2027() {
                             <span>4 February 2027</span>
                         </div>
                         <div className="flex items-center gap-1.5">
-                            <MapPin className="w-3.5 h-3.5 text-amber-400" />
-                            <span>Singapore · Venue to be announced</span>
+                            <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                            <span>{SINGAPORE_2027_VENUE}</span>
                         </div>
                     </div>
                 </div>

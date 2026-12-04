@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Calendar, MapPin } from "lucide-react";
+import { SINGAPORE_2027_VENUE } from "@/lib/singapore-2027";
 
 export default function SingaporeSpeakersHero() {
     const [isVisible, setIsVisible] = useState(false);
@@ -130,9 +131,9 @@ export default function SingaporeSpeakersHero() {
                     transition={{ duration: 0.8, delay: 0.9 }}
                     className="mt-4 md:mt-6 flex items-center gap-2.5"
                 >
-                    <MapPin className="w-3.5 h-3.5 text-amber-400" />
+                    <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                     <span className="text-[10px] md:text-xs tracking-[0.3em] uppercase font-semibold text-white/50">
-                        Singapore · Venue to be announced
+                        {SINGAPORE_2027_VENUE}
                     </span>
                 </motion.div>
 

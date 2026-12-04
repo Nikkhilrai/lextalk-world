@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { generateTicketPDF } from "@/lib/ticket-generator";
+import { SINGAPORE_2027_VENUE } from "@/lib/singapore-2027";
 import crypto from "crypto";
 
 export async function GET(
@@ -70,7 +71,7 @@ export async function GET(
             : isMumbai
                 ? "TBA, Mumbai"
                 : isSingapore
-                    ? "Singapore · Venue to be announced"
+                    ? SINGAPORE_2027_VENUE
                     : "Crowne Plaza, Dubai, UAE";
 
         // Generate PDF
