@@ -1,7 +1,7 @@
 // Shared SEO text for the Singapore 2027 pages (used by layout.tsx metadata and the
 // Event structured data rendered in page.tsx).
 import { SINGAPORE_CURRENCY, SINGAPORE_PASS_PRICES } from "@/lib/singapore-pass-prices";
-import { SINGAPORE_2027_VENUE } from "@/lib/singapore-2027";
+import { SINGAPORE_2027_VENUE_NAME, SINGAPORE_2027_VENUE_STREET } from "@/lib/singapore-2027";
 
 export const SG_URL = "https://lextalkworld.in/singapore-2027";
 export const SG_TITLE = "LexTalk World APAC Singapore 2027 | AI, Law, Risk & Digital Trust Conference | 4 Feb 2027";
@@ -28,9 +28,13 @@ export function singaporeEventJsonLd(speakers: { name: string; title?: string }[
         eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
         location: {
             "@type": "Place",
-            name: "Singapore",
-            description: SINGAPORE_2027_VENUE,
-            address: { "@type": "PostalAddress", addressLocality: "Singapore", addressCountry: "SG" },
+            name: SINGAPORE_2027_VENUE_NAME,
+            address: {
+                "@type": "PostalAddress",
+                streetAddress: SINGAPORE_2027_VENUE_STREET,
+                addressLocality: "Singapore",
+                addressCountry: "SG",
+            },
         },
         image: [`https://lextalkworld.in${SG_IMAGE.url}`],
         url: SG_URL,
