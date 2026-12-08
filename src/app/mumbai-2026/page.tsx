@@ -21,6 +21,8 @@ import { Footer } from "@/components/Footer";
 import { FloatingAgendaLink } from "@/components/FloatingAgendaLink";
 import { MumbaiPressReleasePopup } from "./components/mumbai/MumbaiPressReleasePopup";
 import { RegisterModal } from "@/components/RegisterModal";
+import { AgendaModal } from "@/components/AgendaModal";
+import { MumbaiShowguide } from "./components/mumbai/MumbaiShowguide";
 import { SpeakerApplyModal } from "@/components/SpeakerApplyModal";
 import { SponsorshipModal } from "@/components/SponsorshipModal";
 import { speakers as mumbaiSpeakers } from "./mumbai-speakers-list";
@@ -34,6 +36,7 @@ export default function Mumbai2026Page() {
     const [isRegisterModalOpen, setIsRegisterModalOpen] = useState(false);
     const [isSpeakerApplyOpen, setIsSpeakerApplyOpen] = useState(false);
     const [isSponsorshipOpen, setIsSponsorshipOpen] = useState(false);
+    const [isShowguideOpen, setIsShowguideOpen] = useState(false);
     const [showStickyBar, setShowStickyBar] = useState(false);
 
     // Sticky register bar — appears once the hero is scrolled past
@@ -67,6 +70,17 @@ export default function Mumbai2026Page() {
                 onClose={() => setIsSponsorshipOpen(false)}
             />
 
+            <AgendaModal
+                isOpen={isShowguideOpen}
+                onClose={() => setIsShowguideOpen(false)}
+                eventSlug="mumbai-2026"
+                apiUrl="/api/show-guide/download"
+                fileName="mumbai-2026-showguide.pdf"
+                title="Event Show Guide"
+                subtitle="Download the official Mumbai 2026 Show Guide"
+                downloadLabel="Download Show Guide"
+            />
+
             {/* Sticky register bar */}
             <div
                 className={`fixed bottom-4 left-1/2 -translate-x-1/2 z-40 transition-all duration-500 ${showStickyBar ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 translate-y-6 pointer-events-none"}`}
@@ -97,6 +111,7 @@ export default function Mumbai2026Page() {
             {/* Main Content Area */}
             <div className="relative bg-white">
                 <MumbaiKeyHighlights />
+                <MumbaiShowguide onOpen={() => setIsShowguideOpen(true)} />
                 <MumbaiFeaturedIn />
                 <MumbaiAbout />
                 <MumbaiWhyMatters />

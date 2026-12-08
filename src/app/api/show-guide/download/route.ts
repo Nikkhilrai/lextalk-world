@@ -6,6 +6,7 @@ import { triggerAgendaSync } from "@/lib/sheets-sync";
 const SHOW_GUIDES: Record<string, string> = {
     "bangalore-2026": "/agendas/bangalore-2026-showguide-agenda.pdf",
     "dubai-2026": "/agendas/dubai-2026-showguide.pdf",
+    "mumbai-2026": "/agendas/mumbai-2026-showguide.pdf",
 };
 
 export async function POST(request: NextRequest) {

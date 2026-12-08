@@ -35,6 +35,14 @@ const showGuides: ShowGuideEntry[] = [
         slug: "dubai-2026",
         file: "/agendas/dubai-2026-showguide.pdf",
     },
+    {
+        city: "Mumbai",
+        edition: "LexTalk World Mumbai 2026",
+        date: "December 8, 2026",
+        venue: "Radisson Blu Mumbai International Airport, India",
+        slug: "mumbai-2026",
+        file: "/agendas/mumbai-2026-showguide.pdf",
+    },
 ];
 
 export default function ShowGuidesPage() {
