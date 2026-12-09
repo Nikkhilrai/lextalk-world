@@ -1,13 +1,12 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import {
     Calendar, MapPin, Users, Clock, ArrowRight, ExternalLink,
-    Globe, Award, Mic, BookOpen, Sparkles, Star
+    Globe, Award, Mic
 } from "lucide-react";
 import { PastConferencesSection } from "@/components/PastConferencesSection";
 import { SINGAPORE_2027_VENUE } from "@/lib/singapore-2027";
@@ -69,8 +68,6 @@ const upcomingConferences = [
 ];
 
 export default function ConferencesPage() {
-    const [hoveredEvent, setHoveredEvent] = useState<string | null>(null);
-
     return (
         <main className="min-h-screen bg-slate-50">
             <Navbar />
@@ -145,185 +142,121 @@ export default function ConferencesPage() {
                 </div>
             </section>
 
-            {/* Conferences Section */}
-            <section className="py-16 md:py-24">
+            {/* Conferences Section — compact vertical cards, side by side */}
+            <section className="py-16 md:py-20">
                 <div className="container mx-auto px-4">
-                    <div className="max-w-6xl mx-auto space-y-8 md:space-y-12">
-                        {upcomingConferences.map((event, idx) => (
-                            <div
-                                key={event.id}
-                                className={`group relative bg-white rounded-3xl overflow-hidden shadow-xl shadow-slate-200/50 border-2 transition-all duration-500 ${hoveredEvent === event.id
-                                    ? 'border-amber-400 shadow-2xl shadow-amber-500/20 -translate-y-2'
-                                    : 'border-slate-100 hover:border-amber-200'
-                                    }`}
-                                onMouseEnter={() => setHoveredEvent(event.id)}
-                                onMouseLeave={() => setHoveredEvent(null)}
-                            >
-                                {/* Featured Badge */}
-                                {event.featured && (
-                                    <div className="absolute top-6 left-6 z-20">
-                                        <div className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-amber-500 to-amber-600 text-white text-xs font-bold uppercase tracking-wider rounded-full shadow-lg shadow-amber-500/30">
-                                            <Star size={12} fill="currentColor" />
-                                            Featured Event
-                                        </div>
-                                    </div>
-                                )}
+                    <div className="max-w-6xl mx-auto flex flex-wrap justify-center gap-6 lg:gap-8">
+                        {upcomingConferences.map((event) => {
+                            const isLive = event.status !== "Coming Soon";
+                            const tagline = (event as { tagline?: string }).tagline;
+                            return (
+                                <article
+                                    key={event.id}
+                                    className="group relative flex flex-col w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-22px)] max-w-sm bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl hover:shadow-amber-500/10 hover:border-amber-300 hover:-translate-y-1 transition-all duration-300"
+                                >
+                                    {/* Image */}
+                                    <Link
+                                        href={event.link}
+                                        target={isLive ? "_blank" : undefined}
+                                        rel={isLive ? "noopener noreferrer" : undefined}
+                                        aria-label={`${event.city} — ${isLive ? "View conference details" : "Coming soon"}`}
+                                        className="relative block h-48 overflow-hidden"
+                                    >
+                                        {/* next/image throws on an empty src, so a conference without a photo gets a plain panel. */}
+                                        {event.image ? (
+                                            <Image
+                                                src={event.image}
+                                                alt={event.city}
+                                                fill
+                                                sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw"
+                                                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                                            />
+                                        ) : (
+                                            <div className="absolute inset-0 bg-gradient-to-br from-slate-800 via-slate-900 to-[#050a15]" />
+                                        )}
+                                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/20 to-transparent" />
 
-                                {/* Early Bird Badge */}
-                                {event.earlyBird && (
-                                    <div className="absolute top-6 right-6 z-20">
-                                        <div className="flex items-center gap-2 px-4 py-2 bg-emerald-500 text-white text-xs font-bold uppercase tracking-wider rounded-full shadow-lg animate-pulse">
-                                            <Sparkles size={12} />
-                                            Save {event.earlyBirdDiscount}
-                                        </div>
-                                    </div>
-                                )}
+                                        {/* Status */}
+                                        <span className={`absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider backdrop-blur-md ${event.status === "Open"
+                                            ? "bg-emerald-500/90 text-white"
+                                            : isLive
+                                                ? "bg-amber-500/90 text-slate-950"
+                                                : "bg-white/15 text-white border border-white/20"
+                                            }`}>
+                                            {event.status}
+                                        </span>
 
-                                <div className="grid lg:grid-cols-2">
-                                    {/* Image Section */}
-                                    <div className="relative h-64 md:h-80 lg:h-full lg:min-h-[450px] overflow-hidden">
-                                        <Link
-                                            href={event.link}
-                                            target={event.status !== "Coming Soon" ? "_blank" : undefined}
-                                            rel={event.status !== "Coming Soon" ? "noopener noreferrer" : undefined}
-                                            aria-label={`${event.city} — ${event.status === "Open" ? "Visit event website" : event.status === "Details Live" ? "View conference details" : "Notify me"}`}
-                                            className="absolute inset-0 z-[1]"
-                                        >
-                                            {/* Guarded like the homepage grid: a newly announced
-                                                conference may not have a photo yet, and next/image
-                                                throws on an empty src. */}
-                                            {event.image ? (
-                                                <Image
-                                                    src={event.image}
-                                                    alt={event.city}
-                                                    fill
-                                                    className="object-cover transition-transform duration-700 group-hover:scale-110"
-                                                />
-                                            ) : (
-                                                <div className="absolute inset-0 bg-gradient-to-br from-slate-800 via-slate-900 to-[#050a15] flex items-center justify-center">
-                                                    <span className="font-serif font-bold text-4xl uppercase tracking-[0.2em] text-white/15">
-                                                        {event.city}
-                                                    </span>
-                                                </div>
-                                            )}
-                                            {/* Gradient Overlay */}
-                                            <div className="absolute inset-0 bg-gradient-to-r from-slate-900/60 via-slate-900/30 to-transparent lg:bg-gradient-to-t lg:from-slate-900/60 lg:via-transparent lg:to-transparent" />
-                                        </Link>
-
-                                        {/* City Name on Image */}
-                                        <div className="absolute bottom-6 left-6 lg:bottom-8 lg:left-8 pointer-events-none">
-                                            <div className="flex items-center gap-2 text-amber-400 text-sm font-bold uppercase tracking-wider mb-2">
-                                                <MapPin size={14} />
+                                        {/* City */}
+                                        <div className="absolute bottom-4 left-5 right-5">
+                                            <div className="flex items-center gap-1.5 text-amber-400 text-[10px] font-bold uppercase tracking-[0.2em] mb-1">
+                                                <MapPin size={11} />
                                                 {event.region}
                                             </div>
-                                            <h2 className="text-4xl md:text-5xl font-serif font-bold text-white">
-                                                {event.city}
-                                            </h2>
+                                            <h2 className="text-3xl font-serif font-bold text-white leading-none">{event.city}</h2>
                                         </div>
-                                    </div>
+                                    </Link>
 
-                                    {/* Content Section */}
-                                    <div className="p-6 md:p-8 lg:p-10 flex flex-col">
-                                        {/* Event Name & Status */}
-                                        <div className="flex items-start justify-between mb-4">
-                                            <div>
-                                                <h3 className="text-2xl md:text-3xl font-serif font-bold text-slate-900 mb-1">
-                                                    {event.name}
-                                                </h3>
-                                                <p className="text-amber-600 font-semibold">{event.venue}</p>
-                                                {(event as any).tagline && (
-                                                    <p className="text-slate-500 text-sm font-medium mt-1">{(event as any).tagline}</p>
-                                                )}
+                                    {/* Body */}
+                                    <div className="flex flex-col flex-1 p-5">
+                                        <h3 className="font-serif text-lg font-bold text-slate-900 leading-snug">{event.name}</h3>
+                                        {tagline && <p className="text-slate-500 text-xs font-medium mt-0.5 line-clamp-2">{tagline}</p>}
+
+                                        <div className="mt-4 space-y-2 text-sm text-slate-600">
+                                            <div className="flex items-center gap-2.5">
+                                                <Calendar size={14} className="text-amber-500 shrink-0" />
+                                                <span className="font-medium">{event.date}</span>
+                                                <span className="text-slate-300">·</span>
+                                                <Clock size={14} className="text-amber-500 shrink-0" />
+                                                <span>{event.duration}</span>
                                             </div>
-                                            <div className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase ${event.status === "Open"
-                                                ? "bg-emerald-100 text-emerald-700"
-                                                : event.status === "Details Live"
-                                                    ? "bg-amber-100 text-amber-700"
-                                                    : "bg-slate-100 text-slate-500"
-                                                }`}>
-                                                {event.status}
+                                            <div className="flex items-start gap-2.5">
+                                                <MapPin size={14} className="text-amber-500 shrink-0 mt-0.5" />
+                                                <span className="line-clamp-1">{event.venue}</span>
                                             </div>
                                         </div>
 
-                                        {/* Date & Duration */}
-                                        <div className="flex flex-wrap gap-4 mb-6 pb-6 border-b border-slate-100">
-                                            <div className="flex items-center gap-2 text-slate-600">
-                                                <Calendar size={16} className="text-amber-500" />
-                                                <span className="text-sm font-medium">{event.date}</span>
-                                            </div>
-                                            <div className="flex items-center gap-2 text-slate-600">
-                                                <Clock size={16} className="text-amber-500" />
-                                                <span className="text-sm font-medium">{(event as any).duration}</span>
-                                            </div>
-                                        </div>
+                                        <p className="text-slate-500 text-sm leading-relaxed mt-4 line-clamp-3">{event.description}</p>
 
-                                        {/* Description */}
-                                        <p className="text-slate-600 leading-relaxed mb-6">
-                                            {event.description}
-                                        </p>
-
-                                        {/* Highlights */}
-                                        <div className="mb-6">
-                                            <h4 className="text-sm font-bold text-slate-900 uppercase tracking-wider mb-3">
-                                                Event Highlights
-                                            </h4>
-                                            <div className="grid sm:grid-cols-2 gap-2">
-                                                {event.highlights.map((highlight, i) => (
-                                                    <div key={i} className="flex items-center gap-2 group/item">
-                                                        <div className="w-5 h-5 bg-amber-100 rounded-full flex items-center justify-center flex-shrink-0 group-hover/item:bg-amber-500 transition-colors duration-200">
-                                                            <ArrowRight size={10} className="text-amber-600 group-hover/item:text-white transition-colors" />
-                                                        </div>
-                                                        <span className="text-slate-600 text-sm">{highlight}</span>
+                                        {/* Key figures if confirmed, otherwise the highlights */}
+                                        {event.stats ? (
+                                            <div className="grid grid-cols-2 gap-px mt-5 rounded-xl overflow-hidden bg-slate-100 border border-slate-100">
+                                                {Object.entries(event.stats).map(([key, value]) => (
+                                                    <div key={key} className="bg-slate-50/80 px-3 py-2.5">
+                                                        <div className="text-base font-bold text-slate-900 leading-tight">{value}</div>
+                                                        <div className="text-[9px] text-slate-500 uppercase tracking-wider mt-0.5">{key}</div>
                                                     </div>
                                                 ))}
                                             </div>
-                                        </div>
-
-                                        {/* Stats — only shown once real figures are confirmed */}
-                                        {event.stats && (
-                                            <div className="grid grid-cols-4 gap-4 mb-8 p-4 bg-slate-50 rounded-xl">
-                                                {Object.entries(event.stats).map(([key, value], i) => (
-                                                    <div key={i} className="text-center">
-                                                        <div className="text-xl md:text-2xl font-bold text-slate-900">{value}</div>
-                                                        <div className="text-[10px] md:text-xs text-slate-500 uppercase tracking-wider">{key}</div>
-                                                    </div>
+                                        ) : (
+                                            <div className="flex flex-wrap gap-1.5 mt-5">
+                                                {event.highlights.map((h) => (
+                                                    <span key={h} className="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-100 text-amber-800 text-[11px] font-medium">{h}</span>
                                                 ))}
                                             </div>
                                         )}
 
-                                        {/* CTA Button */}
-                                        <div className="mt-auto">
-                                            {event.status === "Open" ? (
+                                        {/* CTA */}
+                                        <div className="mt-auto pt-6">
+                                            {isLive ? (
                                                 <Link
                                                     href={event.link}
                                                     target="_blank"
-                                                    className="w-full py-4 bg-gradient-to-r from-amber-500 to-amber-600 text-white font-bold text-lg rounded-xl hover:from-amber-600 hover:to-amber-700 transition-all duration-300 flex items-center justify-center gap-3 shadow-lg shadow-amber-500/30 hover:shadow-xl hover:shadow-amber-500/40 hover:-translate-y-0.5"
+                                                    rel="noopener noreferrer"
+                                                    className="w-full py-3 bg-slate-900 group-hover:bg-gradient-to-r group-hover:from-amber-500 group-hover:to-amber-600 text-white font-bold text-xs uppercase tracking-widest rounded-xl transition-all duration-300 flex items-center justify-center gap-2"
                                                 >
-                                                    Visit Event Website
-                                                    <ExternalLink size={18} />
-                                                </Link>
-                                            ) : event.status === "Details Live" ? (
-                                                <Link
-                                                    href={event.link}
-                                                    target="_blank"
-                                                    className="w-full py-4 bg-gradient-to-r from-amber-500 to-amber-600 text-white font-bold text-lg rounded-xl hover:from-amber-600 hover:to-amber-700 transition-all duration-300 flex items-center justify-center gap-3 shadow-lg shadow-amber-500/30 hover:shadow-xl hover:shadow-amber-500/40 hover:-translate-y-0.5"
-                                                >
-                                                    View Conference Details
-                                                    <ArrowRight size={18} />
+                                                    {event.status === "Open" ? "Visit Event Website" : "View Conference Details"}
+                                                    {event.status === "Open" ? <ExternalLink size={14} /> : <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />}
                                                 </Link>
                                             ) : (
-                                                <button
-                                                    className="w-full py-4 bg-slate-100 text-slate-500 font-bold text-lg rounded-xl cursor-not-allowed flex items-center justify-center gap-3"
-                                                    disabled
-                                                >
+                                                <div className="w-full py-3 bg-slate-100 text-slate-400 font-bold text-xs uppercase tracking-widest rounded-xl text-center select-none">
                                                     Coming Soon — Stay Tuned
-                                                </button>
+                                                </div>
                                             )}
                                         </div>
                                     </div>
-                                </div>
-                            </div>
-                        ))}
+                                </article>
+                            );
+                        })}
                     </div>
                 </div>
             </section>
