@@ -739,3 +739,28 @@ model ChatbotLead {
   @@index([createdAt])
   @@index([sessionId])
 }
+
+// Participant Feedback & Testimonial Form — public page /mumbai-feedback-2026.
+// Questions and options live in src/lib/feedback/mumbai-2026.ts. A testimonial
+// may only be published when testimonialConsent is true.
+model EventFeedback {
+  id                 String   @id @default(cuid())
+  event              String   // e.g. "mumbai-2026"
+  fullName           String
+  designation        String
+  organisation       String
+  email              String
+  participation      String   // Speaker, Delegate, Sponsor, …
+  overallExperience  String   // Excellent … Needs Improvement
+  aspectRatings      Json     // { "Conference content": "5", …, value "1"–"5" or "N/A" }
+  valueDerived       String[] @default([])
+  futureEngagement   String[] @default([])
+  nps                Int      // 0–10
+  testimonial        String?
+  improvements       String?
+  testimonialConsent Boolean? // null when no testimonial was written
+  createdAt          DateTime @default(now())
+
+  @@index([event])
+  @@index([createdAt])
+}

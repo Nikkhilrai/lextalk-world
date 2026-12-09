@@ -12,6 +12,7 @@ const COUNTERS: Record<string, (since: Date) => Promise<number>> = {
     "/admin/delegate-registrations": since => prisma.delegateRegistration.count({ where: { createdAt: { gt: since } } }),
     "/admin/agenda-downloads": since => prisma.agendaDownload.count({ where: { createdAt: { gt: since } } }),
     "/admin/delegate-consent": since => prisma.delegateConsentRegistration.count({ where: { createdAt: { gt: since } } }),
+    "/admin/feedback": since => prisma.eventFeedback.count({ where: { createdAt: { gt: since } } }),
     "/admin/speaker-applications": since => prisma.speakerApplication.count({ where: { createdAt: { gt: since } } }),
     "/admin/nominations": since => prisma.nomination.count({ where: { createdAt: { gt: since } } }),
     "/admin/contact-messages": since => prisma.contactMessage.count({ where: { createdAt: { gt: since } } }),

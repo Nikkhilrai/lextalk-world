@@ -5,7 +5,7 @@
 import {
     LayoutDashboard, CalendarDays, Users, ScanLine, Download, FileCheck2, Tag, Mic, Award,
     MessageCircle, HeartHandshake, Lock, Bot, MessagesSquare, Ticket, Layers, ShoppingCart,
-    Receipt, BookOpen, MessageSquareText, UsersRound, Mail, Map as MapIcon, Armchair, Settings, Target,
+    Receipt, BookOpen, Star, MessageSquareText, UsersRound, Mail, Map as MapIcon, Armchair, Settings, Target,
     type LucideIcon,
 } from "lucide-react";
 
@@ -27,6 +27,7 @@ export const NAV_GROUPS: NavGroup[] = [
             { label: "Check-In", href: "/admin/check-in", icon: ScanLine, hint: "Scan passes at the venue" },
             { label: "Agenda Downloads", href: "/admin/agenda-downloads", icon: Download, hint: "Agenda and show-guide leads" },
             { label: "Delegate Consent", href: "/admin/delegate-consent", icon: FileCheck2 },
+            { label: "Feedback", href: "/admin/feedback", icon: Star, hint: "Participant feedback and testimonials" },
             { label: "Delegate Coupons", href: "/admin/delegate-coupons", icon: Tag },
             { label: "Conferences", href: "/admin/conferences", icon: CalendarDays },
         ],

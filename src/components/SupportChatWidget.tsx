@@ -408,7 +408,7 @@ function VisitorForm({ onSaved }: { onSaved: (visitor: Visitor) => void }) {
 // Pages where Lex stays hidden: the standalone award nomination forms, where it
 // covers fields and pulls people away mid-form (help is the email on the form),
 // and the admin panel, which is for the team, not visitors.
-const HIDDEN_ON = /^\/[^/]+\/nominate\/?$|^\/admin(\/|$)/;
+const HIDDEN_ON = /^\/[^/]+\/nominate\/?$|^\/admin(\/|$)|^\/mumbai-feedback-2026\/?$/;
 
 export function SupportChatWidget() {
     const pathname = usePathname();
