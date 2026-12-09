@@ -217,8 +217,14 @@ function Header() {
             <div className="flex justify-center bg-white px-6 py-5">
                 <Image src="/logo/lextalkworld-logo.png" alt="LexTalk World" width={494} height={150} priority className="h-11 sm:h-14 w-auto" />
             </div>
-            <div className="relative bg-[#0b1f3a] px-5 sm:px-10 py-9 sm:py-11 text-center">
-                <div className="absolute inset-x-0 top-0 h-1 bg-[#f5c400]" />
+            <div className="h-1 bg-[#f5c400]" />
+            {/* Participants of LexTalk World Mumbai, 8 December 2026. */}
+            <div className="relative aspect-[16/7] bg-[#0b1f3a]">
+                <Image src="/mumbai-2026/feedback/group-photo.jpg" alt="Participants of LexTalk World Mumbai 2026" fill priority
+                    sizes="(max-width: 768px) 100vw, 768px" className="object-cover object-[50%_60%]" />
+                <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent to-[#0b1f3a]" />
+            </div>
+            <div className="relative bg-[#0b1f3a] px-5 sm:px-10 pt-4 pb-9 sm:pb-11 text-center">
                 <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.25em] text-[#f5c400]">Participant Feedback &amp; Testimonial Form</p>
                 <h1 className="mt-3 font-serif text-3xl sm:text-4xl text-white">LexTalk World Mumbai 2026</h1>
                 <div className="mx-auto mt-5 h-px w-16 bg-[#f5c400]/60" />
