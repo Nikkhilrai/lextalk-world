@@ -5,7 +5,7 @@ import { Users, Mic, Award, Building } from "lucide-react";
 import { motion } from "framer-motion";
 
 const highlights = [
-    { icon: Users, number: "250+", label: "Legal Professionals" },
+    { icon: Users, number: "170+", label: "Legal Professionals" },
     { icon: Mic, number: "50+", label: "Speakers" },
     { icon: Award, number: "10+", label: "Awardees" },
     { icon: Building, number: "10+", label: "Exhibitors" },

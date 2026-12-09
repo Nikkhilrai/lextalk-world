@@ -12,7 +12,7 @@ import { CelebrationFireworks } from "@/components/CelebrationFireworks";
  */
 
 const STATS = [
-    { value: "250+", label: "Legal Professionals" },
+    { value: "170+", label: "Legal Professionals" },
     { value: "50+", label: "Speakers" },
     { value: "10+", label: "Awardees" },
     { value: "10+", label: "Exhibitors" },

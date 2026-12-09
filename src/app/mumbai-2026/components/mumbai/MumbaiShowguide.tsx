@@ -8,7 +8,7 @@ interface MumbaiShowguideProps {
 }
 
 const highlights = [
-    { icon: Users, text: "250+ Legal Professionals" },
+    { icon: Users, text: "170+ Legal Professionals" },
     { icon: Mic, text: "50+ Speakers" },
     { icon: Award, text: "10+ Awardees" },
     { icon: FileText, text: "Event Recap" },
