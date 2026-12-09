@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, BookOpen, CalendarDays, MapPin, X } from "lucide-react";
+import { ArrowRight, BookOpen, CalendarDays, Camera, MapPin, X } from "lucide-react";
 import { CelebrationFireworks } from "@/components/CelebrationFireworks";
 
 /**
@@ -115,22 +115,22 @@ export function MumbaiConcludedCard({
             </motion.div>
 
             {/* What's next */}
-            <motion.div {...fade(0.8)} className="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3">
+            <motion.div {...fade(0.8)} className="grid grid-cols-2 sm:flex sm:flex-row sm:flex-wrap items-center justify-center gap-2.5 sm:gap-3">
                 <Link
                     href="/singapore-2027"
-            onClick={onClose}
-                    className="group inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs uppercase tracking-widest rounded-xl shadow-lg shadow-amber-500/20 transition-all"
+                    onClick={onClose}
+                    className="group col-span-2 inline-flex items-center justify-center gap-2 px-5 sm:px-4 py-3 whitespace-nowrap bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs uppercase tracking-widest sm:tracking-wider rounded-xl shadow-lg shadow-amber-500/20 transition-all"
                 >
                     Next: Singapore · 4 Feb 2027
                     <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
                 </Link>
-                <Link
-                    href="/show-guides"
-            onClick={onClose}
-                    className="inline-flex items-center gap-2 px-6 py-3 border border-white/15 hover:border-amber-500/40 hover:bg-white/[0.04] text-white font-bold text-xs uppercase tracking-widest rounded-xl transition-all"
-                >
-                    <BookOpen size={15} className="text-amber-400" />
-                    Mumbai Show Guide
+                <Link href="/show-guides" onClick={onClose} className="inline-flex items-center justify-center gap-2 px-3 sm:px-4 py-3 whitespace-nowrap border border-white/15 hover:border-amber-500/40 hover:bg-white/[0.04] text-white font-bold text-[11px] sm:text-xs uppercase tracking-wider rounded-xl transition-all">
+                    <BookOpen size={15} className="text-amber-400 shrink-0" />
+                    <span><span className="hidden sm:inline">Mumbai </span>Show Guide</span>
+                </Link>
+                <Link href="/mumbai-2026/gallery" onClick={onClose} className="inline-flex items-center justify-center gap-2 px-3 sm:px-4 py-3 whitespace-nowrap border border-white/15 hover:border-amber-500/40 hover:bg-white/[0.04] text-white font-bold text-[11px] sm:text-xs uppercase tracking-wider rounded-xl transition-all">
+                    <Camera size={15} className="text-amber-400 shrink-0" />
+                    Event Photos
                 </Link>
             </motion.div>
 

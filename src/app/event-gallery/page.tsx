@@ -31,6 +31,13 @@ const galleries: GalleryEntry[] = [
         venue: "Crowne Plaza, Dubai, UAE",
         href: "/dubai-2026/gallery",
     },
+    {
+        city: "Mumbai",
+        edition: "LexTalk World Mumbai 2026",
+        date: "December 8, 2026",
+        venue: "Radisson Blu Mumbai International Airport, India",
+        href: "/mumbai-2026/gallery",
+    },
 ];
 
 export default function EventGalleryPage() {
