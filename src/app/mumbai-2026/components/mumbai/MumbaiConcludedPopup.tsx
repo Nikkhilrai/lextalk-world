@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, CheckCircle2, X } from "lucide-react";
+import { CelebrationFireworks } from "@/components/CelebrationFireworks";
 
 const STATS = [
     { number: "250+", label: "Legal Professionals" },
@@ -68,6 +69,7 @@ export function MumbaiConcludedPopup({ open, onClose }: { open: boolean; onClose
 
                         <div className="relative bg-slate-900 px-8 pt-10 pb-8 overflow-hidden">
                             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-72 h-40 bg-amber-500/20 rounded-full blur-3xl pointer-events-none" />
+                            <CelebrationFireworks duration={6000} salvo={3} intensity={0.6} />
                             <div className="relative w-16 h-16 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center mx-auto mb-5 shadow-lg shadow-amber-500/30">
                                 <CheckCircle2 className="w-8 h-8 text-slate-950" />
                             </div>
