@@ -54,7 +54,7 @@ export function MumbaiConcluded({
     });
 
     return (
-        <section className="relative overflow-hidden bg-[#070b10] min-h-[85vh] flex items-center pt-32 pb-20 md:pt-36 md:pb-24">
+        <section className="relative overflow-hidden bg-[#070b10] min-h-[100svh] flex items-center pt-24 pb-10 md:pt-28 md:pb-10 [@media(max-height:720px)]:pt-[5.75rem] [@media(max-height:720px)]:pb-4">
             {/* Ambient light */}
             <div className="absolute inset-0 pointer-events-none">
                 <div className="absolute inset-0 opacity-[0.035]"
@@ -70,18 +70,18 @@ export function MumbaiConcluded({
                     initial={{ opacity: 0, scale: 0.97 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.8, ease: "easeOut" }}
-                    className="relative rounded-[28px] border border-amber-500/15 bg-gradient-to-b from-white/[0.05] to-white/[0.015] backdrop-blur-sm px-6 py-12 md:px-14 md:py-16 text-center shadow-[0_40px_120px_-40px_rgba(245,158,11,0.25)]"
+                    className="relative rounded-[28px] border border-amber-500/15 bg-gradient-to-b from-white/[0.05] to-white/[0.015] backdrop-blur-sm px-5 py-9 md:px-12 md:py-10 [@media(max-height:720px)]:py-6 text-center shadow-[0_40px_120px_-40px_rgba(245,158,11,0.25)]"
                 >
-                    <Corner className="top-4 left-4 border-t border-l rounded-tl-xl" />
-                    <Corner className="top-4 right-4 border-t border-r rounded-tr-xl" />
-                    <Corner className="bottom-4 left-4 border-b border-l rounded-bl-xl" />
-                    <Corner className="bottom-4 right-4 border-b border-r rounded-br-xl" />
+                    <Corner className="top-3 left-3 border-t border-l rounded-tl-xl" />
+                    <Corner className="top-3 right-3 border-t border-r rounded-tr-xl" />
+                    <Corner className="bottom-3 left-3 border-b border-l rounded-bl-xl" />
+                    <Corner className="bottom-3 right-3 border-b border-r rounded-br-xl" />
 
-                    <motion.p {...fade(0.15)} className="text-amber-400/90 text-[10px] md:text-[11px] font-bold uppercase tracking-[0.35em] mb-6">
+                    <motion.p {...fade(0.15)} className="text-amber-400/90 text-[10px] md:text-[11px] font-bold uppercase tracking-[0.35em] mb-4">
                         {eyebrow} · Event Concluded
                     </motion.p>
 
-                    <motion.h1 {...fade(0.3)} className="font-serif text-4xl md:text-6xl font-bold text-white leading-[1.08] mb-6">
+                    <motion.h1 {...fade(0.3)} className="font-serif text-[2.1rem] md:text-5xl font-bold text-white leading-[1.08] mb-4 [@media(max-height:720px)]:mb-3">
                         {title ?? (
                             <>
                                 Thank you,{" "}
@@ -92,46 +92,46 @@ export function MumbaiConcluded({
                         )}
                     </motion.h1>
 
-                    <motion.div {...fade(0.4)} className="mb-7"><Ornament /></motion.div>
+                    <motion.div {...fade(0.4)} className="mb-4 md:mb-5"><Ornament /></motion.div>
 
-                    <motion.p {...fade(0.5)} className="text-slate-300/80 text-base md:text-[17px] leading-relaxed max-w-xl mx-auto mb-7">
+                    <motion.p {...fade(0.5)} className="text-slate-300/80 text-[15px] md:text-base leading-relaxed [@media(max-height:720px)]:text-sm [@media(max-height:720px)]:leading-snug max-w-xl mx-auto mb-4 md:mb-5">
                         {message}
                     </motion.p>
 
-                    <motion.div {...fade(0.6)} className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-slate-400 text-sm mb-10">
+                    <motion.div {...fade(0.6)} className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-slate-400 text-xs md:text-sm mb-6 [@media(max-height:720px)]:hidden">
                         <span className="inline-flex items-center gap-2"><CalendarDays size={15} className="text-amber-500" /> 8 December 2026</span>
                         <span className="inline-flex items-center gap-2"><MapPin size={15} className="text-amber-500" /> Radisson Blu Mumbai International Airport</span>
                     </motion.div>
 
                     {/* Stats */}
-                    <motion.div {...fade(0.7)} className="grid grid-cols-2 sm:grid-cols-4 border-y border-white/[0.08] mb-10">
+                    <motion.div {...fade(0.7)} className="grid grid-cols-4 border-y border-white/[0.08] mb-6 [@media(max-height:720px)]:mb-4">
                         {STATS.map((s, i) => (
-                            <div key={s.label} className={`py-5 ${i % 2 === 1 ? "border-l border-white/[0.08]" : ""} ${i === 2 ? "sm:border-l sm:border-white/[0.08]" : ""} ${i >= 2 ? "border-t sm:border-t-0 border-white/[0.08]" : ""}`}>
-                                <div className="font-serif text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-amber-200 to-amber-500">{s.value}</div>
-                                <div className="text-slate-500 text-[10px] uppercase tracking-[0.2em] mt-1.5">{s.label}</div>
+                            <div key={s.label} className={`py-3 md:py-4 ${i > 0 ? "border-l border-white/[0.08]" : ""}`}>
+                                <div className="font-serif text-xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-amber-200 to-amber-500">{s.value}</div>
+                                <div className="text-slate-500 text-[8px] md:text-[10px] uppercase tracking-[0.12em] md:tracking-[0.2em] mt-1 leading-tight px-1">{s.label}</div>
                             </div>
                         ))}
                     </motion.div>
 
                     {/* What's next */}
-                    <motion.div {...fade(0.8)} className="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <motion.div {...fade(0.8)} className="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3">
                         <Link
                             href="/singapore-2027"
-                            className="group inline-flex items-center gap-2 px-7 py-3.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs uppercase tracking-widest rounded-xl shadow-lg shadow-amber-500/20 transition-all"
+                            className="group inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs uppercase tracking-widest rounded-xl shadow-lg shadow-amber-500/20 transition-all"
                         >
                             Next: Singapore · 4 Feb 2027
                             <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
                         </Link>
                         <Link
                             href="/show-guides"
-                            className="inline-flex items-center gap-2 px-7 py-3.5 border border-white/15 hover:border-amber-500/40 hover:bg-white/[0.04] text-white font-bold text-xs uppercase tracking-widest rounded-xl transition-all"
+                            className="inline-flex items-center gap-2 px-6 py-3 border border-white/15 hover:border-amber-500/40 hover:bg-white/[0.04] text-white font-bold text-xs uppercase tracking-widest rounded-xl transition-all"
                         >
                             <BookOpen size={15} className="text-amber-400" />
                             Mumbai Show Guide
                         </Link>
                     </motion.div>
 
-                    <motion.p {...fade(0.9)} className="text-slate-500 text-xs mt-9">
+                    <motion.p {...fade(0.9)} className="text-slate-500 text-[11px] md:text-xs mt-5 [@media(max-height:720px)]:hidden">
                         Already registered or have a question about your pass? Write to{" "}
                         <a href="mailto:info@lextalkworld.in" className="text-slate-300 hover:text-amber-400 underline underline-offset-2">info@lextalkworld.in</a>.
                     </motion.p>
