@@ -117,6 +117,7 @@ const EVENTS = [
         duration: "1 Day",
         delegates: "400+",
         href: "/mumbai-delegate-registration-2026",
+        completed: true,
         accent: "rose",
         gradient: "from-rose-500 to-rose-600",
         hoverGradient: "from-rose-400 to-rose-500",

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { NominationAnswers, cleanAnswers, nominationCategory, validateNomination } from "@/lib/nominations/mumbai-2026";
-import { nominationEvent } from "@/lib/nominations/events";
+import { nominationEvent, nominationsOpen } from "@/lib/nominations/events";
 import { nominationToken, sendNominationReceivedEmails } from "@/lib/nominations/server";
 
 /**
@@ -23,6 +23,9 @@ export async function POST(req: NextRequest) {
         const ev = nominationEvent(body.event);
         if (!ev) {
             return NextResponse.json({ error: "Unknown event" }, { status: 400 });
+        }
+        if (!nominationsOpen(ev)) {
+            return NextResponse.json({ error: "Nominations for this event are closed." }, { status: 403 });
         }
 
         const raw = (body.answers ?? {}) as NominationAnswers;

@@ -23,7 +23,6 @@ interface Props {
 }
 
 const CONFERENCES = [
-    "LexTalk World Mumbai 2026",
     "LexTalk World Delhi 2027",
     "LexTalk World Singapore 2027",
 ];

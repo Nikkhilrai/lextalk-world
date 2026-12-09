@@ -36,7 +36,7 @@ export function mumbaiEventJsonLd(speakers: { name: string; title?: string }[]) 
                 valueAddedTaxIncluded: false,
                 description: `Excludes ${Math.round(MUMBAI_GST_RATE * 100)}% GST`,
             },
-            availability: "https://schema.org/InStock",
+            availability: "https://schema.org/SoldOut",
             url: "https://lextalkworld.in/mumbai-delegate-registration-2026",
         })),
         performer: speakers.map(s => ({

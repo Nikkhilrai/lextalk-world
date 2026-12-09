@@ -295,6 +295,10 @@ export const NOMINATION_EVENTS: Record<string, NominationEvent> = {
     [SINGAPORE_EVENT.event]: SINGAPORE_EVENT,
 };
 
+/** Events whose awards have been presented: no new nominations or nomination payments. */
+const CLOSED_NOMINATION_EVENTS = new Set(["mumbai-2026"]);
+export const nominationsOpen = (ev: NominationEvent) => !CLOSED_NOMINATION_EVENTS.has(ev.event);
+
 export function nominationEvent(key: unknown): NominationEvent | null {
     return typeof key === "string" && Object.prototype.hasOwnProperty.call(NOMINATION_EVENTS, key) ? NOMINATION_EVENTS[key] : null;
 }

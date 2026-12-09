@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import Razorpay from "razorpay";
 import { prisma } from "@/lib/prisma";
-import { MUMBAI_EVENT, nominationEvent } from "@/lib/nominations/events";
+import { MUMBAI_EVENT, nominationEvent, nominationsOpen } from "@/lib/nominations/events";
 import { checkNominationToken, nominationFee } from "@/lib/nominations/server";
 
 /** Creates the Razorpay order for a nomination. The amount is set here, never by the browser. */
@@ -24,6 +24,9 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
 
         // Older nominations have no event stored — they were all Mumbai.
         const ev = nominationEvent((nomination.formResponse as Record<string, unknown> | null)?.event) ?? MUMBAI_EVENT;
+        if (!nominationsOpen(ev)) {
+            return NextResponse.json({ error: "Nominations for this event are closed." }, { status: 403 });
+        }
         const currency = body.currency === "INR" ? "INR" : "USD";
         const fee = await nominationFee(currency, ev);
         if (!fee) {

@@ -16,7 +16,7 @@ import { SINGAPORE_2027_VENUE } from "@/lib/singapore-2027";
 
 const HOME_TITLE = "LexTalk World | Legal Tech & AI Law Conferences and Legal Honor Global Awards";
 const HOME_DESCRIPTION =
-  `LexTalk World legal conferences and awards. Join Mumbai on 8 December 2026 or APAC Singapore on 4 February 2027 at ${SINGAPORE_2027_VENUE}.`;
+  `LexTalk World legal conferences and awards. Join us next at APAC Singapore on 4 February 2027 at ${SINGAPORE_2027_VENUE}.`;
 
 export const metadata: Metadata = {
   title: { absolute: HOME_TITLE },

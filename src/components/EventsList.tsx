@@ -12,27 +12,6 @@ export function EventsList() {
 
     const upcomingEvents = [
         {
-            city: "Mumbai",
-            month: "DEC",
-            days: "8",
-            year: "2026",
-            venue: "Radisson Blu Mumbai International Airport",
-            image: "https://images.unsplash.com/photo-1566552881560-0be862a7c445?q=80&w=1200&auto=format&fit=crop",
-            status: "Registrations Open",
-            region: "South Asia",
-            description: "Experience the convergence of law and technology in India's financial capital. Pre-register your interest today.",
-            link: "/mumbai-2026",
-            agendaLink: "/mumbai-2026/agenda",
-            publishedAgenda: true,
-            stats: { delegates: "250+", delegatesLabel: "Legal Professionals", type: "Conference", duration: "1 Day" },
-            highlights: [
-                "250+ Legal Professionals",
-                "50+ Speakers",
-                "10+ Awardees",
-                "10+ Exhibitors"
-            ]
-        },
-        {
             city: "Singapore",
             month: "FEB",
             days: "4",

@@ -127,12 +127,12 @@ export default function UpcomingEventsSection() {
 
                 <div className="max-w-5xl mx-auto">
                     <EventCard
-                        city="MUMBAI"
-                        title="LexTalk World APAC (South Asia)"
-                        date="December 2026 (TBA)"
-                        venue="Radisson Blu Mumbai International Airport"
-                        attendance="1000+ Attendees"
-                        image="https://images.unsplash.com/photo-1566552881560-0be862a7c445?q=80&w=1200&auto=format&fit=crop"
+                        city="SINGAPORE"
+                        title="LexTalk World APAC Singapore"
+                        date="4 February 2027"
+                        venue="Singapore"
+                        attendance="200+ Senior Professionals"
+                        image="https://images.unsplash.com/photo-1774075884764-be7319c06e08?q=80&w=1200&auto=format&fit=crop"
                         ctaText="Secure Spot"
                     />
                 </div>

@@ -56,7 +56,7 @@ function AnimatedCounter({ target, suffix = "", duration = 2000 }: { target: num
 
 export function Hero() {
     const [isRegisterOpen, setIsRegisterOpen] = useState(false);
-    const [topCard, setTopCard] = useState<"singapore" | "mumbai">("mumbai");
+    const [topCard, setTopCard] = useState<"singapore" | "mumbai">("singapore");
 
     return (
         <section className="relative min-h-[75svh] md:min-h-[90svh] lg:min-h-screen flex items-start md:items-center pt-32 md:pt-72 lg:pt-40 pb-2 md:pb-8 overflow-hidden bg-slate-900">
@@ -220,6 +220,9 @@ export function Hero() {
                                 <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/20 to-transparent" />
                                 {/* Shimmer sweep */}
                                 <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out bg-gradient-to-r from-transparent via-white/15 to-transparent skew-x-12 pointer-events-none" />
+                                <div className="absolute top-3 right-3 px-2.5 py-1 bg-slate-600/90 text-white text-[10px] font-bold uppercase tracking-wider rounded-full shadow-lg">
+                                    Concluded
+                                </div>
                                 <div className="absolute bottom-0 left-0 right-0 p-4 lg:p-5">
                                     <div className="flex items-center gap-2 mb-2">
                                         <Calendar className="w-3 h-3 lg:w-3.5 lg:h-3.5 text-amber-400" />

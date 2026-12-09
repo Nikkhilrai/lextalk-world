@@ -10,7 +10,6 @@ import { MumbaiWhyMatters } from "./components/mumbai/MumbaiWhyMatters";
 import { MumbaiConferenceThemes } from "./components/mumbai/MumbaiConferenceThemes";
 import { MumbaiWhoYouWillMeet } from "./components/mumbai/MumbaiWhoYouWillMeet";
 import { MumbaiSpeakersTeaser } from "./components/mumbai/MumbaiSpeakersTeaser";
-import { MumbaiWaysToParticipate } from "./components/mumbai/MumbaiWaysToParticipate";
 import { MumbaiGlobalLegacy } from "./components/mumbai/MumbaiGlobalLegacy";
 import { MumbaiTestimonials } from "./components/mumbai/MumbaiTestimonials";
 import { MumbaiAdvisoryBoard } from "./components/mumbai/MumbaiAdvisoryBoard";
@@ -19,12 +18,10 @@ import { MumbaiFinalCTA } from "./components/mumbai/MumbaiFinalCTA";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FloatingAgendaLink } from "@/components/FloatingAgendaLink";
-import { MumbaiPressReleasePopup } from "./components/mumbai/MumbaiPressReleasePopup";
-import { RegisterModal } from "@/components/RegisterModal";
+import { MumbaiConcludedPopup } from "./components/mumbai/MumbaiConcludedPopup";
 import { AgendaModal } from "@/components/AgendaModal";
 import { MumbaiShowguide } from "./components/mumbai/MumbaiShowguide";
 import { SpeakerApplyModal } from "@/components/SpeakerApplyModal";
-import { SponsorshipModal } from "@/components/SponsorshipModal";
 import { speakers as mumbaiSpeakers } from "./mumbai-speakers-list";
 import { mumbaiEventJsonLd } from "./seo";
 
@@ -33,9 +30,9 @@ import { mumbaiEventJsonLd } from "./seo";
 const eventJsonLd = mumbaiEventJsonLd(mumbaiSpeakers);
 
 export default function Mumbai2026Page() {
-    const [isRegisterModalOpen, setIsRegisterModalOpen] = useState(false);
+    // Mumbai 2026 concluded on 8 December 2026 — every "register" action now opens the thank-you popup.
+    const [isConcludedOpen, setIsConcludedOpen] = useState(false);
     const [isSpeakerApplyOpen, setIsSpeakerApplyOpen] = useState(false);
-    const [isSponsorshipOpen, setIsSponsorshipOpen] = useState(false);
     const [isShowguideOpen, setIsShowguideOpen] = useState(false);
     const [showStickyBar, setShowStickyBar] = useState(false);
 
@@ -53,22 +50,13 @@ export default function Mumbai2026Page() {
 
             {/* Floating Buttons - Hidden on mobile by global component logic */}
             <FloatingAgendaLink href="/mumbai-2026/agenda" />
-            <MumbaiPressReleasePopup />
-
-            <RegisterModal
-                isOpen={isRegisterModalOpen}
-                onClose={() => setIsRegisterModalOpen(false)}
-            />
+            <MumbaiConcludedPopup open={isConcludedOpen} onClose={() => setIsConcludedOpen(false)} />
 
             <SpeakerApplyModal
                 isOpen={isSpeakerApplyOpen}
                 onClose={() => setIsSpeakerApplyOpen(false)}
             />
 
-            <SponsorshipModal
-                isOpen={isSponsorshipOpen}
-                onClose={() => setIsSponsorshipOpen(false)}
-            />
 
             <AgendaModal
                 isOpen={isShowguideOpen}
@@ -96,16 +84,16 @@ export default function Mumbai2026Page() {
                         </span>
                     </div>
                     <button
-                        onClick={() => setIsRegisterModalOpen(true)}
-                        className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm px-4 py-2 rounded-full whitespace-nowrap transition-colors cursor-pointer"
+                        onClick={() => setIsConcludedOpen(true)}
+                        className="bg-slate-700/60 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm px-4 py-2 rounded-full whitespace-nowrap transition-colors cursor-pointer"
                     >
-                        Secure Pass
+                        Event Concluded
                     </button>
                 </div>
             </div>
 
             <MumbaiHero
-                onOpenRegister={() => setIsRegisterModalOpen(true)}
+                onOpenRegister={() => setIsConcludedOpen(true)}
             />
 
             {/* Main Content Area */}
@@ -118,15 +106,11 @@ export default function Mumbai2026Page() {
                 <MumbaiConferenceThemes />
                 <MumbaiWhoYouWillMeet />
                 <MumbaiSpeakersTeaser onOpenSpeakerApply={() => setIsSpeakerApplyOpen(true)} />
-                <MumbaiWaysToParticipate
-                    onOpenSpeakerApply={() => setIsSpeakerApplyOpen(true)}
-                    onOpenSponsorship={() => setIsSponsorshipOpen(true)}
-                />
                 <MumbaiGlobalLegacy />
                 <MumbaiTestimonials />
                 <MumbaiAdvisoryBoard />
                 <MumbaiSponsor />
-                <MumbaiFinalCTA onOpenRegister={() => setIsRegisterModalOpen(true)} />
+                <MumbaiFinalCTA />
             </div>
 
             <Footer />

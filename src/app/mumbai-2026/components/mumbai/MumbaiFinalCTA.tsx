@@ -1,9 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Calendar, MapPin, ArrowRight } from "lucide-react";
 
-export function MumbaiFinalCTA({ onOpenRegister }: { onOpenRegister?: () => void }) {
+export function MumbaiFinalCTA() {
     return (
         <section className="relative py-20 md:py-28 bg-[#050a15] overflow-hidden">
             <div className="absolute inset-0 pointer-events-none">
@@ -17,9 +18,9 @@ export function MumbaiFinalCTA({ onOpenRegister }: { onOpenRegister?: () => void
                     viewport={{ once: true }}
                     transition={{ duration: 0.7, ease: "easeOut" }}
                 >
-                    <p className="text-amber-400 text-[11px] font-bold uppercase tracking-[0.35em] mb-4">Join Us in Mumbai</p>
+                    <p className="text-amber-400 text-[11px] font-bold uppercase tracking-[0.35em] mb-4">Thank You, Mumbai</p>
                     <h2 className="text-3xl md:text-5xl font-serif font-bold text-white leading-tight mb-6">
-                        Secure Your Seat at<br />Mumbai 2026
+                        Mumbai 2026 Has<br />Concluded
                     </h2>
 
                     <div className="inline-flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-0 sm:divide-x divide-white/15 border-y border-white/15 py-4 px-2 sm:px-0 mb-10">
@@ -33,13 +34,13 @@ export function MumbaiFinalCTA({ onOpenRegister }: { onOpenRegister?: () => void
                         </div>
                     </div>
 
-                    <button
-                        onClick={onOpenRegister}
-                        className="group inline-flex items-center justify-center gap-2.5 px-10 py-4 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm rounded-lg transition-all duration-300 shadow-lg shadow-amber-500/25 hover:shadow-amber-500/40 hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
+                    <Link
+                        href="/singapore-2027"
+                        className="group inline-flex items-center justify-center gap-2.5 px-10 py-4 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm rounded-lg transition-all duration-300 shadow-lg shadow-amber-500/25 hover:shadow-amber-500/40 hover:scale-[1.03] active:scale-[0.98]"
                     >
-                        Secure Pass
+                        Join Us Next in Singapore · 4 Feb 2027
                         <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
-                    </button>
+                    </Link>
                 </motion.div>
             </div>
         </section>

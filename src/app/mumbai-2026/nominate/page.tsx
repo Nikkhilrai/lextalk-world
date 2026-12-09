@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
-import { NominationFooter } from "@/components/award-nominations/NominationFooter";
-import { AwardNominationForm } from "@/components/award-nominations/AwardNominationForm";
-import { LegalHonorTerms } from "@/components/award-nominations/LegalHonorTerms";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import { MumbaiConcluded } from "@/components/MumbaiConcluded";
+
+// LexTalk World Mumbai 2026 concluded on 8 December 2026 — this page is closed.
 
 export const metadata: Metadata = {
     title: { absolute: "Nominate — Legal Honor Global Awards 2026 Mumbai | LexTalk World" },
@@ -16,12 +18,15 @@ export const metadata: Metadata = {
     },
 };
 
-// Standalone form page: no site navigation — just the LexTalk World logo at the top.
-export default function MumbaiNominatePage() {
+export default function Mumbai2026NominateClosed() {
     return (
-        <main className="min-h-screen">
-            <AwardNominationForm eventKey="mumbai-2026" terms={<LegalHonorTerms conference="India Conference" passUsd={1000} />} />
-            <NominationFooter />
+        <main className="min-h-screen bg-[#0a0e12]">
+            <Navbar />
+            <MumbaiConcluded
+                title="Nominations are closed."
+                message="Nominations for the Legal Honor Global Awards at LexTalk World Mumbai 2026 are now closed — the event concluded on 8 December 2026. Congratulations to every awardee, and thank you to everyone who took part."
+            />
+            <Footer />
         </main>
     );
 }

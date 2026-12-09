@@ -14,35 +14,6 @@ import { SINGAPORE_2027_VENUE } from "@/lib/singapore-2027";
 
 const upcomingConferences = [
     {
-        id: "mumbai-2026",
-        name: "LexTalk World APAC",
-        city: "Mumbai",
-        country: "India",
-        region: "South Asia",
-        date: "December 8, 2026",
-        venue: "Radisson Blu Mumbai International Airport",
-        duration: "1 Day",
-        image: "https://images.unsplash.com/photo-1566552881560-0be862a7c445?q=80&w=1200&auto=format&fit=crop",
-        status: "Open",
-        featured: false,
-        stats: {
-            "Legal Professionals": "400+",
-            speakers: "60+",
-            awardees: "50+",
-            exhibitors: "20+",
-        },
-        description: "Experience the convergence of law and technology in India's financial capital. Join legal minds from across Asia Pacific for insights, networking, and innovation.",
-        highlights: [
-            "400+ Legal Professionals",
-            "60+ Renowned Speakers",
-            "50+ Awardees",
-            "20+ Exhibitors",
-        ],
-        link: "/mumbai-2026",
-        earlyBird: false,
-        earlyBirdDiscount: "",
-    },
-    {
         id: "singapore-2027",
         name: "LexTalk World APAC",
         city: "Singapore",

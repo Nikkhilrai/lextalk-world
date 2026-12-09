@@ -20,6 +20,11 @@ export async function POST(request: NextRequest) {
         const body = await request.json();
         const { amount, currency = "USD", cartItems } = body;
 
+        // Mumbai 2026 concluded on 8 December 2026: its awardee packages are no longer sold.
+        if (JSON.stringify(cartItems ?? "").toLowerCase().includes("mumbai")) {
+            return NextResponse.json({ error: "Registration for this event is closed." }, { status: 403 });
+        }
+
         if (!amount || amount <= 0) {
             return NextResponse.json(
                 { error: "Invalid amount" },

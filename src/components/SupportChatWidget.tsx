@@ -28,9 +28,9 @@ const VISITOR_KEY = "lextalk_chat_visitor";
 const API = "/api/support-agent";
 
 const SUGGESTIONS = [
-    "When is the Mumbai conference?",
+    "When is the Singapore conference?",
     "What does a Singapore pass cost?",
-    "Who's speaking in Mumbai?",
+    "Who's speaking in Singapore?",
 ];
 
 interface Visitor {
@@ -788,7 +788,7 @@ function SupportChatWidgetInner() {
                                     </p>
                                     <p className="mt-1 text-[12px] leading-relaxed text-slate-500">
                                         Ask me about any LexTalk edition — dates, venues, speakers, passes and
-                                        pricing for Mumbai, Singapore, Jakarta or Delhi.
+                                        pricing for Singapore, Jakarta or Delhi.
                                     </p>
                                 </div>
                             )}

@@ -4,8 +4,7 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-    Calendar, MapPin, ArrowRight
-} from "lucide-react";
+    Calendar, MapPin, CheckCircle2 } from "lucide-react";
 
 const navTabs = [
     { label: "Agenda", href: "/mumbai-2026/agenda" },
@@ -133,13 +132,13 @@ export function MumbaiHero({ onOpenRegister }: { onOpenRegister?: () => void }) 
                         <span className="text-white/90 group-hover:text-white font-medium text-sm">Home</span>
                     </Link>
 
-                    {/* Secure Pass */}
+                    {/* Event concluded — opens the thank-you popup */}
                     <button
                         onClick={onOpenRegister}
-                        className="group inline-flex items-center justify-center gap-2.5 px-6 py-2.5 md:px-7 md:py-3 bg-amber-600 rounded-lg border border-amber-500/30 hover:bg-amber-700 transition-all duration-300 w-full sm:w-auto shadow-lg shadow-amber-900/20 cursor-pointer"
+                        className="group inline-flex items-center justify-center gap-2.5 px-6 py-2.5 md:px-7 md:py-3 bg-slate-700/70 backdrop-blur-md rounded-lg border border-white/15 hover:bg-slate-700 transition-all duration-300 w-full sm:w-auto cursor-pointer"
                     >
-                        <span className="text-white font-semibold text-sm tracking-wide uppercase">Secure Pass</span>
-                        <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-0.5 transition-transform" />
+                        <CheckCircle2 className="w-4 h-4 text-amber-400" />
+                        <span className="text-white font-semibold text-sm tracking-wide uppercase">Event Concluded</span>
                     </button>
 
                     <Link

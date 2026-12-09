@@ -7,8 +7,8 @@ import { SINGAPORE_PASS_PRICES, SINGAPORE_CURRENCY } from "@/lib/singapore-pass-
 /** INR, excluding GST. Shown on /mumbai-corporate-counsel-pass. */
 export const MUMBAI_CORPORATE_COUNSEL_PRICE = 9999;
 
-/** Events still selling passes. Dubai and Bangalore 2026 are over. */
-export const OPEN_CONFERENCES = ["mumbai-2026", "singapore-2027"];
+/** Events still selling passes. Bangalore, Dubai and Mumbai 2026 are over. */
+export const OPEN_CONFERENCES = ["singapore-2027"];
 
 export const isOpenConference = (slug: unknown): slug is string =>
     typeof slug === "string" && OPEN_CONFERENCES.includes(slug);
