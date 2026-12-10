@@ -4,6 +4,7 @@ import { ArrowRight, CalendarDays, Mail, Globe } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { MUMBAI_RELEASE as R, MUMBAI_RELEASE_HREF } from "./release-data";
+import { OtherReleases } from "../OtherReleases";
 
 export const metadata: Metadata = {
     title: { absolute: "Press Release: LexTalk World Mumbai 2026 Moves to a Single Day on 8 December 2026" },
@@ -90,7 +91,7 @@ export default function MumbaiScheduleReleasePage() {
             </article>
 
             {/* Contact + next steps */}
-            <section className="max-w-5xl mx-auto px-5 sm:px-8 pb-24 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <section className="max-w-5xl mx-auto px-5 sm:px-8 pb-12 grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="rounded-2xl bg-white border border-slate-200/80 p-7 md:p-9 flex flex-col gap-3">
                     <h2 className="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-600">Media contact</h2>
                     <p className="text-sm text-slate-500">{R.contactOrg}</p>
@@ -115,6 +116,7 @@ export default function MumbaiScheduleReleasePage() {
                 </Link>
             </section>
 
+            <OtherReleases current={MUMBAI_RELEASE_HREF} />
             <Footer />
         </main>
     );
