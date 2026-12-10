@@ -186,6 +186,22 @@ Faizan brings extensive GRC experience from roles within and outside Telenor. In
         image: "/Singapore-2027/Speaker-images/Rishiraj%20Singh.png",
         bio: `Rishiraj Singh leads UOB\u2019s Enterprise AI & Data Risk Governance function within Group Risk Management, driving the strategy and implementation of governance frameworks for responsible AI and data adoption. He oversees AI risk assessments, Responsible AI, data governance, data quality, AI inventory and BCBS 239 initiatives. He advises senior management and executive committees on AI and data risk, regulatory compliance and risk appetite, while strengthening accountability, control effectiveness and enterprise-wide risk transparency to enable sustainable innovation.`,
     },
+    {
+        name: "Advocate Ananya De Das",
+        title: "Advocate | Mediator | Civil & Corporate Legal Consultant | Senior Partner, The Midas Touché Law N Order",
+        image: "/Singapore-2027/Speaker-images/ananya-de-das.jpg",
+        bio: `Ananya De Das is a distinguished legal professional with over 26 years of experience, enrolled as an Advocate in February 2000. An alumna of the University of Calcutta, she holds LL.B., LL.M. (Family Law) and a Postgraduate Diploma in Journalism and Mass Communication.
+
+Practising primarily before the Calcutta High Court, with professional engagements in Karnataka, her expertise spans civil, criminal, constitutional, corporate, banking, property and matrimonial law, commercial transactions and institutional legal advisory.
+
+As Senior Partner at The Midas Touché Law N Order, she has represented leading corporate and government institutions, including TCG Refineries, WBIDC, KMDA, SBI, PNB, IFCI and CESC. She has also served as Head of Legal Departments at Bengal NRI Complex Limited and Sun Constructions.
+
+Her international experience includes four years in inter-country adoption assignments across the United States and Sweden (1995–1998). A trained and certified Mediator, she handled 136 mediations in three months in 2026 and advocates technology and AI-enabled dispute resolution.
+
+Her achievements include 387 property registrations within four months, successful recovery of 100% of defalcated funds in an institutional assignment, several reported judgments and service as an External POSH Committee Member.
+
+Her vision: To integrate advocacy, mediation, corporate strategy and technological innovation to make justice more accessible, efficient and meaningful, guided by integrity, empathy and client-centred solutions.`,
+    },
 ];
 
 export default function SingaporeSpeakersList() {
