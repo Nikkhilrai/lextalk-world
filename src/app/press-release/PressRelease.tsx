@@ -355,7 +355,7 @@ export default function PressRelease() {
                 </div>
             </section>
 
-            <OtherReleases current="/press-release" />
+            <OtherReleases current="/press-release/dubai-2026" />
             <Footer />
         </main>
     );

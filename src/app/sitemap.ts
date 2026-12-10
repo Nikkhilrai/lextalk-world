@@ -47,6 +47,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 0.8,
         },
         {
+            url: `${baseUrl}/press-release`,
+            lastModified: new Date('2026-12-10'),
+            changeFrequency: 'weekly',
+            priority: 0.7,
+        },
+        {
+            url: `${baseUrl}/press-release/dubai-2026`,
+            lastModified: new Date('2026-09-15'),
+            changeFrequency: 'monthly',
+            priority: 0.6,
+        },
+        {
             url: `${baseUrl}/press-release/mumbai-2026-conference-concludes`,
             lastModified: new Date('2026-12-10'),
             changeFrequency: 'monthly',
