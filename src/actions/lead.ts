@@ -119,6 +119,7 @@ const DELEGATE_PAYMENT_PAGES: Record<string, string> = {
 function eventPageFor(conference: string | undefined): string {
     if (conference === "Mumbai India, Dec 8 2026") return "https://lextalkworld.in/mumbai-2026";
     if (conference === "Singapore, Feb 4 2027") return "https://lextalkworld.in/singapore-2027";
+    if (conference === "Malaysia, Apr 29 2027") return "https://lextalkworld.in/malaysia-2027";
     if (conference === "Delhi India, July 2027") return "https://lextalkworld.in/delhi-2027";
     return "https://lextalkworld.in/conferences";
 }

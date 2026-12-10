@@ -34,6 +34,21 @@ export function EventsList() {
             ]
         },
         {
+            city: "Malaysia",
+            month: "APR",
+            days: "29",
+            year: "2027",
+            venue: "Kuala Lumpur, Malaysia",
+            tagline: "International Arbitration and Enterprise Risk",
+            image: "/malaysia-2027/kuala-lumpur.jpg",
+            status: "Coming Soon",
+            region: "Asia Pacific",
+            description: "LexTalk World comes to Kuala Lumpur on 29 April 2027. Full details and registration will be announced soon.",
+            link: "/malaysia-2027",
+            agendaLink: "#",
+            stats: { delegates: "TBA", delegatesLabel: "Attendees", type: "Conference", duration: "1 Day" }
+        },
+        {
             city: "Delhi",
             month: "JUL",
             days: "TBA",
