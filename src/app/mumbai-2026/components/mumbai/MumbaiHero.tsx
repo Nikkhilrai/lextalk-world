@@ -3,14 +3,14 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-    Calendar, MapPin, CheckCircle2 } from "lucide-react";
+import { Calendar, MapPin, CheckCircle2, Trophy } from "lucide-react";
+import { MUMBAI_CONCLUDES_HREF } from "@/app/press-release/mumbai-2026-conference-concludes/release-data";
 
 const navTabs = [
     { label: "Agenda", href: "/mumbai-2026/agenda" },
     { label: "Speakers", href: "#speakers" },
-    { label: "Awards & Recognition", href: "/awardees" },
-    { label: "Past Event Images", href: "/bangalore-2026/gallery" },
+    { label: "Press Release", href: MUMBAI_CONCLUDES_HREF },
+    { label: "Event Photos", href: "/mumbai-2026/gallery" },
     { label: "Sponsorship", href: "#sponsors" },
 ];
 
@@ -18,7 +18,8 @@ export function MumbaiHero({ onOpenRegister }: { onOpenRegister?: () => void }) 
     const [isVisible, setIsVisible] = useState(false);
 
     useEffect(() => {
-        setIsVisible(true);
+        const frame = window.requestAnimationFrame(() => setIsVisible(true));
+        return () => window.cancelAnimationFrame(frame);
     }, []);
 
     return (
@@ -123,6 +124,14 @@ export function MumbaiHero({ onOpenRegister }: { onOpenRegister?: () => void }) 
 
                 {/* CTA Buttons */}
                 <div className={`flex flex-col sm:flex-row justify-center gap-4 transition-all duration-1000 delay-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+                    <Link
+                        href="#awardees"
+                        className="inline-flex items-center justify-center gap-2.5 rounded-lg border border-amber-300 bg-amber-400 px-6 py-2.5 text-sm font-bold text-slate-950 shadow-lg shadow-amber-500/20 transition-colors hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300 md:px-7 md:py-3"
+                    >
+                        <Trophy aria-hidden="true" className="h-4 w-4" />
+                        View Mumbai Awardees
+                    </Link>
+
                     {/* Go to Home */}
                     <Link
                         href="/"

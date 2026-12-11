@@ -19,7 +19,9 @@ export function MumbaiConcludedPopup({ open, onClose }: { open: boolean; onClose
         try {
             if (sessionStorage.getItem(SEEN_KEY)) return;
         } catch { /* sessionStorage unavailable — show every time */ }
-        const timer = setTimeout(() => setAuto(true), 600);
+        const timer = setTimeout(() => {
+            if (window.location.hash !== "#awardees") setAuto(true);
+        }, 600);
         return () => clearTimeout(timer);
     }, []);
 

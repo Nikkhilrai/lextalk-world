@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { Camera, Globe, Mail } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { OtherReleases } from "../OtherReleases";
 import { MUMBAI_CONCLUDES_HREF, PARTNER_TIERS, RELEASE as R } from "./release-data";
+import attendeeGroupPhoto from "../../../../public/mumbai-2026/press/attendee-group.jpg";
+import registrationPhoto from "../../../../public/mumbai-2026/press/registration-desk.jpg";
 
 const OG_IMAGE = { url: "/mumbai-2026/feedback/og-feedback.jpg", width: 1200, height: 630, alt: "Participants of LexTalk World Mumbai 2026" };
 
@@ -37,6 +39,15 @@ const jsonLd = {
 
 const body = "text-[1.0625rem] leading-[1.85] text-slate-600 mb-6";
 const h2 = "font-serif text-2xl md:text-[1.75rem] font-bold text-slate-900 mt-14 mb-5";
+
+function EventPhoto({ photo, alt, caption }: { photo: StaticImageData; alt: string; caption: string }) {
+    return (
+        <figure className="my-10 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+            <Image src={photo} alt={alt} sizes="(max-width: 768px) 94vw, 704px" className="h-auto w-full" />
+            <figcaption className="px-4 py-3 text-sm leading-relaxed text-slate-600 sm:px-5">{caption}</figcaption>
+        </figure>
+    );
+}
 
 export default function MumbaiConcludesReleasePage() {
     return (
@@ -88,12 +99,26 @@ export default function MumbaiConcludesReleasePage() {
                     {R.lead}
                 </p>
 
+                <EventPhoto
+                    photo={attendeeGroupPhoto}
+                    alt="LexTalk World Mumbai 2026 attendees gathered in front of the conference stage"
+                    caption="Attendees at LexTalk World Mumbai 2026 at the Radisson Blu Mumbai International Airport."
+                />
+
                 <figure className="my-12 border-l-[3px] border-amber-500 pl-6 md:pl-8">
                     <blockquote className="font-serif text-xl md:text-2xl leading-[1.55] text-slate-800 italic">
                         &ldquo;{R.quote.text}&rdquo;
                     </blockquote>
                     <figcaption className="mt-4 text-sm font-semibold uppercase tracking-[0.14em] text-amber-700">— {R.quote.by}</figcaption>
                 </figure>
+
+                <div className="mx-auto max-w-sm">
+                    <EventPhoto
+                        photo={registrationPhoto}
+                        alt="A LexTalk World Mumbai 2026 team member beside the conference registration desk"
+                        caption="The Mumbai 2026 registration desk on December 8."
+                    />
+                </div>
 
                 <h2 className={h2}>Conference Highlights &amp; Strategic Agenda</h2>
                 <p className={body}>{R.highlightsIntro}</p>
@@ -113,6 +138,11 @@ export default function MumbaiConcludesReleasePage() {
                 <h2 className={h2}>Medal of Excellence – Legal Honor Global Awards</h2>
                 <p className={body}>{R.awards}</p>
                 <p className={body}><strong className="font-semibold text-slate-800">Awardee Profiles:</strong> {R.awardees}</p>
+                <p className={body}>
+                    <Link href="/mumbai-2026#awardees" className="font-semibold text-amber-700 underline underline-offset-2 hover:text-amber-800">
+                        View the Mumbai 2026 awardees
+                    </Link>
+                </p>
 
                 <h2 className={h2}>Sponsors &amp; Partners</h2>
                 <p className={body}>{R.sponsors}</p>
