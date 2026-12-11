@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { Calendar, MapPin } from "lucide-react";
 import { MumbaiHero } from "./components/mumbai/MumbaiHero";
 import { MumbaiAwardees } from "./components/mumbai/MumbaiAwardees";
+import { MumbaiAttendeeProfile } from "./components/mumbai/MumbaiAttendeeProfile";
 import { MumbaiKeyHighlights } from "./components/mumbai/MumbaiKeyHighlights";
 import { MumbaiFeaturedIn } from "./components/mumbai/MumbaiFeaturedIn";
 import { MumbaiAbout } from "./components/mumbai/MumbaiAbout";
@@ -101,6 +102,9 @@ export default function Mumbai2026Page() {
             <div className="relative bg-white">
                 <MumbaiAwardees />
                 <MumbaiKeyHighlights />
+                <div className="mx-auto max-w-6xl px-5 pb-16 pt-8 sm:px-8 md:pb-20">
+                    <MumbaiAttendeeProfile />
+                </div>
                 <MumbaiShowguide onOpen={() => setIsShowguideOpen(true)} />
                 <MumbaiFeaturedIn />
                 <MumbaiAbout />

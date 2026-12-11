@@ -2,13 +2,14 @@
 
 import { Download, BookOpen, FileText, Users, Mic, Award } from "lucide-react";
 import { motion } from "framer-motion";
+import { MUMBAI_ATTENDEE_TOTAL } from "./MumbaiAttendeeProfile";
 
 interface MumbaiShowguideProps {
     onOpen: () => void;
 }
 
 const highlights = [
-    { icon: Users, text: "170+ Legal Professionals" },
+    { icon: Users, text: `${MUMBAI_ATTENDEE_TOTAL} Attendees` },
     { icon: Mic, text: "50+ Speakers" },
     { icon: Award, text: "10+ Awardees" },
     { icon: FileText, text: "Event Recap" },

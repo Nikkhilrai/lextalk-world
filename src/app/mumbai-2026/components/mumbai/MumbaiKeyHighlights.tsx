@@ -3,9 +3,10 @@
 import { useState, useEffect, useRef } from "react";
 import { Users, Mic, Award, Building } from "lucide-react";
 import { motion } from "framer-motion";
+import { MUMBAI_ATTENDEE_TOTAL } from "./MumbaiAttendeeProfile";
 
 const highlights = [
-    { icon: Users, number: "170+", label: "Legal Professionals" },
+    { icon: Users, number: String(MUMBAI_ATTENDEE_TOTAL), label: "Attendees" },
     { icon: Mic, number: "50+", label: "Speakers" },
     { icon: Award, number: "10+", label: "Awardees" },
     { icon: Building, number: "10+", label: "Exhibitors" },

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Camera, Globe, Mail } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { MumbaiAttendeeProfile } from "@/app/mumbai-2026/components/mumbai/MumbaiAttendeeProfile";
 import { OtherReleases } from "../OtherReleases";
 import { MUMBAI_CONCLUDES_HREF, PARTNER_TIERS, RELEASE as R } from "./release-data";
 import attendeeGroupPhoto from "../../../../public/mumbai-2026/press/attendee-group.jpg";
@@ -134,6 +135,10 @@ export default function MumbaiConcludesReleasePage() {
 
                 <h2 className={h2}>About the Speakers</h2>
                 <p className={body}>{R.speakers}</p>
+
+                <div className="mt-14">
+                    <MumbaiAttendeeProfile />
+                </div>
 
                 <h2 className={h2}>Medal of Excellence – Legal Honor Global Awards</h2>
                 <p className={body}>{R.awards}</p>
