@@ -37,3 +37,6 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 
 
+## NexCRM lead feed
+
+Set the server-only `WEBSITE_LEADS_FEED_TOKEN` for the website deployment and use the same value in NexCRM. NexCRM polls `/api/integrations/crm-leads` with this bearer token to import saved lead submissions. The feed reads the same records the website admin dashboard uses, so the website forms require no additional configuration.
