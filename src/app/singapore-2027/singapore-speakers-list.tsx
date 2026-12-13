@@ -35,6 +35,12 @@ He is a member of the Chartered Institute for Securities & Investment (CISI) and
         bio: `Jishnu Nair is Counsel and ASEAN Market Strategic Advisor at IBM, with experience across regulatory law, compliance, privacy, AI and cybersecurity. He advises on complex legal and regulatory matters across ASEAN and APAC, with a focus on emerging technology, risk and compliance. Jishnu brings a practical perspective on navigating evolving regulations while enabling responsible technology adoption.`,
     },
     {
+        name: "Ram Kumar Poornachandran",
+        title: "Senior Partner, AZB & Partners",
+        image: "/Singapore-2027/Speaker-images/ram-kumar-poornachandran.jpg",
+        bio: `Ram Kumar Poornachandran is a Senior Partner at AZB & Partners with nearly two decades of experience. He advises multinationals, technology companies and Indian digital platforms on competition law, AI governance and data regulation. Ram is an IAPP-certified AI Governance Professional and a Non-Governmental Advisor to the Competition Commission of India, and served as a special member of the Ministry of Corporate Affairs’ Committee on Digital Competition Law. He holds an LL.M. (National University of Singapore) and a postgraduate diploma in competition economics (King’s College London), and is ranked by Chambers, The Legal 500, Benchmark Litigation, Asialaw and Lexology Index.`,
+    },
+    {
         name: "Pranav Rai",
         title: "Legal Counsel, Hitachi Energy",
         image: `${IMG}/v1791365136/lextalk/singapore-speakers/pranav-rai`,
