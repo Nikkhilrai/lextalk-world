@@ -17,7 +17,11 @@ export default function SingaporeAwardeeConfirmationPage() {
     return (
         <AwardeePassPage
             event={event}
-            theme={{ deep: "#0b1630", mid: "#16264a", accent: "#f5c451", ink: "#a16207", paper: "#f7f6f3" }}
+            theme={{
+                deep: "#0b1630", mid: "#16264a", accent: "#f5c451", ink: "#a16207", paper: "#f7f6f3",
+                // Same Singapore skyline as the event card on the home page.
+                heroImage: "https://images.unsplash.com/photo-1774075884764-be7319c06e08?q=80&w=2000&auto=format&fit=crop",
+            }}
         />
     );
 }
