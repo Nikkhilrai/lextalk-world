@@ -1,22 +1,16 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Calendar, MapPin, ArrowLeft, Clock } from "lucide-react";
+import { Calendar, MapPin, ArrowLeft, Clock, Trophy, Bell } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { RegisterModal } from "@/components/RegisterModal";
-import { Bell } from "lucide-react";
 
 export default function Malaysia2027Page() {
-    const [isVisible, setIsVisible] = useState(false);
     const [isRegisterOpen, setIsRegisterOpen] = useState(false);
-
-    useEffect(() => {
-        setIsVisible(true);
-    }, []);
 
     return (
         <main className="min-h-screen bg-[#050a15]">
@@ -35,7 +29,7 @@ export default function Malaysia2027Page() {
 
                     <motion.div
                         initial={{ opacity: 0, y: -10 }}
-                        animate={isVisible ? { opacity: 1, y: 0 } : {}}
+                        animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6 }}
                     >
                         <Link
@@ -50,7 +44,7 @@ export default function Malaysia2027Page() {
                     {/* Logo */}
                     <motion.div
                         initial={{ opacity: 0, scale: 0.98 }}
-                        animate={isVisible ? { opacity: 1, scale: 1 } : {}}
+                        animate={{ opacity: 1, scale: 1 }}
                         transition={{ duration: 0.8, delay: 0.1 }}
                         className="mb-6"
                     >
@@ -65,10 +59,10 @@ export default function Malaysia2027Page() {
                         </div>
                     </motion.div>
 
-                    {/* Coming Soon badge */}
+                    {/* Award nominations open badge */}
                     <motion.div
                         initial={{ opacity: 0 }}
-                        animate={isVisible ? { opacity: 1 } : {}}
+                        animate={{ opacity: 1 }}
                         transition={{ duration: 0.6, delay: 0.2 }}
                         className="mb-8"
                     >
@@ -77,14 +71,14 @@ export default function Malaysia2027Page() {
                                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
                                 <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-amber-400" />
                             </span>
-                            <span className="text-amber-400 text-[10px] font-bold uppercase tracking-[0.25em]">Coming Soon</span>
+                            <span className="text-amber-400 text-[10px] font-bold uppercase tracking-[0.25em]">Award nominations open</span>
                         </span>
                     </motion.div>
 
                     {/* City name */}
                     <motion.h1
                         initial={{ opacity: 0, y: 20 }}
-                        animate={isVisible ? { opacity: 1, y: 0 } : {}}
+                        animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8, delay: 0.3 }}
                         className="text-5xl md:text-7xl lg:text-8xl font-serif font-bold tracking-[0.15em] uppercase leading-none text-transparent mb-6"
                         style={{
@@ -97,19 +91,18 @@ export default function Malaysia2027Page() {
 
                     <motion.p
                         initial={{ opacity: 0, y: 16 }}
-                        animate={isVisible ? { opacity: 1, y: 0 } : {}}
+                        animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.7, delay: 0.4 }}
                         className="text-slate-400 text-base md:text-lg max-w-xl leading-relaxed mb-10"
                     >
                         <span className="block text-white font-serif text-xl md:text-2xl mb-3">International Arbitration and Enterprise Risk</span>
-                        LexTalk World comes to Kuala Lumpur on 29 April 2027. We&apos;re finalising the venue and
-                        speaker lineup — full details and registration will be announced soon.
+                        LexTalk World comes to Kuala Lumpur on 29 April 2027. Nominations are now open for the Legal Honor Global Awards. We’ll announce the venue and speaker lineup soon.
                     </motion.p>
 
                     {/* Details strip */}
                     <motion.div
                         initial={{ opacity: 0, y: 14 }}
-                        animate={isVisible ? { opacity: 1, y: 0 } : {}}
+                        animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.5 }}
                         className="flex flex-wrap items-center justify-center gap-3 mb-14"
                     >
@@ -130,23 +123,24 @@ export default function Malaysia2027Page() {
                     {/* CTA row */}
                     <motion.div
                         initial={{ opacity: 0, y: 12 }}
-                        animate={isVisible ? { opacity: 1, y: 0 } : {}}
+                        animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.6 }}
                         className="flex flex-col sm:flex-row items-center justify-center gap-4"
                     >
+                        <Link
+                            href="/malaysia-2027/nominate"
+                            className="group inline-flex items-center justify-center gap-2.5 px-8 py-3.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm rounded-lg transition-all duration-300 shadow-lg shadow-amber-500/20 hover:shadow-xl hover:shadow-amber-500/30"
+                        >
+                            <Trophy className="w-4 h-4" />
+                            Submit an Award Nomination
+                        </Link>
                         <button
                             onClick={() => setIsRegisterOpen(true)}
-                            className="group inline-flex items-center justify-center gap-2.5 px-8 py-3.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm rounded-lg transition-all duration-300 shadow-lg shadow-amber-500/20 hover:shadow-xl hover:shadow-amber-500/30"
+                            className="inline-flex items-center gap-2.5 px-8 py-3.5 border border-white/15 text-white/80 font-semibold text-sm rounded-lg hover:bg-white hover:text-slate-900 hover:border-white transition-all duration-300"
                         >
                             <Bell className="w-4 h-4" />
                             Notify Me — Register Interest
                         </button>
-                        <Link
-                            href="/#events"
-                            className="inline-flex items-center gap-2.5 px-8 py-3.5 border border-white/15 text-white/80 font-semibold text-sm rounded-lg hover:bg-white hover:text-slate-900 hover:border-white transition-all duration-300"
-                        >
-                            Explore Our Upcoming Events
-                        </Link>
                     </motion.div>
                 </div>
             </section>

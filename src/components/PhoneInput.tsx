@@ -11,37 +11,27 @@ interface PhoneInputProps {
     name?: string;
     id?: string;
     required?: boolean;
+    defaultCountry?: string;
     dropdownDirection?: "up" | "down";
     variant?: "underlined" | "pill";
 }
 
-export function PhoneInput({ value, onChange, name, id, required, dropdownDirection = "down", variant = "underlined" }: PhoneInputProps) {
+export function PhoneInput({ value, onChange, name, id, required, defaultCountry, dropdownDirection = "down", variant = "underlined" }: PhoneInputProps) {
     const [isOpen, setIsOpen] = useState(false);
     const [searchQuery, setSearchQuery] = useState("");
-    const [selectedCountry, setSelectedCountry] = useState<Country>(DEFAULT_COUNTRY);
-    const [phoneNumber, setPhoneNumber] = useState("");
+    const [countryChoice, setSelectedCountry] = useState<Country>(() =>
+        COUNTRIES_DATA.find(c => c.name === defaultCountry) ?? DEFAULT_COUNTRY
+    );
+    const [localNumber, setLocalNumber] = useState("");
     const wrapperRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
 
-    // Initialize state from value prop if provided
-    useEffect(() => {
-        if (value && !phoneNumber) {
-            // Check if value starts with a plus and has a space
-            if (value.startsWith("+") && value.includes(" ")) {
-                const [dialCode, ...rest] = value.split(" ");
-                const number = rest.join("");
-                setPhoneNumber(number);
-
-                // Find matching country
-                const country = COUNTRIES_DATA.find(c => c.dialCode === dialCode);
-                if (country) {
-                    setSelectedCountry(country);
-                }
-            } else {
-                setPhoneNumber(value);
-            }
-        }
-    }, [value, phoneNumber]);
+    // A saved number takes precedence over the event default when going back a step.
+    const parts = value?.match(/^(\+[\d-]+) (.*)$/);
+    const phoneNumber = parts ? parts[2].replace(/ /g, "") : value ?? localNumber;
+    const selectedCountry = parts && parts[1] !== countryChoice.dialCode
+        ? COUNTRIES_DATA.find(c => c.dialCode === parts[1]) ?? countryChoice
+        : countryChoice;
 
     // Filter countries based on search (by name, code, or dial code)
     const filteredCountries = useMemo(() => {
@@ -64,14 +54,14 @@ export function PhoneInput({ value, onChange, name, id, required, dropdownDirect
         return () => document.removeEventListener("mousedown", handleClickOutside);
     }, []);
 
-    // Update the full value when country or phone changes
-    useEffect(() => {
-        const fullNumber = phoneNumber ? `${selectedCountry.dialCode} ${phoneNumber}` : "";
-        onChange?.(fullNumber);
-    }, [selectedCountry, phoneNumber, onChange]);
+    function updatePhone(country: Country, number: string) {
+        setSelectedCountry(country);
+        setLocalNumber(number);
+        onChange?.(number ? `${country.dialCode} ${number}` : "");
+    }
 
     const handleSelectCountry = (country: Country) => {
-        setSelectedCountry(country);
+        updatePhone(country, phoneNumber);
         setIsOpen(false);
         setSearchQuery("");
         inputRef.current?.focus();
@@ -164,7 +154,7 @@ export function PhoneInput({ value, onChange, name, id, required, dropdownDirect
                         id={id}
                         required={required}
                         value={phoneNumber}
-                        onChange={(e) => setPhoneNumber(e.target.value.replace(/[^0-9]/g, ""))}
+                        onChange={(e) => updatePhone(selectedCountry, e.target.value.replace(/[^0-9]/g, ""))}
                         className={cn(
                             "peer w-full py-2 bg-transparent text-slate-900 transition-all outline-none text-base font-medium px-1",
                             variant === "underlined" ? "border-b border-slate-300 focus:border-amber-500 placeholder-transparent" : "border-0 placeholder:text-slate-300 py-3",
@@ -176,9 +166,9 @@ export function PhoneInput({ value, onChange, name, id, required, dropdownDirect
                             htmlFor={id}
                             className={cn(
                                 "absolute left-0 transition-all duration-200 pointer-events-none",
-                                (phoneNumber || (typeof document !== "undefined" && document.activeElement === inputRef.current))
+                                phoneNumber
                                     ? "-top-4 text-xs text-amber-600 font-semibold"
-                                    : "top-2 text-slate-400 text-base"
+                                    : "top-2 text-slate-400 text-base peer-focus:-top-4 peer-focus:text-xs peer-focus:text-amber-600 peer-focus:font-semibold"
                             )}
                         >
                             Contact Number

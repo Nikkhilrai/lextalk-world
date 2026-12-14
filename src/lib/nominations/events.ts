@@ -33,6 +33,7 @@ export type NominationEvent = {
         dateChip: string;
         venueChip: string;
         defaultCountry: string;
+        checkoutColor?: string;
         juryNote: string;
         essayHints: Record<"essayReach" | "essayAchievements" | "essayInnovation" | "essayFuture", string>;
         paidMessage: string;
@@ -290,9 +291,72 @@ export const SINGAPORE_EVENT = build({
     },
 });
 
+export const MALAYSIA_PASS_USD = 1000;
+const malaysiaReview = [
+    "The Legal Honor Global Awards Jury Panel will evaluate your nomination. The Awards Committee will email your scorecard. The qualifying score is 80 out of 100.",
+    `If selected, you will need to register for the USD ${MALAYSIA_PASS_USD.toLocaleString("en-US")} Awardee Pass for LexTalk World Malaysia on 29 April 2027. Otherwise, we will refund your nomination fee in full.`,
+];
+
+export const MALAYSIA_EVENT = build({
+    event: "malaysia-2027",
+    eventName: "Legal Honor Global Awards 2027 - Malaysia",
+    conferenceName: "LexTalk World Malaysia 2027",
+    details: "29 April 2027 · Kuala Lumpur, Malaysia",
+    feeUsd: 50,
+    jury: "Legal Honor Global Awards Jury Panel",
+    categoryGroups: CATEGORY_GROUPS,
+    individualRoles: INDIVIDUAL_ROLES,
+    firmTypes: FIRM_TYPES,
+    labels: {
+        ...FIELD_LABELS,
+        individualRole: "Professional role",
+        firmType: "Organisation type",
+        roleOther: "Other role or organisation type",
+        highestEducation: "Highest qualification",
+        educationInstitute: "University or institution",
+        dualQualified: "Are you a dual-qualified lawyer?",
+        barYear: "Year first admitted to the bar",
+        barName: "Bar or jurisdiction",
+        awardsReceived: "Previous award nominations or honours",
+        orgName: "Organisation, firm or department",
+        currentPosition: "Current position",
+        positionTenure: "Time in your current position",
+        website: "Website or LinkedIn profile",
+        totalYearsPractice: "Years in practice or business",
+        category: "Award category",
+        addressPostal: "Postcode",
+        essayReach: "Describe your professional experience and the scope of your work.",
+        essayAchievements: "What have you achieved and how has it influenced your industry?",
+        essayInnovation: "How have you introduced new ideas into your practice?",
+        essayFuture: "How are you preparing for changes in your profession?",
+    },
+    ui: {
+        badge: "Legal Honor Global Awards",
+        heroHighlight: "Malaysia 2027",
+        heroBlurb: "Recognising excellence in international arbitration, enterprise risk and legal practice.",
+        dateChip: "29 April 2027",
+        venueChip: "Kuala Lumpur, Malaysia",
+        defaultCountry: "Malaysia",
+        checkoutColor: "#09554f",
+        juryNote: "The Legal Honor Global Awards Jury Panel reviews each nomination. The qualifying score is 80 out of 100.",
+        essayHints: MUMBAI_ESSAY_HINTS,
+        paidMessage: "We’ve received your nomination fee and emailed your confirmation. The Awards Committee will email your scorecard after the review.",
+        exploreHref: "/malaysia-2027",
+        exploreLabel: "Explore LexTalk World Malaysia",
+    },
+    email: {
+        award: "Legal Honor Global Awards Malaysia 2027",
+        nextSteps: ["If you haven’t paid the nomination fee yet, please complete payment to begin the review.", ...malaysiaReview],
+        afterPayment: malaysiaReview,
+        replyTo: "info@lextalkworld.in",
+        detailsHref: "/malaysia-2027",
+    },
+});
+
 export const NOMINATION_EVENTS: Record<string, NominationEvent> = {
     [MUMBAI_EVENT.event]: MUMBAI_EVENT,
     [SINGAPORE_EVENT.event]: SINGAPORE_EVENT,
+    [MALAYSIA_EVENT.event]: MALAYSIA_EVENT,
 };
 
 /** Events whose awards have been presented: no new nominations or nomination payments. */

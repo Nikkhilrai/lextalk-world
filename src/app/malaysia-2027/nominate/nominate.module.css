@@ -1,0 +1,167 @@
+.page {
+    --jade: #09554f;
+    --gold: #f3cf90;
+    --color-slate-900: #073f3b;
+    --color-slate-800: #143e3b;
+    --color-slate-700: #2a4b49;
+    --color-slate-600: #425c5b;
+    --color-slate-500: #526b68;
+    --color-slate-400: #607774;
+    --color-slate-200: #d6e2df;
+    --color-slate-100: #e7eeeb;
+    --color-slate-50: #f5f9f7;
+    --color-amber-700: #12685e;
+    --color-amber-600: #94601c;
+    --color-amber-500: #11796d;
+    --color-amber-400: var(--gold);
+    --color-amber-200: #ecdab8;
+    --color-amber-50: #fff9ec;
+    --color-orange-500: #07514b;
+    background: #f5f6f1;
+}
+
+.page > div, .page footer { background: transparent; }
+.hero {
+    position: relative;
+    isolation: isolate;
+    background: #033a39;
+    color: white;
+    margin-bottom: 2.5rem;
+}
+.hero .skyline {
+    left: auto !important;
+    width: clamp(690px, 63%, 1160px) !important;
+    object-fit: cover;
+    object-position: 50% 6%;
+    z-index: -3;
+    mask-image: linear-gradient(to right, transparent, black 40%);
+}
+.hero::before, .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: linear-gradient(90deg, #022c2d 0%, #033a39d9 33%, transparent 75%),
+        linear-gradient(0deg, #012f2ebf, transparent 42%, #01282970);
+}
+.hero::after {
+    z-index: -1;
+    opacity: .18;
+    background: url(/malaysia-2027/songket.svg);
+    mask-image: linear-gradient(100deg, black, transparent 32%);
+}
+.intro { padding: 2.5rem 0 3rem; }
+.kicker, .location, .location span, .fees dt, .terms summary {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+}
+.kicker {
+    color: var(--gold);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+}
+.intro h1 {
+    margin: .7rem 0;
+    font-size: clamp(2.9rem, 5vw, 4.65rem);
+    font-weight: 500;
+    letter-spacing: -.035em;
+    line-height: 1.12;
+}
+.intro em, .location svg { color: var(--gold); }
+.edition { font-size: 1.15rem; letter-spacing: .03em; }
+.location { margin-top: 1.5rem; gap: 1.2rem; font-size: .9rem; }
+.location span + span { border-left: 1px solid #ffffff50; padding-left: 1.2rem; }
+
+.page aside { padding: .75rem .5rem; }
+.page aside [aria-current] > span:last-of-type {
+    background: var(--jade);
+    box-shadow: 0 0 0 3px #f5f6f1, 0 0 0 4px #c89d5f;
+}
+.page [data-jury] {
+    background: transparent;
+    border-width: 1px 0 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 1.25rem 0 0;
+}
+.page [data-nomination-card] {
+    border-radius: 1.1rem;
+    box-shadow: 0 14px 40px #0b41390d;
+}
+.page [data-nomination-card] > :first-child {
+    height: 3px;
+    background: linear-gradient(90deg, #b68441, #f5dfb3, #bd8b47);
+}
+.page [data-nomination-card] h2 { font-weight: 600; }
+.page [data-nomination-card] label:has(input:focus-visible) {
+    outline: 2px solid var(--jade);
+    outline-offset: 3px;
+}
+.fees {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 1.35rem 0;
+    border: 1px solid #d7e7e2;
+    border-radius: .85rem;
+    background: #f3f9f6;
+    color: var(--jade);
+}
+.fees > div { padding: 0 1.5rem; }
+.fees > div + div { border-left: 1px solid #cbdfd9; }
+.fees dt { font-size: .88rem; font-weight: 600; }
+.fees dt svg { color: #926325; }
+.fees dd:first-of-type {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin: .2rem 0 .4rem;
+    line-height: 1.35;
+}
+.fees dd:last-child {
+    color: #445f5a;
+    font-size: .85rem;
+    line-height: 1.5;
+}
+.terms details { border-bottom: 1px solid #dbe5e0; }
+.terms summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 1.25rem 0;
+    justify-content: space-between;
+    color: var(--jade);
+    font-weight: 600;
+    font-size: .95rem;
+}
+.terms summary::-webkit-details-marker { display: none; }
+.terms summary svg { flex-shrink: 0; }
+.terms details[open] { padding-bottom: 1.5rem; }
+.terms details[open] summary svg { transform: rotate(180deg); }
+
+@media (max-width: 900px) {
+    .hero .skyline { width: 100% !important; object-position: 55% 10%; }
+    .hero::before { background: linear-gradient(90deg, #022c2df5, #032f2eb8 48%, #00242420); }
+    .hero { margin-bottom: 1.5rem; }
+}
+@media (max-width: 640px) {
+    .hero .skyline { object-position: 63% center; }
+    .hero::before { background: linear-gradient(90deg, #032e30fa, #012e3085 75%, #00242420),
+        linear-gradient(0deg, #002724e6, transparent 52%, #00242470); }
+    .intro { padding: 1.8rem 0; }
+    .page [data-nomination-card] :is(input, select, textarea) { font-size: 1rem; }
+    .intro h1 { font-size: clamp(2.3rem, 10vw, 3rem); }
+    .intro em { display: block; }
+    .edition { font-size: 1rem; }
+    .kicker { letter-spacing: .13em; font-size: .63rem; }
+    .location { flex-wrap: wrap; gap: .65rem; font-size: .78rem; }
+    .location span { gap: .35rem; }
+    .location span + span { padding-left: .65rem; }
+    .fees { grid-template-columns: 1fr; padding: 0 1rem; }
+    .fees > div { padding: 1rem 0; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .4rem; }
+    .fees > div + div { border: 0; border-top: 1px solid #cbdfd9; }
+    .fees dt { font-size: .81rem; gap: .35rem; }
+    .fees dd:first-of-type { font-size: 1.1rem; margin: 0; }
+    .fees dd:last-child { grid-column: 1 / -1; font-size: .8rem; }
+}

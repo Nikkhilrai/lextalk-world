@@ -7,7 +7,7 @@ import Script from "next/script";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
     ArrowLeft, ArrowRight, Award, Briefcase, CalendarDays, Check, CreditCard, FileText, GraduationCap, ImageIcon,
-    Loader2, Lock, MapPin, ShieldCheck, Sparkles, Star, Trophy, UploadCloud, UserRound, X,
+    Loader2, Lock, MapPin, ShieldCheck, Sparkles, Trophy, UploadCloud, UserRound, X,
 } from "lucide-react";
 import { PhoneInput } from "@/components/PhoneInput";
 import { COUNTRIES_DATA } from "@/lib/countries";
@@ -17,7 +17,10 @@ import {
 } from "@/lib/nominations/mumbai-2026";
 import { nominationEvent } from "@/lib/nominations/events";
 
-declare global { interface Window { Razorpay: any } }
+type RazorpayCheckout = new (options: Record<string, unknown>) => {
+    on(event: "payment.failed", handler: (response: { error?: { description?: string } }) => void): void;
+    open(): void;
+};
 
 type Step = 1 | 2 | 3 | 4 | 5 | 6;
 
@@ -84,7 +87,7 @@ function fileSize(bytes: number) {
  * The multi-step award nomination form, shared by every event in
  * lib/nominations/events.ts. `terms` is the event's own Terms & Conditions.
  */
-export function AwardNominationForm({ eventKey, terms }: { eventKey: string; terms: React.ReactNode }) {
+export function AwardNominationForm({ eventKey, terms, header }: { eventKey: string; terms: React.ReactNode; header?: React.ReactNode }) {
     const EVENT = nominationEvent(eventKey)!;
     const FIELD_LABELS = EVENT.labels;
     const STEPS = stepsFor(EVENT.feeUsd);
@@ -109,7 +112,7 @@ export function AwardNominationForm({ eventKey, terms }: { eventKey: string; ter
     const [paid, setPaid] = useState(false);
 
     const topRef = useRef<HTMLDivElement>(null);
-    const firstRender = useRef(true);
+    const lastStep = useRef(1);
     const shown = useMemo(() => visibleFields(a), [a]);
 
     const set = useCallback(<K extends FieldKey>(key: K, value: NominationAnswers[K]) => {
@@ -131,7 +134,9 @@ export function AwardNominationForm({ eventKey, terms }: { eventKey: string; ter
     }, []);
 
     useEffect(() => {
-        if (firstRender.current) { firstRender.current = false; return; }
+        const progress = paid ? 7 : step;
+        if (lastStep.current === progress) return;
+        lastStep.current = progress;
         topRef.current?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
     }, [step, paid, reduceMotion]);
 
@@ -139,7 +144,7 @@ export function AwardNominationForm({ eventKey, terms }: { eventKey: string; ter
         if (step === 6 && !fee) {
             fetch(`/api/award-nominations/fee?event=${EVENT.event}`).then(r => r.json()).then(setFee).catch(() => setFee({ usd: `USD ${EVENT.feeUsd}`, inr: null }));
         }
-    }, [step, fee]);
+    }, [step, fee, EVENT.event, EVENT.feeUsd]);
 
     const next = () => {
         const errs = validateNomination(a, step as 1 | 2 | 3 | 4 | 5);
@@ -221,8 +226,8 @@ export function AwardNominationForm({ eventKey, terms }: { eventKey: string; ter
                 setFileWarning(`Your nomination was saved, but ${failed.length === 1 ? "this file" : "these files"} didn't upload: ${failed.join(", ")}. Please reply to your confirmation email with ${failed.length === 1 ? "it" : "them"} attached.`);
             }
             setStep(6);
-        } catch (err: any) {
-            setSubmitError(err.message || "Something went wrong. Please try again.");
+        } catch (err: unknown) {
+            setSubmitError(err instanceof Error && err.message || "Something went wrong. Please try again.");
         } finally {
             setSubmitting(null);
         }
@@ -230,7 +235,8 @@ export function AwardNominationForm({ eventKey, terms }: { eventKey: string; ter
 
     const pay = async (currency: "USD" | "INR") => {
         if (!saved) return;
-        if (!window.Razorpay) { setPayError("The payment window is still loading. Please try again in a moment."); return; }
+        const checkout = (window as Window & { Razorpay?: RazorpayCheckout }).Razorpay;
+        if (!checkout) { setPayError("The payment window is still loading. Please try again in a moment."); return; }
         setPaying(currency);
         setPayError(null);
         try {
@@ -241,7 +247,7 @@ export function AwardNominationForm({ eventKey, terms }: { eventKey: string; ter
             const order = await res.json();
             if (!res.ok) throw new Error(order.error || "Could not start the payment");
 
-            const rzp = new window.Razorpay({
+            const rzp = new checkout({
                 key: order.keyId,
                 amount: order.amount,
                 currency: order.currency,
@@ -249,8 +255,8 @@ export function AwardNominationForm({ eventKey, terms }: { eventKey: string; ter
                 name: "LexTalk World",
                 description: `Nomination Fee — ${EVENT.eventName}`,
                 prefill: { name: order.name, email: order.email, contact: order.phone?.replace(/[^\d+]/g, "") },
-                theme: { color: "#f59e0b" },
-                handler: async (response: any) => {
+                theme: { color: EVENT.ui.checkoutColor ?? "#f59e0b" },
+                handler: async (response: Record<string, string>) => {
                     try {
                         const v = await fetch(`/api/award-nominations/${saved.id}/verify`, {
                             method: "POST", headers: { "Content-Type": "application/json" },
@@ -259,21 +265,21 @@ export function AwardNominationForm({ eventKey, terms }: { eventKey: string; ter
                         const vj = await v.json();
                         if (!v.ok) throw new Error(vj.error || "Could not confirm the payment");
                         setPaid(true);
-                    } catch (err: any) {
-                        setPayError(`${err.message}. If money was deducted, our team will contact you — no need to pay again.`);
+                    } catch (err: unknown) {
+                        setPayError(`${err instanceof Error ? err.message : "Payment verification failed"}. If money was deducted, our team will contact you — no need to pay again.`);
                     } finally {
                         setPaying(null);
                     }
                 },
                 modal: { ondismiss: () => setPaying(null) },
             });
-            rzp.on("payment.failed", (resp: any) => {
+            rzp.on("payment.failed", (resp) => {
                 setPayError(resp?.error?.description || "The payment failed. Please try again.");
                 setPaying(null);
             });
             rzp.open();
-        } catch (err: any) {
-            setPayError(err.message || "Could not start the payment.");
+        } catch (err: unknown) {
+            setPayError(err instanceof Error && err.message || "Could not start the payment.");
             setPaying(null);
         }
     };
@@ -363,36 +369,40 @@ export function AwardNominationForm({ eventKey, terms }: { eventKey: string; ter
         <div className="relative min-h-screen bg-[#faf8f4] overflow-x-clip">
             <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
 
-            {/* Ambient background */}
-            <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(ellipse_at_top,rgba(245,158,11,0.16),transparent_65%)]" />
-            <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[560px] opacity-[0.35] [background-image:linear-gradient(rgba(15,23,42,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(15,23,42,0.04)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:linear-gradient(to_bottom,black,transparent)]" />
+            {header ?? (
+                <>
+                    {/* Ambient background */}
+                    <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(ellipse_at_top,rgba(245,158,11,0.16),transparent_65%)]" />
+                    <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[560px] opacity-[0.35] [background-image:linear-gradient(rgba(15,23,42,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(15,23,42,0.04)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:linear-gradient(to_bottom,black,transparent)]" />
 
-            {/* Logo */}
-            <header className="relative z-10 flex justify-center pt-8 md:pt-10">
-                <Link href="/" aria-label="LexTalk World home" className="inline-flex">
-                    <Image src="/logo/lextalkworld-logo.png" alt="LexTalk World" width={494} height={150} priority className="h-11 md:h-14 w-auto" />
-                </Link>
-            </header>
+                    {/* Logo */}
+                    <header className="relative z-10 flex justify-center pt-8 md:pt-10">
+                        <Link href="/" aria-label="LexTalk World home" className="inline-flex">
+                            <Image src="/logo/lextalkworld-logo.png" alt="LexTalk World" width={494} height={150} priority className="h-11 md:h-14 w-auto" />
+                        </Link>
+                    </header>
 
-            {/* Hero */}
-            <div ref={topRef} className="relative z-10 max-w-3xl mx-auto px-4 pt-10 md:pt-14 pb-10 text-center scroll-mt-4">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 border border-amber-200 text-amber-700 text-xs font-bold uppercase tracking-[0.2em] shadow-sm">
-                    <Trophy className="w-3.5 h-3.5" /> {EVENT.ui.badge}
-                </div>
-                <h1 className="mt-5 font-serif text-[2.1rem] leading-tight md:text-5xl font-bold text-slate-900">
-                    Nominate for <span className="bg-gradient-to-r from-amber-600 to-orange-500 bg-clip-text text-transparent">{EVENT.ui.heroHighlight}</span>
-                </h1>
-                <p className="mt-4 text-slate-600 md:text-lg max-w-xl mx-auto">
-                    {EVENT.ui.heroBlurb}
-                </p>
-                <div className="mt-6 flex flex-wrap justify-center gap-2 text-[13px] text-slate-700">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm"><CalendarDays className="w-3.5 h-3.5 text-amber-600" /> {EVENT.ui.dateChip}</span>
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm"><MapPin className="w-3.5 h-3.5 text-amber-600" /> {EVENT.ui.venueChip}</span>
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm"><ShieldCheck className="w-3.5 h-3.5 text-amber-600" /> USD {EVENT.feeUsd} fee · refundable</span>
-                </div>
-            </div>
+                    {/* Hero */}
+                    <div ref={topRef} className="relative z-10 max-w-3xl mx-auto px-4 pt-10 md:pt-14 pb-10 text-center scroll-mt-4">
+                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 border border-amber-200 text-amber-700 text-xs font-bold uppercase tracking-[0.2em] shadow-sm">
+                            <Trophy className="w-3.5 h-3.5" /> {EVENT.ui.badge}
+                        </div>
+                        <h1 className="mt-5 font-serif text-[2.1rem] leading-tight md:text-5xl font-bold text-slate-900">
+                            Nominate for <span className="bg-gradient-to-r from-amber-600 to-orange-500 bg-clip-text text-transparent">{EVENT.ui.heroHighlight}</span>
+                        </h1>
+                        <p className="mt-4 text-slate-600 md:text-lg max-w-xl mx-auto">
+                            {EVENT.ui.heroBlurb}
+                        </p>
+                        <div className="mt-6 flex flex-wrap justify-center gap-2 text-[13px] text-slate-700">
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm"><CalendarDays className="w-3.5 h-3.5 text-amber-600" /> {EVENT.ui.dateChip}</span>
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm"><MapPin className="w-3.5 h-3.5 text-amber-600" /> {EVENT.ui.venueChip}</span>
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm"><ShieldCheck className="w-3.5 h-3.5 text-amber-600" /> USD {EVENT.feeUsd} fee · refundable</span>
+                        </div>
+                    </div>
+                </>
+            )}
 
-            <div className="relative z-10 max-w-6xl mx-auto px-4 pb-20 grid lg:grid-cols-[260px_1fr] gap-6 lg:gap-10 items-start">
+            <div ref={header ? topRef : undefined} className="relative z-10 max-w-6xl mx-auto px-4 pb-20 scroll-mt-6 grid lg:grid-cols-[260px_1fr] gap-6 lg:gap-10 items-start">
                 {/* Stepper — vertical on desktop */}
                 <aside className="hidden lg:block sticky top-8">
                     <ol className="relative space-y-1">
@@ -401,7 +411,7 @@ export function AwardNominationForm({ eventKey, terms }: { eventKey: string; ter
                             const done = n < current;
                             const active = n === current;
                             return (
-                                <li key={s.title} className="relative flex gap-4 pb-6 last:pb-0">
+                                <li key={s.title} aria-current={active ? "step" : undefined} className="relative flex gap-4 pb-6 last:pb-0">
                                     {i < STEPS.length - 1 && (
                                         <span className={`absolute left-[17px] top-10 bottom-1 w-px ${done ? "bg-amber-400" : "bg-slate-200"}`} />
                                     )}
@@ -418,7 +428,7 @@ export function AwardNominationForm({ eventKey, terms }: { eventKey: string; ter
                             );
                         })}
                     </ol>
-                    <div className="mt-8 p-4 rounded-2xl bg-white border border-slate-200 shadow-sm text-xs text-slate-600 leading-relaxed">
+                    <div data-jury className="mt-8 p-4 rounded-2xl bg-white border border-slate-200 shadow-sm text-xs text-slate-600 leading-relaxed">
                         <p className="font-semibold text-slate-800 flex items-center gap-1.5 mb-1"><Award className="w-3.5 h-3.5 text-amber-600" /> Independent jury</p>
                         {EVENT.ui.juryNote}
                     </div>
@@ -439,7 +449,7 @@ export function AwardNominationForm({ eventKey, terms }: { eventKey: string; ter
                     </div>
 
                     {/* Card */}
-                    <div className="bg-white rounded-3xl border border-slate-200/80 shadow-[0_24px_60px_-28px_rgba(15,23,42,0.25)] overflow-hidden">
+                    <div data-nomination-card className="bg-white rounded-3xl border border-slate-200/80 shadow-[0_24px_60px_-28px_rgba(15,23,42,0.25)] overflow-hidden">
                         <div className="h-1 bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500" />
                         <div className="p-5 sm:p-8 md:p-10">
                             {/* Honeypot */}
@@ -479,7 +489,7 @@ export function AwardNominationForm({ eventKey, terms }: { eventKey: string; ter
                                             </div>
                                             <div>
                                                 <FieldLabel htmlFor="phone" required>{FIELD_LABELS.phone}</FieldLabel>
-                                                <PhoneInput value={a.phone} onChange={onPhone} name="phone" id="phone" required />
+                                                <PhoneInput defaultCountry={EVENT.ui.defaultCountry} variant={header ? "pill" : "underlined"} value={a.phone} onChange={onPhone} name="phone" id="phone" required />
                                                 <ErrorText>{errors.phone}</ErrorText>
                                             </div>
                                             {text("email", { type: "email", placeholder: "name@example.com" })}
