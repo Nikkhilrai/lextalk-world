@@ -4,8 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import Script from "next/script";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, Award, CalendarDays, Check, CreditCard, Globe2, Loader2, Lock, Mail, MapPin, Pencil, ShieldCheck } from "lucide-react";
+import { useState } from "react";
+import { ArrowLeft, ArrowRight, Award, CalendarDays, Check, CreditCard, Loader2, Lock, Mail, MapPin, Pencil, ShieldCheck } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PhoneInput } from "@/components/PhoneInput";
@@ -13,7 +13,6 @@ import type { AwardeeEvent, AwardeePass } from "@/lib/awardee-passes";
 import type { AwardeeTheme } from "@/lib/awardee-themes";
 
 type Details = { firstName: string; lastName: string; email: string; phone: string; organization: string; designation: string };
-type Currency = "USD" | "INR";
 type RazorpayResponse = { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string };
 type RazorpayInstance = { open: () => void; on: (e: string, cb: (r: { error?: { description?: string } }) => void) => void };
 type RazorpayCtor = new (o: Record<string, unknown>) => RazorpayInstance;
@@ -39,17 +38,10 @@ export function AwardeeCheckout({ event, pass, theme }: { event: AwardeeEvent; p
     const [step, setStep] = useState<1 | 2>(1);
     const [d, setD] = useState<Details>(EMPTY);
     const [errors, setErrors] = useState<Partial<Record<keyof Details, string>>>({});
-    const [currency, setCurrency] = useState<Currency>("USD");
-    const [inrRate, setInrRate] = useState<number | null>(null);
     const [sdkReady, setSdkReady] = useState(false);
     const [paying, setPaying] = useState(false);
     const [payError, setPayError] = useState<string | null>(null);
 
-    useEffect(() => {
-        fetch("/api/currency/convert").then(r => r.json()).then(j => setInrRate(typeof j.rate === "number" ? j.rate : null)).catch(() => {});
-    }, []);
-
-    const inr = inrRate ? Math.round(pass.priceUsd * inrRate) : null;
     const cartItems = [{ id: pass.id, name: `${pass.name} · ${event.label}`, price: pass.priceUsd, quantity: 1 }];
 
     const set = (k: keyof Details, v: string) => {
@@ -81,7 +73,7 @@ export function AwardeeCheckout({ event, pass, theme }: { event: AwardeeEvent; p
         try {
             const res = await fetch("/api/razorpay/create-order", {
                 method: "POST", headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ currency, cartItems }),
+                body: JSON.stringify({ currency: "USD", cartItems }),
             });
             const order = await res.json();
             if (!res.ok) throw new Error(order.error || "We couldn't start the payment.");
@@ -225,35 +217,18 @@ export function AwardeeCheckout({ event, pass, theme }: { event: AwardeeEvent; p
                                     </button>
                                 </div>
 
-                                <fieldset className="mt-8 min-w-0">
-                                    <legend className="mb-3 text-[13px] font-semibold text-slate-700">How would you like to pay?</legend>
-                                    <div className="grid gap-3 sm:grid-cols-2">
-                                        {([
-                                            { c: "USD" as const, icon: Globe2, title: "US dollars", sub: "International credit and debit cards", amount: `${usd(pass.priceUsd)} USD` },
-                                            { c: "INR" as const, icon: CreditCard, title: "Indian rupees", sub: "UPI, Indian cards and net banking", amount: inr ? `₹${inr.toLocaleString("en-IN")}` : "Loading rate…" },
-                                        ]).map(o => {
-                                            const on = currency === o.c;
-                                            return (
-                                                <label key={o.c} className="relative flex cursor-pointer flex-col gap-3 rounded-2xl border-2 p-5 transition"
-                                                    style={{ borderColor: on ? theme.ink : "#e2e8f0", background: on ? `${theme.ink}0d` : "white" }}>
-                                                    <input type="radio" name="currency" value={o.c} checked={on} onChange={() => setCurrency(o.c)} className="sr-only" />
-                                                    <span className="flex items-center justify-between">
-                                                        <o.icon className="h-5 w-5" style={{ color: theme.ink }} />
-                                                        <span className="flex h-5 w-5 items-center justify-center rounded-full border-2" style={{ borderColor: on ? theme.ink : "#cbd5e1", background: on ? theme.ink : "transparent" }}>
-                                                            {on && <Check className="h-3 w-3 text-white" strokeWidth={3} />}
-                                                        </span>
-                                                    </span>
-                                                    <span>
-                                                        <span className="block font-semibold text-slate-900">{o.title}</span>
-                                                        <span className="block text-xs text-slate-500">{o.sub}</span>
-                                                    </span>
-                                                    <span className="font-serif text-2xl text-slate-900">{o.amount}</span>
-                                                </label>
-                                            );
-                                        })}
+                                <div className="mt-8 flex items-center justify-between gap-4 rounded-2xl border-2 p-5" style={{ borderColor: theme.ink, background: `${theme.ink}0d` }}>
+                                    <div className="flex items-center gap-3">
+                                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white" style={{ color: theme.ink }}>
+                                            <CreditCard className="h-5 w-5" />
+                                        </span>
+                                        <span>
+                                            <span className="block font-semibold text-slate-900">Amount due</span>
+                                            <span className="block text-xs text-slate-500">Paid in US dollars by credit or debit card</span>
+                                        </span>
                                     </div>
-                                    {currency === "INR" && <p className="mt-3 text-xs text-slate-500">Converted at today’s exchange rate. The exact amount is shown in the payment window.</p>}
-                                </fieldset>
+                                    <span className="font-serif text-2xl text-slate-900 whitespace-nowrap">{usd(pass.priceUsd)} USD</span>
+                                </div>
 
                                 {payError && <div role="alert" className="mt-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">{payError}</div>}
 
@@ -261,11 +236,11 @@ export function AwardeeCheckout({ event, pass, theme }: { event: AwardeeEvent; p
                                     <button type="button" onClick={() => setStep(1)} className="inline-flex items-center gap-2 text-sm text-slate-600 hover:text-slate-900">
                                         <ArrowLeft className="h-4 w-4" /> Back to details
                                     </button>
-                                    <button type="button" onClick={pay} disabled={paying || !sdkReady || (currency === "INR" && !inr)}
+                                    <button type="button" onClick={pay} disabled={paying || !sdkReady}
                                         className="inline-flex h-12 items-center justify-center gap-2 rounded-full px-7 text-[15px] font-semibold text-white transition hover:brightness-110 disabled:opacity-60"
                                         style={{ background: theme.deep }}>
                                         {paying ? <Loader2 className="h-4 w-4 animate-spin" /> : <Lock className="h-4 w-4" />}
-                                        {paying ? "Opening secure payment…" : `Pay ${currency === "USD" ? `${usd(pass.priceUsd)} USD` : inr ? `₹${inr.toLocaleString("en-IN")}` : ""}`}
+                                        {paying ? "Opening secure payment…" : `Pay ${usd(pass.priceUsd)} USD`}
                                     </button>
                                 </div>
                                 <p className="mt-4 flex items-center justify-center gap-2 text-xs text-slate-500 sm:justify-end">
@@ -305,7 +280,7 @@ export function AwardeeCheckout({ event, pass, theme }: { event: AwardeeEvent; p
                                 <span className="text-sm text-white/70">Total</span>
                                 <span className="text-right">
                                     <span className="block font-serif text-4xl">{usd(pass.priceUsd)}</span>
-                                    <span className="text-xs text-white/60">USD{inr ? ` · about ₹${inr.toLocaleString("en-IN")}` : ""}</span>
+                                    <span className="text-xs text-white/60">USD</span>
                                 </span>
                             </div>
                             <a href="mailto:info@lextalkworld.in" className="mt-6 flex items-center gap-2 text-xs text-white/60 hover:text-white">

@@ -132,7 +132,7 @@ export function AwardeePassPage({ event, theme }: { event: AwardeeEvent; theme: 
                     ))}
                 </div>
                 <p className="mt-8 px-5 text-center text-sm text-slate-500">
-                    Prices are per awardee in US dollars; you can also pay the equivalent in Indian rupees at checkout.{" "}
+                    Prices are per awardee in US dollars.{" "}
                     Questions? <a href="mailto:info@lextalkworld.in" className="inline-flex items-center gap-1 font-medium underline underline-offset-4" style={{ color: theme.ink }}><Mail className="h-3.5 w-3.5" />info@lextalkworld.in</a>
                 </p>
             </section>

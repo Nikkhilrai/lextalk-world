@@ -2,16 +2,6 @@ import { NextRequest, NextResponse } from "next/server";
 import Razorpay from "razorpay";
 import { awardeeCartTotalUsd, awardeeEventForCart, cartTouchesAwardeeEvents } from "@/lib/awardee-passes";
 
-/** USD → INR rate for re-pricing awardee passes; same source as /api/currency/convert. */
-async function usdToInr(): Promise<number> {
-    try {
-        const res = await fetch("https://open.er-api.com/v6/latest/USD", { next: { revalidate: 3600 } });
-        const rate = (await res.json())?.rates?.INR;
-        if (typeof rate === "number" && rate > 0) return rate;
-    } catch { /* fall through */ }
-    return 83.5;
-}
-
 export async function POST(request: NextRequest) {
     try {
         // Validate API keys are configured
@@ -40,11 +30,13 @@ export async function POST(request: NextRequest) {
         // Singapore and Malaysia 2027 awardee passes are priced here, never from the browser.
         if (cartTouchesAwardeeEvents(cartItems)) {
             const ev = awardeeEventForCart(cartItems);
-            if (!ev || (currency !== "USD" && currency !== "INR")) {
+            if (!ev) {
                 return NextResponse.json({ error: "This pass could not be found. Please choose it again." }, { status: 400 });
             }
-            const usd = awardeeCartTotalUsd(cartItems);
-            amount = currency === "USD" ? usd : Math.round(usd * await usdToInr());
+            if (currency !== "USD") {
+                return NextResponse.json({ error: "Awardee passes are paid in US dollars." }, { status: 400 });
+            }
+            amount = awardeeCartTotalUsd(cartItems);
         }
 
         if (!amount || amount <= 0) {
