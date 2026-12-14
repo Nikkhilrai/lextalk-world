@@ -1,3 +1,4 @@
+import { MALAYSIA_2027 } from "@/lib/malaysia-2027";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { createLead } from "@/actions/lead";
@@ -7,7 +8,7 @@ import { createLead } from "@/actions/lead";
 const CONFERENCE_LABELS: Record<string, string> = {
     "mumbai-2026": "Mumbai India, Dec 8 2026",
     "singapore-2027": "Singapore, Feb 4 2027",
-    "malaysia-2027": "Malaysia, Apr 29 2027",
+    "malaysia-2027": MALAYSIA_2027.leadLabel,
     "delhi-2027": "Delhi India, July 2027",
 };
 

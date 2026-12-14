@@ -1,17 +1,17 @@
 import { Check, ShieldCheck, Star, Trophy } from "lucide-react";
 
+const Item = ({ n, title, children }: { n: number; title: string; children: React.ReactNode }) => (
+    <div className="relative pl-12">
+        <span className="absolute left-0 top-0 w-8 h-8 rounded-full bg-slate-900 text-amber-400 text-sm font-bold flex items-center justify-center">{n}</span>
+        <h3 className="font-semibold text-slate-900 pt-1">{title}</h3>
+        <div className="mt-2 text-[14.5px] text-slate-600 leading-relaxed">{children}</div>
+    </div>
+);
+
 /*
- * Legal Honor Global Awards terms, from the Zoho nomination forms. Shared by
- * Mumbai and Singapore; only the awardee pass line differs.
+ * Legal Honor Global Awards terms shared by the conference nomination forms.
  */
-export function LegalHonorTerms({ conference, passUsd }: { conference: string; passUsd: number }) {
-    const Item = ({ n, title, children }: { n: number; title: string; children: React.ReactNode }) => (
-        <div className="relative pl-12">
-            <span className="absolute left-0 top-0 w-8 h-8 rounded-full bg-slate-900 text-amber-400 text-sm font-bold flex items-center justify-center">{n}</span>
-            <h3 className="font-semibold text-slate-900 pt-1">{title}</h3>
-            <div className="mt-2 text-[14.5px] text-slate-600 leading-relaxed">{children}</div>
-        </div>
-    );
+export function LegalHonorTerms({ conference, passUsd, nominationUsd = 50 }: { conference: string; passUsd: number; nominationUsd?: number }) {
     return (
         <div className="space-y-6">
             <div className="flex gap-3 p-4 rounded-2xl bg-amber-50/70 border border-amber-200/70">
@@ -25,8 +25,8 @@ export function LegalHonorTerms({ conference, passUsd }: { conference: string; p
                         <li>All awardees are required to be physically or virtually present at the event to receive the Award. In case the Awardee is not able to attend, they can send a person on their behalf.</li>
                         <li>Filling in the nomination form only does not ensure that you will be selected for the Award.</li>
                         <li>The Awardees will be selected on the basis of parameters set by our Awards Committee and will be intimated accordingly.</li>
-                        <li>In case you do not win the award nomination, the nomination fee <strong className="text-slate-900">USD 50</strong> is completely refundable.</li>
-                        <li>All Awardees will need to book the Awardee pass to attend the conference and receive their award.</li>
+                        <li>The nomination fee is <strong className="text-slate-900">USD {nominationUsd}</strong>, due on submission. If you are not selected, we will refund it in full.</li>
+                        <li>Selected awardees must pay a registration fee of <strong className="text-slate-900">USD {passUsd.toLocaleString("en-US")}</strong> for the Awardee Pass to attend the conference and receive their award.</li>
                         <li>The decision of the Awards Committee will be final and binding.</li>
                         <li>LexTalk World and Legal Honor are brought to you by Canada-based firm ClickAway Creators (a division of CAC Media &amp; Events) and managed by MantranexVista, which reserves the right to make any changes to the event, as it deems necessary.</li>
                     </ul>
@@ -46,7 +46,7 @@ export function LegalHonorTerms({ conference, passUsd }: { conference: string; p
                         </div>
                         <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
                             <p className="font-semibold text-slate-800 mb-1">Fail to make the cut</p>
-                            <p className="text-sm">We will issue a full refund of the nomination fee (USD 50).</p>
+                            <p className="text-sm">We will issue a full refund of the nomination fee (USD {nominationUsd}).</p>
                         </div>
                     </div>
                 </Item>

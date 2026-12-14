@@ -1,5 +1,6 @@
 "use client";
 
+import { MALAYSIA_2027 } from "@/lib/malaysia-2027";
 import Image from "next/image";
 import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
@@ -48,18 +49,18 @@ const upcomingConferences = [
         city: "Malaysia",
         country: "Malaysia",
         region: "Asia Pacific",
-        date: "29 April 2027",
+        date: MALAYSIA_2027.dateLabel,
         venue: "Kuala Lumpur, Malaysia",
         tagline: "International Arbitration and Enterprise Risk",
         duration: "1 Day",
         image: "/malaysia-2027/kuala-lumpur.jpg",
         status: "Coming Soon",
         featured: false,
-        description: "LexTalk World comes to Kuala Lumpur on 29 April 2027. Full details and registration will be announced soon.",
+        description: `${MALAYSIA_2027.description} Nominations are open for the Legal Honor Global Awards.`,
         highlights: [
             "International Arbitration",
             "Enterprise Risk",
-            "29 April 2027 · Kuala Lumpur",
+            `${MALAYSIA_2027.dateLabel} · Kuala Lumpur`,
             "Details Announced Soon",
         ],
         link: "/malaysia-2027",

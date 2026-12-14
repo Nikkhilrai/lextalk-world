@@ -1,5 +1,6 @@
 "use client";
 
+import { MALAYSIA_2027 } from "@/lib/malaysia-2027";
 import Image from "next/image";
 import Link from "next/link";
 import { MapPin, ArrowRight, Users, Clock } from "lucide-react";
@@ -35,15 +36,15 @@ export function EventsList() {
         },
         {
             city: "Malaysia",
-            month: "APR",
-            days: "29",
+            month: MALAYSIA_2027.month,
+            days: MALAYSIA_2027.day,
             year: "2027",
             venue: "Kuala Lumpur, Malaysia",
             tagline: "International Arbitration and Enterprise Risk",
             image: "/malaysia-2027/kuala-lumpur.jpg",
             status: "Coming Soon",
             region: "Asia Pacific",
-            description: "LexTalk World comes to Kuala Lumpur on 29 April 2027. Full details and registration will be announced soon.",
+            description: `${MALAYSIA_2027.description} Nominations are open for the Legal Honor Global Awards.`,
             link: "/malaysia-2027",
             agendaLink: "#",
             stats: { delegates: "TBA", delegatesLabel: "Attendees", type: "Conference", duration: "1 Day" }

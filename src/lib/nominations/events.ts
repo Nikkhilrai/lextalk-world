@@ -7,6 +7,7 @@ import {
     CATEGORY_GROUPS, FIELD_LABELS, FIRM_TYPES, FieldKey, INDIVIDUAL_ROLES, MUMBAI_2026_NOMINATION,
     NominationRules, categoryValuesOf,
 } from "@/lib/nominations/mumbai-2026";
+import { MALAYSIA_2027 } from "@/lib/malaysia-2027";
 import { SINGAPORE_2027_VENUE } from "@/lib/singapore-2027";
 
 export type CategoryGroup = { group: string; options: string[] };
@@ -34,6 +35,7 @@ export type NominationEvent = {
         venueChip: string;
         defaultCountry: string;
         checkoutColor?: string;
+        finalStep?: { title: string; hint: string };
         juryNote: string;
         essayHints: Record<"essayReach" | "essayAchievements" | "essayInnovation" | "essayFuture", string>;
         paidMessage: string;
@@ -294,14 +296,14 @@ export const SINGAPORE_EVENT = build({
 export const MALAYSIA_PASS_USD = 1000;
 const malaysiaReview = [
     "The Legal Honor Global Awards Jury Panel will evaluate your nomination. The Awards Committee will email your scorecard. The qualifying score is 80 out of 100.",
-    `If selected, you will need to register for the USD ${MALAYSIA_PASS_USD.toLocaleString("en-US")} Awardee Pass for LexTalk World Malaysia on 29 April 2027. Otherwise, we will refund your nomination fee in full.`,
+    `If selected, you will need to register for the USD ${MALAYSIA_PASS_USD.toLocaleString("en-US")} Awardee Pass for LexTalk World Malaysia. Otherwise, we will refund your nomination fee in full.`,
 ];
 
 export const MALAYSIA_EVENT = build({
     event: "malaysia-2027",
     eventName: "Legal Honor Global Awards 2027 - Malaysia",
     conferenceName: "LexTalk World Malaysia 2027",
-    details: "29 April 2027 · Kuala Lumpur, Malaysia",
+    details: `${MALAYSIA_2027.dateLabel} · ${MALAYSIA_2027.venue}`,
     feeUsd: 50,
     jury: "Legal Honor Global Awards Jury Panel",
     categoryGroups: CATEGORY_GROUPS,
@@ -334,10 +336,11 @@ export const MALAYSIA_EVENT = build({
         badge: "Legal Honor Global Awards",
         heroHighlight: "Malaysia 2027",
         heroBlurb: "Recognising excellence in international arbitration, enterprise risk and legal practice.",
-        dateChip: "29 April 2027",
-        venueChip: "Kuala Lumpur, Malaysia",
+        dateChip: MALAYSIA_2027.dateLabel,
+        venueChip: MALAYSIA_2027.venue,
         defaultCountry: "Malaysia",
         checkoutColor: "#09554f",
+        finalStep: { title: "Confirmation", hint: "Complete your nomination" },
         juryNote: "The Legal Honor Global Awards Jury Panel reviews each nomination. The qualifying score is 80 out of 100.",
         essayHints: MUMBAI_ESSAY_HINTS,
         paidMessage: "We’ve received your nomination fee and emailed your confirmation. The Awards Committee will email your scorecard after the review.",

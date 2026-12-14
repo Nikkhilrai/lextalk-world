@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, CalendarDays, ChevronDown, MapPin, ScrollText, Ticket, Trophy } from "lucide-react";
+import { ArrowLeft, CalendarDays, ChevronDown, MapPin, Trophy } from "lucide-react";
 import { AwardNominationForm } from "@/components/award-nominations/AwardNominationForm";
 import { LegalHonorTerms } from "@/components/award-nominations/LegalHonorTerms";
 import { NominationFooter } from "@/components/award-nominations/NominationFooter";
@@ -9,7 +9,7 @@ import { MALAYSIA_EVENT as event, MALAYSIA_PASS_USD } from "@/lib/nominations/ev
 import styles from "./nominate.module.css";
 
 const title = "Award Nominations | LexTalk World Malaysia 2027";
-const description = `Submit a nomination for the Legal Honor Global Awards in Kuala Lumpur on 29 April 2027. ${event.ui.heroBlurb}`;
+const description = `Submit a nomination for the Legal Honor Global Awards in Kuala Lumpur. ${event.ui.dateChip}. ${event.ui.heroBlurb}`;
 const skyline = "/malaysia-2027/awards.webp";
 const path = "/malaysia-2027/nominate";
 
@@ -55,21 +55,13 @@ function MalaysiaHeader() {
 function MalaysiaTerms() {
     return (
         <div className={styles.terms}>
-            <dl className={styles.fees}>
-                <div>
-                    <dt><ScrollText size={17} /> Nomination fee</dt>
-                    <dd>USD {event.feeUsd}</dd>
-                    <dd>Pay on submission. Fully refunded if you’re not selected.</dd>
-                </div>
-                <div>
-                    <dt><Ticket size={17} /> Registration fee</dt>
-                    <dd>USD {MALAYSIA_PASS_USD.toLocaleString("en-US")}</dd>
-                    <dd>Only selected awardees pay this fee for their conference pass.</dd>
-                </div>
-            </dl>
+            <p className="text-slate-600 leading-relaxed">
+                Nominate an individual, firm or team for the Legal Honor Global Awards in Kuala Lumpur.
+                Review the selection criteria and awardee commitments before you begin.
+            </p>
             <details>
                 <summary>Review the full terms and awardee benefits <ChevronDown size={18} /></summary>
-                <LegalHonorTerms conference="Malaysia Conference" passUsd={MALAYSIA_PASS_USD} />
+                <LegalHonorTerms conference="Malaysia Conference" passUsd={MALAYSIA_PASS_USD} nominationUsd={event.feeUsd} />
             </details>
         </div>
     );

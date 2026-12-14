@@ -306,7 +306,7 @@ async function EventView({ ev }: { ev: ListedEvent }) {
         { label: "Agenda downloads", value: num(s.agendas), icon: Download, tone: "#2dd4b4", href: "/admin/agenda-downloads" },
         { label: "Leads", value: num(s.leads), sub: s.chatbot ? `+${num(s.chatbot)} via the chatbot` : undefined, icon: Target, tone: "#6ea1ff", href: "/admin/leads" },
         { label: "Speaker applications", value: num(s.speakers), icon: Mic, tone: "#a99df0", href: "/admin/speaker-applications" },
-        { label: "Award nominations", value: num(s.nominations), icon: Award, tone: "#ff8a73", href: "/admin/nominations" },
+        { label: "Award nominations", value: num(s.nominations), icon: Award, tone: "#ff8a73", href: `/admin/nominations?event=${encodeURIComponent(ev.slug)}` },
         { label: "Consent forms", value: num(s.consent), icon: FileCheck2, tone: "#6ea1ff", href: "/admin/delegate-consent" },
     ];
 

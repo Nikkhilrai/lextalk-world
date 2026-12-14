@@ -24,13 +24,13 @@ type RazorpayCheckout = new (options: Record<string, unknown>) => {
 
 type Step = 1 | 2 | 3 | 4 | 5 | 6;
 
-const stepsFor = (feeUsd: number): { title: string; hint: string }[] => [
+const stepsFor = (feeUsd: number, finalStep?: { title: string; hint: string }): { title: string; hint: string }[] => [
     { title: "Terms & Conditions", hint: "Read and accept" },
     { title: "Personal Information", hint: "Your contact details" },
     { title: "Nomination", hint: "Profile and award category" },
     { title: "Key Practice Areas", hint: "Choose all that apply" },
     { title: "Your Story", hint: "Achievements and documents" },
-    { title: "Payment", hint: `USD ${feeUsd} nomination fee` },
+    finalStep ?? { title: "Payment", hint: `USD ${feeUsd} nomination fee` },
 ];
 
 const INDIAN_STATES = [
@@ -90,7 +90,7 @@ function fileSize(bytes: number) {
 export function AwardNominationForm({ eventKey, terms, header }: { eventKey: string; terms: React.ReactNode; header?: React.ReactNode }) {
     const EVENT = nominationEvent(eventKey)!;
     const FIELD_LABELS = EVENT.labels;
-    const STEPS = stepsFor(EVENT.feeUsd);
+    const STEPS = stepsFor(EVENT.feeUsd, EVENT.ui.finalStep);
     const validateNomination = (x: NominationAnswers, s?: 1 | 2 | 3 | 4 | 5) => validateWith(x, s, EVENT.rules);
     const reduceMotion = useReducedMotion();
     const [step, setStep] = useState<Step>(1);

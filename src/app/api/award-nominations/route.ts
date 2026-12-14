@@ -5,7 +5,7 @@ import { nominationEvent, nominationsOpen } from "@/lib/nominations/events";
 import { nominationToken, sendNominationReceivedEmails } from "@/lib/nominations/server";
 
 /**
- * Saves an award nomination (Mumbai 2026, Singapore 2027 — see lib/nominations/events) (status PENDING_PAYMENT) and emails the
+ * Saves an award nomination with status PENDING_PAYMENT and emails the
  * nominee and the team. Payment happens afterwards via ./[id]/order + ./[id]/verify.
  */
 export async function POST(req: NextRequest) {
@@ -61,7 +61,7 @@ export async function POST(req: NextRequest) {
                 type: "AWARD_NOMINATION",
                 message: `New ${ev.conferenceName} nomination: ${name} — ${category}`,
                 referenceId: nomination.id,
-                link: "/admin/nominations",
+                link: `/admin/nominations?event=${encodeURIComponent(ev.event)}`,
             },
         }).catch(err => console.error("[award-nominations] notification error:", err));
 

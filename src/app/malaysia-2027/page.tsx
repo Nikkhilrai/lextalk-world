@@ -1,5 +1,6 @@
 "use client";
 
+import { MALAYSIA_2027 } from "@/lib/malaysia-2027";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -96,7 +97,7 @@ export default function Malaysia2027Page() {
                         className="text-slate-400 text-base md:text-lg max-w-xl leading-relaxed mb-10"
                     >
                         <span className="block text-white font-serif text-xl md:text-2xl mb-3">International Arbitration and Enterprise Risk</span>
-                        LexTalk World comes to Kuala Lumpur on 29 April 2027. Nominations are now open for the Legal Honor Global Awards. We’ll announce the venue and speaker lineup soon.
+                        {MALAYSIA_2027.description} Nominations are now open for the Legal Honor Global Awards. We’ll announce the venue and speaker lineup soon.
                     </motion.p>
 
                     {/* Details strip */}
@@ -108,11 +109,11 @@ export default function Malaysia2027Page() {
                     >
                         <div className="flex items-center gap-2 px-4 py-2 bg-white/[0.03] border border-white/[0.06] rounded-full">
                             <Calendar className="w-3.5 h-3.5 text-amber-500/70" />
-                            <span className="text-slate-300 text-xs font-semibold tracking-wide">29 April 2027</span>
+                            <span className="text-slate-300 text-xs font-semibold tracking-wide">{MALAYSIA_2027.dateLabel}</span>
                         </div>
                         <div className="flex items-center gap-2 px-4 py-2 bg-white/[0.03] border border-white/[0.06] rounded-full">
                             <MapPin className="w-3.5 h-3.5 text-amber-500/70" />
-                            <span className="text-slate-300 text-xs font-semibold tracking-wide">Kuala Lumpur, Malaysia</span>
+                            <span className="text-slate-300 text-xs font-semibold tracking-wide">{MALAYSIA_2027.venue}</span>
                         </div>
                         <div className="flex items-center gap-2 px-4 py-2 bg-white/[0.03] border border-white/[0.06] rounded-full">
                             <Clock className="w-3.5 h-3.5 text-amber-500/70" />
@@ -150,7 +151,7 @@ export default function Malaysia2027Page() {
             <RegisterModal
                 isOpen={isRegisterOpen}
                 onClose={() => setIsRegisterOpen(false)}
-                defaultConference="Malaysia, Apr 29 2027"
+                defaultConference={MALAYSIA_2027.leadLabel}
             />
         </main>
     );

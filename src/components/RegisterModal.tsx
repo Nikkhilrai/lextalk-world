@@ -1,5 +1,6 @@
 "use client";
 
+import { MALAYSIA_2027 } from "@/lib/malaysia-2027";
 import { X, ArrowRight, Check } from "lucide-react";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
@@ -336,7 +337,7 @@ export function RegisterModal({ isOpen, onClose, defaultConference }: RegisterMo
                                             <div className="space-y-4">
                                                 <h3 className="text-lg font-serif text-slate-900 font-bold border-l-4 border-amber-500 pl-3">Conferences</h3>
                                                 <div className="space-y-3 pl-4">
-                                                    {['Singapore, Feb 4 2027', 'Malaysia, Apr 29 2027', 'Delhi India, July 2027'].map((option) => (
+                                                    {['Singapore, Feb 4 2027', MALAYSIA_2027.leadLabel, 'Delhi India, July 2027'].map((option) => (
                                                         <label key={option} className="flex items-center gap-3 cursor-pointer group">
                                                             <div className="relative flex items-center justify-center w-4 h-4 shrink-0">
                                                                 <input

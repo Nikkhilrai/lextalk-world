@@ -195,7 +195,7 @@ export async function sendNominationReceivedEmails(ev: NominationEvent, n: { id:
 <p><strong>${esc(ev.eventName)}</strong></p>
 ${answersTable(n.answers, ev.labels)}
 <p style="margin-top:16px;color:#64748b;font-size:13px">Any uploaded files (photo, CV, achievements, case studies) are on the dashboard.</p>
-<p style="margin-top:20px"><a href="https://lextalkworld.in/admin/nominations" style="background:#f59e0b;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600">View in Dashboard →</a></p>`),
+<p style="margin-top:20px"><a href="https://lextalkworld.in/admin/nominations?event=${encodeURIComponent(ev.event)}" style="background:#f59e0b;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600">View in Dashboard →</a></p>`),
         });
         if (e2) console.error("[award-nominations] team email rejected:", e2);
     } catch (err) {
