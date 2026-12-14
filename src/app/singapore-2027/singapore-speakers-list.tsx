@@ -208,6 +208,28 @@ Her achievements include 387 property registrations within four months, successf
 
 Her vision: To integrate advocacy, mediation, corporate strategy and technological innovation to make justice more accessible, efficient and meaningful, guided by integrity, empathy and client-centred solutions.`,
     },
+    {
+        name: "David Len",
+        title: "Head of IT Legal Services APAC, DHL Express",
+        image: "/Singapore-2027/Speaker-images/david-len.jpg",
+        bio: `David Len is the Head of IT Legal Services, APAC at DHL Express, where he focuses on the intersection of legal services, technology and digital transformation. He brings expertise in navigating technology-related legal matters, supporting regional business operations, and addressing the evolving legal and regulatory challenges associated with digital innovation. His role involves working across legal and technology functions to support business objectives, manage legal risks and enable responsible technology adoption across the Asia-Pacific region.`,
+    },
+    {
+        name: "Sam Liyanage",
+        title: "Group DPO / Regulatory, Legal & Sustainability Affairs, SAM Holdings",
+        image: "/Singapore-2027/Speaker-images/sam-liyanage.jpg",
+        bio: `Sam Liyanage, LL.M. — Global Data Privacy, AI, Cyber, Governance & Regulatory Leader
+
+Sam Liyanage is a global data privacy, governance and regulatory professional with more than 14 years of experience navigating complex privacy and regulatory environments across the Asia-Pacific, Europe, the UK and the US. His work sits at the intersection of data privacy, cybersecurity, technology, regulatory compliance and digital trust, with a particular focus on helping organisations translate evolving regulatory requirements into practical and resilient governance frameworks.
+
+Sam brings extensive experience advising and working with organisations on privacy governance, data protection compliance, cross-border data transfers, healthcare data, third-party risk, data governance, cybersecurity risk and emerging technologies.
+
+Sam currently serves as Group Data Protection Officer and leads Sustainability & Regulatory Affairs for Singapore Institute of Advanced Medicine (SAM) Holdings. In this capacity, he engages with senior management and the Board on data protection, regulatory and enterprise risk matters.
+
+A strong advocate for practical, risk-based privacy governance, Sam is particularly interested in the rapidly evolving relationship between privacy, cybersecurity, artificial intelligence and regulatory enforcement. He regularly shares insights on how organisations can build trust, strengthen accountability and remain agile in an increasingly complex global regulatory landscape.
+
+He holds an LL.M. in International Business Law from Birmingham City University, a Bachelor's degree in Digital Business from University College Dublin, and an Advanced Diploma in Data Privacy from Singapore Management University. Sam is a regular speaker and contributor at professional forums on data privacy, cybersecurity, governance, regulatory compliance and emerging technologies.`,
+    },
 ];
 
 export default function SingaporeSpeakersList() {
