@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { ArrowRight, Award, CalendarDays, Check, CreditCard, Loader2, Mail, MapPin, Minus, ShieldCheck, Ticket } from "lucide-react";
+import { ArrowRight, Award, CalendarDays, Check, Loader2, Mail, MapPin } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { useCart } from "@/contexts/CartContext";
@@ -28,24 +28,10 @@ export type AwardeeTheme = {
 
 const TIER_LABEL: Record<PassTier, string> = { standard: "Essential", premium: "Enhanced", exclusive: "Signature" };
 
-/** Short labels for the comparison table, in the order the benefits build up. */
-const COMPARE: { label: string; from: PassTier }[] = [
-    { label: "Full conference access, sessions and networking", from: "standard" },
-    { label: "On-stage award presentation, plaque and mic time", from: "standard" },
-    { label: "Official awardee announcement and complimentary Delegate Pass", from: "standard" },
-    { label: "Feature in the Show Guide, on social media and our website", from: "standard" },
-    { label: "Published article, E-Certificate and E-Badge of Honor", from: "standard" },
-    { label: "Food, beverages and the cocktail reception", from: "standard" },
-    { label: "Personal video podcast, promoted on YouTube and social media", from: "premium" },
-    { label: "Speaking slot on a panel or session", from: "exclusive" },
-    { label: "Logo branding as sponsored by the Knowledge Partner", from: "exclusive" },
-];
-const RANK: Record<PassTier, number> = { standard: 0, premium: 1, exclusive: 2 };
-
 const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 
-function PassCard({ pass, event, theme, featured, onSelect, busy }: {
-    pass: AwardeePass; event: AwardeeEvent; theme: AwardeeTheme; featured: boolean;
+function PassCard({ pass, theme, featured, onSelect, busy }: {
+    pass: AwardeePass; theme: AwardeeTheme; featured: boolean;
     onSelect: (p: AwardeePass) => void; busy: string | null;
 }) {
     const dark = featured;
@@ -116,18 +102,12 @@ export function AwardeePassPage({ event, theme }: { event: AwardeeEvent; theme: 
         router.push("/checkout");
     };
 
-    const steps = [
-        { icon: Ticket, title: "Choose your pass", text: "Pick the pass that suits how you’d like to take part." },
-        { icon: CreditCard, title: "Add your details", text: "Tell us who will receive the award and attend." },
-        { icon: ShieldCheck, title: "Pay securely", text: "Pay by card in USD, or in INR by UPI or Indian card." },
-    ];
-
     return (
         <main className="min-h-screen" style={{ background: theme.paper }}>
             <Navbar lightLogo />
 
             {/* Hero */}
-            <section className="relative isolate overflow-hidden pt-32 pb-40 sm:pt-40 sm:pb-48 text-white" style={{ background: theme.deep }}>
+            <section className="relative isolate overflow-hidden pt-28 pb-36 sm:pt-32 sm:pb-40 text-white" style={{ background: theme.deep }}>
                 {theme.heroImage && (
                     <Image src={theme.heroImage} alt="" fill priority sizes="100vw"
                         className="-z-20 object-cover object-[70%_20%] opacity-60 [mask-image:linear-gradient(to_right,transparent_15%,black_70%)]" />
@@ -144,13 +124,13 @@ export function AwardeePassPage({ event, theme }: { event: AwardeeEvent; theme: 
                     <p className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-bold uppercase tracking-[0.24em]" style={{ color: theme.accent }}>
                         <Award className="h-4 w-4" /> {event.awardName} · Awardee Confirmation
                     </p>
-                    <h1 className="mt-5 max-w-3xl font-serif text-[2.6rem] leading-[1.08] sm:text-6xl tracking-tight">
+                    <h1 className="mt-4 max-w-3xl font-serif text-[2.3rem] leading-[1.08] sm:text-5xl tracking-tight">
                         Congratulations. <span className="italic" style={{ color: theme.accent }}>Confirm your place on stage.</span>
                     </h1>
-                    <p className="mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-white/75">
+                    <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/75">
                         Choose your awardee pass for {event.conferenceName}. Your pass confirms your attendance, your award presentation and the benefits listed for it below.
                     </p>
-                    <div className="mt-8 flex flex-wrap gap-3 text-sm">
+                    <div className="mt-6 flex flex-wrap gap-3 text-sm">
                         <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 backdrop-blur">
                             <CalendarDays className="h-4 w-4" style={{ color: theme.accent }} /> {event.dateLabel}
                         </span>
@@ -162,93 +142,17 @@ export function AwardeePassPage({ event, theme }: { event: AwardeeEvent; theme: 
             </section>
 
             {/* Passes */}
-            <section aria-labelledby="passes" className="relative -mt-28 sm:-mt-32 pb-20">
+            <section aria-labelledby="passes" className="relative -mt-24 sm:-mt-28 pb-16">
                 <h2 id="passes" className="sr-only">Awardee passes</h2>
                 <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-5 sm:px-6 lg:grid-cols-3 lg:items-stretch">
                     {event.passes.map(p => (
-                        <PassCard key={p.id} pass={p} event={event} theme={theme} featured={p.tier === "premium"} onSelect={select} busy={busy} />
+                        <PassCard key={p.id} pass={p} theme={theme} featured={p.tier === "premium"} onSelect={select} busy={busy} />
                     ))}
                 </div>
                 <p className="mt-8 px-5 text-center text-sm text-slate-500">
-                    Prices are per awardee in US dollars. You can also pay the equivalent in Indian rupees at checkout.
+                    Prices are per awardee in US dollars; you can also pay the equivalent in Indian rupees at checkout.{" "}
+                    Questions? <a href="mailto:info@lextalkworld.in" className="inline-flex items-center gap-1 font-medium underline underline-offset-4" style={{ color: theme.ink }}><Mail className="h-3.5 w-3.5" />info@lextalkworld.in</a>
                 </p>
-            </section>
-
-            {/* How it works */}
-            <section className="pb-20">
-                <div className="mx-auto max-w-6xl px-5 sm:px-6">
-                    <div className="grid gap-4 sm:grid-cols-3">
-                        {steps.map((s, i) => (
-                            <div key={s.title} className="flex gap-4 rounded-2xl border border-slate-200/80 bg-white/70 p-5">
-                                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white" style={{ background: theme.deep }}>{i + 1}</span>
-                                <div>
-                                    <p className="font-semibold text-slate-900 flex items-center gap-2"><s.icon className="h-4 w-4" style={{ color: theme.ink }} />{s.title}</p>
-                                    <p className="mt-1 text-sm leading-relaxed text-slate-500">{s.text}</p>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* Compare */}
-            <section aria-labelledby="compare" className="hidden md:block pb-24">
-                <div className="mx-auto max-w-6xl px-5 sm:px-6">
-                    <div className="mb-8 text-center">
-                        <p className="text-xs font-bold uppercase tracking-[0.22em]" style={{ color: theme.ink }}>Side by side</p>
-                        <h2 id="compare" className="mt-2 font-serif text-3xl sm:text-4xl text-slate-900">Compare the passes</h2>
-                    </div>
-                    <div className="overflow-x-auto rounded-3xl border border-slate-200/80 bg-white shadow-[0_20px_50px_-40px_rgba(15,23,42,0.4)]">
-                        <table className="w-full min-w-[640px] text-left text-sm">
-                            <thead>
-                                <tr className="border-b border-slate-100">
-                                    <th className="px-6 py-5 font-medium text-slate-500">Benefit</th>
-                                    {event.passes.map(p => (
-                                        <th key={p.id} className="px-4 py-5 text-center">
-                                            <span className="block font-serif text-lg text-slate-900">{p.name.replace(" Pass", "")}</span>
-                                            <span className="text-xs font-semibold" style={{ color: theme.ink }}>{usd(p.priceUsd)} USD</span>
-                                        </th>
-                                    ))}
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {COMPARE.map((row, i) => (
-                                    <tr key={row.label} className={i % 2 ? "bg-slate-50/60" : ""}>
-                                        <td className="px-6 py-4 text-slate-700">{row.label}</td>
-                                        {event.passes.map(p => (
-                                            <td key={p.id} className="px-4 py-4 text-center">
-                                                {RANK[p.tier] >= RANK[row.from] ? (
-                                                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full" style={{ background: `${theme.ink}14`, color: theme.ink }}>
-                                                        <Check className="h-3.5 w-3.5" strokeWidth={3} aria-label="Included" />
-                                                    </span>
-                                                ) : (
-                                                    <Minus className="mx-auto h-4 w-4 text-slate-300" aria-label="Not included" />
-                                                )}
-                                            </td>
-                                        ))}
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </section>
-
-            {/* Help */}
-            <section className="pb-24">
-                <div className="mx-auto max-w-6xl px-5 sm:px-6">
-                    <div className="relative overflow-hidden rounded-3xl px-7 py-10 sm:px-12 text-white flex flex-col gap-6 md:flex-row md:items-center md:justify-between"
-                        style={{ background: `linear-gradient(120deg, ${theme.deep}, ${theme.mid})` }}>
-                        <div aria-hidden className="absolute -right-20 -bottom-24 h-72 w-72 rounded-full blur-[100px] opacity-30" style={{ background: theme.accent }} />
-                        <div className="relative">
-                            <h2 className="font-serif text-2xl sm:text-3xl">Questions about your pass?</h2>
-                            <p className="mt-2 max-w-xl text-white/70">Our awards team is happy to help you choose a pass, complete your payment or plan your day at the conference.</p>
-                        </div>
-                        <a href="mailto:info@lextalkworld.in" className="relative inline-flex h-12 shrink-0 items-center gap-2 rounded-full px-6 font-semibold text-slate-950" style={{ background: theme.accent }}>
-                            <Mail className="h-4 w-4" /> info@lextalkworld.in
-                        </a>
-                    </div>
-                </div>
             </section>
 
             <Footer />
