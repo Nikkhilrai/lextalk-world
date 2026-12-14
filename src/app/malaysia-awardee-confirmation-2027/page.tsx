@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AwardeePassPage } from "@/components/awardee/AwardeePassPage";
+import { AWARDEE_THEMES } from "@/lib/awardee-themes";
 import { MALAYSIA_AWARDEE as event } from "@/lib/awardee-passes";
 
 const title = "Awardee Confirmation | LexTalk World Malaysia 2027";
@@ -15,12 +16,6 @@ export const metadata: Metadata = {
 
 export default function MalaysiaAwardeeConfirmationPage() {
     return (
-        <AwardeePassPage
-            event={event}
-            theme={{
-                deep: "#033a39", mid: "#0a4f4b", accent: "#f3cf90", ink: "#09554f", paper: "#f5f6f1",
-                heroImage: "/malaysia-2027/awards.webp", pattern: "/malaysia-2027/songket.svg",
-            }}
-        />
+        <AwardeePassPage event={event} theme={AWARDEE_THEMES["malaysia-2027"]} />
     );
 }

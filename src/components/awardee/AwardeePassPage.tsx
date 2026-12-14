@@ -6,25 +6,10 @@ import { useState } from "react";
 import { ArrowRight, Award, CalendarDays, Check, Loader2, Mail, MapPin } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { useCart } from "@/contexts/CartContext";
 import type { AwardeeEvent, AwardeePass, PassTier } from "@/lib/awardee-passes";
+import type { AwardeeTheme } from "@/lib/awardee-themes";
 
-export type AwardeeTheme = {
-    /** Hero and featured-card background. */
-    deep: string;
-    /** Slightly lighter shade for gradients. */
-    mid: string;
-    /** Accent on dark backgrounds (headline highlight, icons). */
-    accent: string;
-    /** Accent on light backgrounds (labels, checks, buttons). */
-    ink: string;
-    /** Page background. */
-    paper: string;
-    /** Optional photo on the right of the hero. */
-    heroImage?: string;
-    /** Optional pattern tile laid over the hero. */
-    pattern?: string;
-};
+export type { AwardeeTheme } from "@/lib/awardee-themes";
 
 const TIER_LABEL: Record<PassTier, string> = { standard: "Essential", premium: "Enhanced", exclusive: "Signature" };
 
@@ -91,15 +76,12 @@ function PassCard({ pass, theme, featured, onSelect, busy }: {
 }
 
 export function AwardeePassPage({ event, theme }: { event: AwardeeEvent; theme: AwardeeTheme }) {
-    const { addItem, clearCart } = useCart();
     const router = useRouter();
     const [busy, setBusy] = useState<string | null>(null);
 
     const select = (pass: AwardeePass) => {
         setBusy(pass.id);
-        clearCart();
-        addItem({ id: pass.id, name: `${pass.name} · ${event.label}`, price: pass.priceUsd, image: "" });
-        router.push("/checkout");
+        router.push(`/awardee-checkout?pass=${encodeURIComponent(pass.id)}`);
     };
 
     return (
