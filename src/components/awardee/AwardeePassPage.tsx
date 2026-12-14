@@ -44,8 +44,8 @@ const RANK: Record<PassTier, number> = { standard: 0, premium: 1, exclusive: 2 }
 
 const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 
-function PassCard({ pass, event, theme, featured, onSelect, busy }: {
-    pass: AwardeePass; event: AwardeeEvent; theme: AwardeeTheme; featured: boolean;
+function PassCard({ pass, theme, featured, onSelect, busy }: {
+    pass: AwardeePass; theme: AwardeeTheme; featured: boolean;
     onSelect: (p: AwardeePass) => void; busy: string | null;
 }) {
     const dark = featured;
@@ -104,7 +104,20 @@ function PassCard({ pass, event, theme, featured, onSelect, busy }: {
     );
 }
 
-export function AwardeePassPage({ event, theme }: { event: AwardeeEvent; theme: AwardeeTheme }) {
+export type AwardeeOption = { event: AwardeeEvent; theme: AwardeeTheme };
+
+/** One page for every event's awardee passes, with a switch between events (?event=<slug>). */
+export function AwardeePassPage({ options, initial }: { options: AwardeeOption[]; initial?: string }) {
+    const [slug, setSlug] = useState(options.some(o => o.event.slug === initial) ? initial! : options[0].event.slug);
+    const { event, theme } = options.find(o => o.event.slug === slug) ?? options[0];
+
+    const choose = (next: string) => {
+        setSlug(next);
+        const url = new URL(window.location.href);
+        url.searchParams.set("event", next);
+        window.history.replaceState(null, "", url);
+    };
+
     const { addItem, clearCart } = useCart();
     const router = useRouter();
     const [busy, setBusy] = useState<string | null>(null);
@@ -123,13 +136,13 @@ export function AwardeePassPage({ event, theme }: { event: AwardeeEvent; theme: 
     ];
 
     return (
-        <main className="min-h-screen" style={{ background: theme.paper }}>
+        <main className="min-h-screen transition-colors duration-500" style={{ background: theme.paper }}>
             <Navbar lightLogo />
 
             {/* Hero */}
-            <section className="relative isolate overflow-hidden pt-32 pb-40 sm:pt-40 sm:pb-48 text-white" style={{ background: theme.deep }}>
+            <section className="relative isolate overflow-hidden pt-32 pb-40 sm:pt-40 sm:pb-48 text-white transition-colors duration-500" style={{ background: theme.deep }}>
                 {theme.heroImage && (
-                    <Image src={theme.heroImage} alt="" fill priority sizes="100vw"
+                    <Image key={theme.heroImage} src={theme.heroImage} alt="" fill priority sizes="100vw"
                         className="-z-20 object-cover object-[70%_20%] opacity-60 [mask-image:linear-gradient(to_right,transparent_15%,black_70%)]" />
                 )}
                 <div aria-hidden className="absolute inset-0 -z-10" style={{ background: `linear-gradient(90deg, ${theme.deep} 10%, ${theme.deep}d9 45%, transparent 85%), linear-gradient(0deg, ${theme.deep} 0%, transparent 45%)` }} />
@@ -141,6 +154,23 @@ export function AwardeePassPage({ event, theme }: { event: AwardeeEvent; theme: 
                 <div aria-hidden className="absolute -top-40 -right-32 -z-10 h-[520px] w-[520px] rounded-full blur-[140px] opacity-25" style={{ background: theme.accent }} />
 
                 <div className="mx-auto max-w-6xl px-5 sm:px-6">
+                    {/* Event switch */}
+                    <div className="mb-10">
+                    <div role="tablist" aria-label="Choose your event" className="inline-flex w-full sm:w-auto rounded-full border border-white/15 bg-white/[0.06] p-1.5 backdrop-blur">
+                        {options.map(o => {
+                            const on = o.event.slug === slug;
+                            return (
+                                <button key={o.event.slug} type="button" role="tab" aria-selected={on} onClick={() => choose(o.event.slug)}
+                                    className={`flex-1 sm:flex-none rounded-full px-4 sm:px-6 py-2.5 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${on ? "text-slate-950 shadow-lg" : "text-white/75 hover:text-white hover:bg-white/[0.06]"}`}
+                                    style={on ? { background: theme.accent } : undefined}>
+                                    <span className="block text-sm sm:text-[15px] font-semibold leading-tight">{o.event.country}</span>
+                                    <span className={`block text-[11px] sm:text-xs leading-tight ${on ? "text-slate-900/70" : "text-white/55"}`}>{o.event.dateLabel}</span>
+                                </button>
+                            );
+                        })}
+                    </div>
+                    </div>
+
                     <p className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-bold uppercase tracking-[0.24em]" style={{ color: theme.accent }}>
                         <Award className="h-4 w-4" /> {event.awardName} · Awardee Confirmation
                     </p>
@@ -166,7 +196,7 @@ export function AwardeePassPage({ event, theme }: { event: AwardeeEvent; theme: 
                 <h2 id="passes" className="sr-only">Awardee passes</h2>
                 <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-5 sm:px-6 lg:grid-cols-3 lg:items-stretch">
                     {event.passes.map(p => (
-                        <PassCard key={p.id} pass={p} event={event} theme={theme} featured={p.tier === "premium"} onSelect={select} busy={busy} />
+                        <PassCard key={p.id} pass={p} theme={theme} featured={p.tier === "premium"} onSelect={select} busy={busy} />
                     ))}
                 </div>
                 <p className="mt-8 px-5 text-center text-sm text-slate-500">

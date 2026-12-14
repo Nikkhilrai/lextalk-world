@@ -89,7 +89,7 @@ export const SINGAPORE_AWARDEE: AwardeeEvent = {
     venue: SINGAPORE_2027_VENUE,
     ticketVenue: SINGAPORE_2027_VENUE_NAME,
     ticketPrefix: "SGP",
-    confirmationHref: "/singapore-awardee-confirmation-2027",
+    confirmationHref: "/awardee-confirmation-2027?event=singapore-2027",
     awardName: "The Medal of Excellence",
     passes: passesFor("singapore-2027", [1200, 1500, 2500]),
 };
@@ -104,7 +104,7 @@ export const MALAYSIA_AWARDEE: AwardeeEvent = {
     venue: MALAYSIA_2027.venue,
     ticketVenue: "Kuala Lumpur, Malaysia",
     ticketPrefix: "KUL",
-    confirmationHref: "/malaysia-awardee-confirmation-2027",
+    confirmationHref: "/awardee-confirmation-2027?event=malaysia-2027",
     awardName: "Legal Honor Global Awards",
     passes: passesFor("malaysia-2027", [1000, 1500, 1800]),
 };
