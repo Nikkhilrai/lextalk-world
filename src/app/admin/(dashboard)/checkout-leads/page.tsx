@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { Search, Download, RefreshCw, Eye, X, User, ShoppingCart, Calendar, Clock } from "lucide-react";
 import { getCheckoutLeads } from "@/actions/conference";
+import { AWARDEE_CONFERENCE_OPTIONS } from "@/lib/awardee-passes";
 
 function DetailModal({ lead, onClose }: { lead: any; onClose: () => void }) {
     const cart = (() => {
@@ -79,7 +80,7 @@ function StatusBadge({ status }: { status: string }) {
     );
 }
 
-const AWARDEE_CONFERENCES = ["dubai-2026", "mumbai-2026"];
+const AWARDEE_CONFERENCES = AWARDEE_CONFERENCE_OPTIONS.map(c => c.slug);
 
 export default function CheckoutLeadsPage() {
     const [leads, setLeads] = useState<any[]>([]);
@@ -192,8 +193,7 @@ export default function CheckoutLeadsPage() {
                     </div>
                     <select value={eventFilter} onChange={e => setEventFilter(e.target.value)} className="px-4 py-2.5 bg-[#2a304d]/50 border border-white/10 rounded-lg text-sm text-slate-200">
                         <option value="all">All Events</option>
-                        <option value="dubai-2026">Dubai 2026</option>
-                        <option value="mumbai-2026">Mumbai 2026</option>
+                        {AWARDEE_CONFERENCE_OPTIONS.map(c => <option key={c.slug} value={c.slug}>{c.label}</option>)}
                     </select>
                     <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)} className="px-4 py-2.5 bg-[#2a304d]/50 border border-white/10 rounded-lg text-sm text-slate-200">
                         <option value="all">All Statuses</option>

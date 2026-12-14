@@ -1,6 +1,7 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { AWARDEE_EVENTS } from "@/lib/awardee-passes";
 import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
 import QRCode from "qrcode";
 import path from "path";
@@ -17,7 +18,7 @@ export async function GET(
         // 1. Fetch Order
         const order = await prisma.ticketOrder.findFirst({
             where: { ticketNumber },
-            include: { ticketType: true }
+            include: { ticketType: { include: { conference: true } } }
         });
 
         if (!order) {
@@ -188,10 +189,12 @@ export async function GET(
 
         // Row 1
         drawLabelValue("TICKET ID", ticketNumber, col1X, gridY);
-        drawLabelValue("DATE", "Sep 9-10, 2026", col2X, gridY);
+        // Singapore and Malaysia 2027 awardee passes carry their own event details.
+        const awardeeEvent = AWARDEE_EVENTS.find(e => e.slug === order.ticketType.conference?.slug);
+        drawLabelValue("DATE", awardeeEvent ? awardeeEvent.dateLabel : "Sep 9-10, 2026", col2X, gridY);
 
         // Row 2
-        drawLabelValue("VENUE", "Dubai, UAE", col1X, gridY - rowSpacing);
+        drawLabelValue("VENUE", awardeeEvent ? awardeeEvent.ticketVenue : "Dubai, UAE", col1X, gridY - rowSpacing);
         drawLabelValue("PRICE", `$${order.totalAmount.toLocaleString()}`, col2X, gridY - rowSpacing);
 
         // Row 3

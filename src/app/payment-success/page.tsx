@@ -4,6 +4,7 @@ import Link from "next/link";
 import { CheckCircle, Download, ArrowRight } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
+import { awardeeEventByTicket } from "@/lib/awardee-passes";
 
 function SuccessContent() {
     const searchParams = useSearchParams();
@@ -11,9 +12,10 @@ function SuccessContent() {
     const tickets = ticketsParam ? ticketsParam.split(",").filter(Boolean) : [];
     const isBangalore = tickets.some(t => t.startsWith("BNG-"));
     const isMumbai = tickets.some(t => t.startsWith("MUM-"));
+    const awardee = tickets.map(awardeeEventByTicket).find(Boolean) ?? null;
 
-    const eventLabel = isBangalore ? "Bangalore 2026" : isMumbai ? "Mumbai 2026" : "Dubai 2026";
-    const returnHref = isBangalore
+    const eventLabel = awardee ? awardee.label : isBangalore ? "Bangalore 2026" : isMumbai ? "Mumbai 2026" : "Dubai 2026";
+    const returnHref = awardee ? awardee.confirmationHref : isBangalore
         ? "/bangalore-awardee-confirmation-2026"
         : isMumbai
             ? "/mumbai-awardee-confirmation-2026"

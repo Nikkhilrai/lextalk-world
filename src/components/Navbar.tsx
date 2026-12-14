@@ -16,9 +16,11 @@ interface NavLink {
 interface NavbarProps {
     variant?: "default" | "light";
     minimal?: boolean;
+    /** Use the white-text logo until the page scrolls (for dark heroes). */
+    lightLogo?: boolean;
 }
 
-export function Navbar({ variant = "default", minimal = false }: NavbarProps) {
+export function Navbar({ variant = "default", minimal = false, lightLogo = false }: NavbarProps) {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [openDropdown, setOpenDropdown] = useState<string | null>(null);
@@ -85,7 +87,7 @@ export function Navbar({ variant = "default", minimal = false }: NavbarProps) {
                     <Link href="/" className="flex items-center gap-2 group md:-ml-8">
                         <div className="relative w-[140px] h-10 lg:w-[200px] lg:h-14 transition-transform group-hover:scale-105 flex items-center">
                             <Image
-                                src="/logo/lextalkworld-logo.png"
+                                src={lightLogo && !isScrolled ? "/logo/lextalkworld-logo-light.png" : "/logo/lextalkworld-logo.png"}
                                 alt="Lextalk World"
                                 width={240}
                                 height={64}

@@ -106,7 +106,7 @@ export type Money = { currency: string; amount: number };
 /** Headline numbers for one event (used by the comparison table and the event view). */
 export async function eventSummary(ev: ListedEvent) {
     const w = where(ev);
-    const [byPayment, unfinished, revenue, agendas, leads, speakers, nominations, consent, chatbot] = await Promise.all([
+    const [byPayment, unfinished, revenue, agendas, leads, speakers, nominations, consent, chatbot, awardeePasses] = await Promise.all([
         prisma.delegateRegistration.groupBy({ by: ["paymentType"], where: { ...w.reg, paymentStatus: "success" }, _count: { _all: true } }),
         prisma.delegateRegistration.count({ where: { ...w.reg, NOT: { paymentStatus: "success" } } }),
         prisma.delegateRegistration.groupBy({ by: ["currency"], where: { ...w.reg, paymentStatus: "success", discountedPrice: { gt: 0 } }, _sum: { discountedPrice: true } }),
@@ -116,6 +116,7 @@ export async function eventSummary(ev: ListedEvent) {
         prisma.nomination.count({ where: w.nomination }),
         prisma.delegateConsentRegistration.count({ where: w.consent }),
         prisma.chatbotLead.count({ where: w.chatbot }),
+        prisma.ticketOrder.aggregate({ where: { status: "paid", ticketType: { conference: { slug: ev.slug } } }, _sum: { quantity: true } }).then(r => r._sum.quantity ?? 0),
     ]);
     const confirmed = byPayment.reduce((n, r) => n + r._count._all, 0);
     const complimentary = byPayment.filter(r => r.paymentType === "free").reduce((n, r) => n + r._count._all, 0);
@@ -129,7 +130,7 @@ export async function eventSummary(ev: ListedEvent) {
             .filter(r => r.currency !== "FREE" && (r._sum.discountedPrice ?? 0) > 0)
             .map(r => ({ currency: r.currency, amount: r._sum.discountedPrice ?? 0 }))
             .sort((a, b) => b.amount - a.amount) as Money[],
-        agendas, leads, speakers, nominations, consent, chatbot,
+        agendas, leads, speakers, nominations, consent, chatbot, awardeePasses,
     };
 }
 export type EventSummary = Awaited<ReturnType<typeof eventSummary>>;

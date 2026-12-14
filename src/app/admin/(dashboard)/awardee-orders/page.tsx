@@ -7,6 +7,7 @@ import {
     RefreshCw, Eye, X, User, CreditCard, Hash, Calendar, Ticket
 } from "lucide-react";
 import { getTicketOrders } from "@/actions/conference";
+import { AWARDEE_CONFERENCE_OPTIONS } from "@/lib/awardee-passes";
 
 function parseNotes(notes: string | null): { organization: string; designation: string } {
     if (!notes) return { organization: "—", designation: "—" };
@@ -108,7 +109,7 @@ const PASS_COLORS: Record<string, string> = {
     exclusive: "bg-violet-500/10 text-violet-400 border-violet-500/20",
 };
 
-const AWARDEE_CONFERENCES = ["dubai-2026", "mumbai-2026"];
+const AWARDEE_CONFERENCES = AWARDEE_CONFERENCE_OPTIONS.map(c => c.slug);
 
 export default function AwardeeOrdersPage() {
     const [orders, setOrders] = useState<any[]>([]);
@@ -226,8 +227,7 @@ export default function AwardeeOrdersPage() {
                     </div>
                     <select value={eventFilter} onChange={e => setEventFilter(e.target.value)} className="px-4 py-2.5 bg-[#2a304d]/50 border border-white/10 rounded-lg text-sm text-slate-200">
                         <option value="all">All Events</option>
-                        <option value="dubai-2026">Dubai 2026</option>
-                        <option value="mumbai-2026">Mumbai 2026</option>
+                        {AWARDEE_CONFERENCE_OPTIONS.map(c => <option key={c.slug} value={c.slug}>{c.label}</option>)}
                     </select>
                     <select value={passFilter} onChange={e => setPassFilter(e.target.value)} className="px-4 py-2.5 bg-[#2a304d]/50 border border-white/10 rounded-lg text-sm text-slate-200">
                         <option value="all">All Passes</option>

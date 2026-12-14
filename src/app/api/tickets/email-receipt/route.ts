@@ -1,6 +1,7 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
+import { AWARDEE_EVENTS } from "@/lib/awardee-passes";
 
 const resend = new Resend(process.env.RESEND_API_KEY || "re_placeholder_key");
 
@@ -21,9 +22,12 @@ export async function POST(request: NextRequest) {
             orderDate,
             isBangalore = false,
             isMumbai = false,
+            awardeeEventSlug,
         } = body;
+        // Singapore and Malaysia 2027 awardee passes: event details come from lib/awardee-passes.
+        const awardee = AWARDEE_EVENTS.find(e => e.slug === awardeeEventSlug);
 
-        const eventShortLabel = isBangalore ? "Bangalore" : isMumbai ? "Mumbai" : "Dubai";
+        const eventShortLabel = awardee ? awardee.label : `${isBangalore ? "Bangalore" : isMumbai ? "Mumbai" : "Dubai"} 2026`;
 
         // Check if Resend is configured
         if (!process.env.RESEND_API_KEY) {
@@ -34,13 +38,13 @@ export async function POST(request: NextRequest) {
             );
         }
 
-        const eventName = isBangalore
+        const eventName = awardee ? awardee.conferenceName : isBangalore
             ? "Bangalore 2026 South Asia Edition"
             : isMumbai
                 ? "Mumbai 2026 Legal Conference"
                 : "Dubai 2026 Legal Conference";
-        const eventDate = isBangalore ? "June 11, 2026" : isMumbai ? "December 8, 2026" : "September 9-10, 2026";
-        const eventVenue = isBangalore
+        const eventDate = awardee ? awardee.dateLabel : isBangalore ? "June 11, 2026" : isMumbai ? "December 8, 2026" : "September 9-10, 2026";
+        const eventVenue = awardee ? awardee.venue : isBangalore
             ? "Radisson Blu Atria Bangalore, 1, Palace Rd, Bengaluru, Karnataka 560001"
             : isMumbai
                 ? "Radisson Blu Mumbai International Airport"
@@ -209,7 +213,7 @@ export async function POST(request: NextRequest) {
         const emailOptions: any = {
             from: "LexTalk World <noreply@lextalkworld.in>",
             to: [buyerEmail],
-            subject: `Payment Confirmation - ${eventShortLabel} 2026 Conference Pass (#${ticketNumber})`,
+            subject: `Payment Confirmation - ${eventShortLabel} Conference Pass (#${ticketNumber})`,
             html: htmlEmail,
         };
 
@@ -236,7 +240,7 @@ export async function POST(request: NextRequest) {
             const { error: organizerError } = await resend.emails.send({
                 from: "Notifications <noreply@lextalkworld.in>",
                 to: ["nikhil@mantranexvista.com", "abhishek@mantranexvista.com"],
-                subject: `NEW Payment Confirmed: ${buyerName} - ${eventShortLabel} 2026`,
+                subject: `NEW Payment Confirmed: ${buyerName} - ${eventShortLabel}`,
                 html: `
                     <h2>New Conference Registration Details</h2>
                     <p><strong>Name:</strong> ${buyerName}</p>

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { awardeeCartTotalUsd, awardeeEventForCart } from "@/lib/awardee-passes";
 
 export async function POST(request: NextRequest) {
     try {
@@ -12,7 +13,10 @@ export async function POST(request: NextRequest) {
 
         // Derive conference slug from first cart item ID
         const firstItemId: string = cartItems[0]?.id || "";
-        const conferenceSlug = firstItemId.includes("mumbai")
+        const awardeeEvent = awardeeEventForCart(cartItems);
+        const conferenceSlug = awardeeEvent
+            ? awardeeEvent.slug
+            : firstItemId.includes("mumbai")
             ? "mumbai-2026"
             : firstItemId.includes("bangalore")
             ? "bangalore-2026"
@@ -33,8 +37,8 @@ export async function POST(request: NextRequest) {
         });
 
         const passNames = cartItems.map((i: any) => i.name).join(", ");
-        const total = cartItems.reduce((s: number, i: any) => s + i.price * i.quantity, 0);
-        const eventLabel = conferenceSlug === "mumbai-2026" ? "Mumbai 2026" : conferenceSlug === "bangalore-2026" ? "Bangalore 2026" : "Dubai 2026";
+        const total = awardeeEvent ? awardeeCartTotalUsd(cartItems) : cartItems.reduce((s: number, i: any) => s + i.price * i.quantity, 0);
+        const eventLabel = awardeeEvent ? awardeeEvent.label : conferenceSlug === "mumbai-2026" ? "Mumbai 2026" : conferenceSlug === "bangalore-2026" ? "Bangalore 2026" : "Dubai 2026";
 
         prisma.notification.create({
             data: {

@@ -7,6 +7,7 @@ import { Footer } from "@/components/Footer";
 import { ShieldCheck, Lock, CreditCard, ChevronRight, ChevronLeft, User, Building2, Phone, Mail } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Script from "next/script";
+import { awardeeEventForCart } from "@/lib/awardee-passes";
 
 interface CustomerDetails {
     email: string;
@@ -56,6 +57,9 @@ export default function CheckoutPage() {
     // Calculate INR total
     const inrTotal = inrRate ? Math.round(total * inrRate) : null;
     const isMumbaiCart = items.some(i => i.id.includes("mumbai"));
+    const awardeeEvent = awardeeEventForCart(items);
+    const passLabel = awardeeEvent ? `${awardeeEvent.label} Awardee Pass` : "Dubai 2026 Conference Pass";
+    const passesHref = awardeeEvent ? awardeeEvent.confirmationHref : isMumbaiCart ? "/mumbai-awardee-confirmation-2026" : "/dubai-awardee-confirmation-2026";
 
     const validateForm = (): boolean => {
         const errors: Partial<CustomerDetails> = {};
@@ -325,7 +329,7 @@ export default function CheckoutPage() {
                                                                 amount: orderData.amount,
                                                                 currency: orderData.currency,
                                                                 name: "LexTalk World",
-                                                                description: `Dubai 2026 Conference Pass - ${customerDetails.firstName} ${customerDetails.lastName}`,
+                                                                description: `${passLabel} - ${customerDetails.firstName} ${customerDetails.lastName}`,
                                                                 order_id: orderData.orderId,
                                                                 prefill: {
                                                                     name: `${customerDetails.firstName} ${customerDetails.lastName}`,
@@ -413,7 +417,7 @@ export default function CheckoutPage() {
                                                                 amount: orderData.amount,
                                                                 currency: orderData.currency,
                                                                 name: "LexTalk World",
-                                                                description: `Dubai 2026 Conference Pass - ${customerDetails.firstName} ${customerDetails.lastName}`,
+                                                                description: `${passLabel} - ${customerDetails.firstName} ${customerDetails.lastName}`,
                                                                 order_id: orderData.orderId,
                                                                 prefill: {
                                                                     name: `${customerDetails.firstName} ${customerDetails.lastName}`,
@@ -497,7 +501,7 @@ export default function CheckoutPage() {
                         <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 sm:p-8 sticky top-32">
                             <div className="flex justify-between items-center mb-6">
                                 <h2 className="text-xl font-serif font-bold text-slate-900">Order Summary</h2>
-                                <a href={isMumbaiCart ? "/mumbai-awardee-confirmation-2026" : "/dubai-awardee-confirmation-2026"} className="text-sm text-amber-600 hover:underline">Edit Cart</a>
+                                <a href={passesHref} className="text-sm text-amber-600 hover:underline">Edit Cart</a>
                             </div>
                             <div className="space-y-4 mb-6">
                                 {items.map((item) => (

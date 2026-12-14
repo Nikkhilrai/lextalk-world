@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import Razorpay from "razorpay";
 import crypto from "crypto";
+import { prisma } from "@/lib/prisma";
+import { awardeeCartTotalUsd, awardeePassById, cartTouchesAwardeeEvents } from "@/lib/awardee-passes";
 
 const razorpay = new Razorpay({
     key_id: process.env.RAZORPAY_KEY_ID || "rzp_test_placeholder",
@@ -29,6 +31,12 @@ export async function POST(request: NextRequest) {
                 { error: "Invalid payment signature" },
                 { status: 400 }
             );
+        }
+
+        // Singapore and Malaysia 2027 awardee passes: rebuild the purchase from the
+        // Razorpay order itself, so the pass and amount can't be changed in the browser.
+        if (cartTouchesAwardeeEvents(cartItems)) {
+            return await confirmAwardeePasses(razorpay_order_id, razorpay_payment_id, customerDetails);
         }
 
         // Payment verified successfully
@@ -176,4 +184,123 @@ export async function POST(request: NextRequest) {
             { status: 500 }
         );
     }
+}
+
+type Customer = { firstName?: string; lastName?: string; email?: string; phone?: string; organization?: string; designation?: string };
+
+async function confirmAwardeePasses(orderId: string, paymentId: string, customer: Customer) {
+    const order = await razorpay.orders.fetch(orderId);
+    const items = String(order.notes?.awardeePasses ?? "")
+        .split(",").filter(Boolean)
+        .map(spec => {
+            const [id, q] = spec.split(":");
+            const hit = awardeePassById(id);
+            return hit ? { ...hit, quantity: Math.min(Math.max(1, Number(q) || 1), 10) } : null;
+        })
+        .filter((x): x is NonNullable<typeof x> => x !== null);
+
+    const paid = Number(order.amount_paid || order.amount);
+    const usdTotal = awardeeCartTotalUsd(items.map(i => ({ id: i.pass.id, quantity: i.quantity })));
+    if (!items.length || (order.currency === "USD" && paid !== usdTotal * 100)) {
+        console.error("[verify-payment] awardee order mismatch", { orderId, paid, usdTotal });
+        return NextResponse.json({ error: "We couldn't match this payment to a pass. Our team will contact you; there is no need to pay again." }, { status: 400 });
+    }
+
+    // The same payment can be confirmed twice (double click, retry): reuse its tickets.
+    const existing = await prisma.ticketOrder.findMany({ where: { paymentId }, select: { ticketNumber: true } });
+    if (existing.length) {
+        return NextResponse.json({ success: true, ticketNumbers: existing.map(o => o.ticketNumber).filter(Boolean) });
+    }
+
+    const base = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
+    const buyerName = `${customer?.firstName ?? ""} ${customer?.lastName ?? ""}`.trim() || "Awardee";
+    const buyerEmail = String(customer?.email ?? "");
+    const ticketNumbers: string[] = [];
+
+    for (const { event, pass, quantity } of items) {
+        try {
+            const ticketType = await prisma.ticketType.findFirst({
+                where: { type: pass.tier, conference: { slug: event.slug } },
+            });
+            if (!ticketType) {
+                console.error(`[verify-payment] no ticket type ${pass.tier} for ${event.slug}`);
+                continue;
+            }
+            const amount = pass.priceUsd * quantity;
+            const created = await prisma.ticketOrder.create({
+                data: {
+                    ticketTypeId: ticketType.id,
+                    buyerName,
+                    buyerEmail,
+                    buyerPhone: customer?.phone || null,
+                    quantity,
+                    totalAmount: amount,
+                    currency: "USD",
+                    status: "paid",
+                    paymentId,
+                    notes: [
+                        `Organization: ${customer?.organization || "N/A"}`,
+                        `Designation: ${customer?.designation || "N/A"}`,
+                        order.currency === "INR" ? `Paid in INR: ₹${(paid / 100).toLocaleString("en-IN")}` : null,
+                    ].filter(Boolean).join("\n"),
+                },
+            });
+            await prisma.ticketType.update({ where: { id: ticketType.id }, data: { soldCount: { increment: quantity } } });
+            await prisma.notification.create({
+                data: {
+                    type: "TICKET_PURCHASE",
+                    message: `Awardee pass paid: ${buyerName} (${customer?.organization || "N/A"}) — ${pass.name} · $${amount.toLocaleString("en-US")} · ${event.label}`,
+                    referenceId: created.id,
+                    link: "/admin/awardee-orders",
+                },
+            }).catch(() => {});
+            await prisma.checkoutLead.updateMany({
+                where: { email: buyerEmail, conferenceSlug: event.slug, status: "initiated" },
+                data: { status: "paid" },
+            }).catch(() => {});
+
+            // The PDF ticket: generate-ticket stores a ticket number and QR data on the order.
+            let ticketNumber = `${event.ticketPrefix}-${created.id.slice(0, 8).toUpperCase()}`;
+            let ticketUrl: string | null = null;
+            const ticketRes = await fetch(`${base}/api/tickets/generate-ticket`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    orderId: created.id, buyerName, buyerEmail,
+                    organization: customer?.organization, designation: customer?.designation,
+                    passType: pass.name, amount,
+                    conferenceDetails: { name: event.label, location: event.venue, year: 2027 },
+                }),
+            }).catch(() => null);
+            if (ticketRes?.ok) {
+                const t = await ticketRes.json();
+                // Keep the event prefix so the success page knows which event this was.
+                ticketNumber = `${event.ticketPrefix}-${t.ticketNumber}`;
+                ticketUrl = `/api/tickets/${ticketNumber}/download`;
+                await prisma.ticketOrder.update({
+                    where: { id: created.id },
+                    data: { ticketNumber, ticketPdfUrl: ticketUrl },
+                });
+            } else {
+                await prisma.ticketOrder.update({ where: { id: created.id }, data: { ticketNumber } });
+            }
+            ticketNumbers.push(ticketNumber);
+
+            await fetch(`${base}/api/tickets/email-receipt`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    ticketNumber, ticketPdfUrl: ticketUrl, buyerName, buyerEmail,
+                    organization: customer?.organization, designation: customer?.designation,
+                    passType: `${pass.name} (Awardee)`, amount, currency: "USD",
+                    paymentId, orderDate: new Date().toISOString(),
+                    awardeeEventSlug: event.slug,
+                }),
+            }).catch(err => console.error("[verify-payment] receipt email error:", err));
+        } catch (err) {
+            console.error("[verify-payment] awardee order error:", err);
+        }
+    }
+
+    return NextResponse.json({ success: true, ticketNumbers });
 }
