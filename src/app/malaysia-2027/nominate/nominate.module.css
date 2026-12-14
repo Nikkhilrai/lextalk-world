@@ -113,6 +113,8 @@
 .terms summary::-webkit-details-marker { display: none; }
 .terms summary svg { flex-shrink: 0; }
 .terms details[open] { padding-bottom: 1.5rem; }
+/* The summary already collapses the terms, so show them in full instead of in a second scroll box. */
+.terms details [class*="max-h-"] { max-height: none; overflow: visible; }
 .terms details[open] summary svg { transform: rotate(180deg); }
 
 @media (max-width: 900px) {

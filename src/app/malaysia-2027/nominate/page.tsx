@@ -31,8 +31,8 @@ function MalaysiaHeader() {
             <div className="relative max-w-6xl mx-auto px-5 sm:px-6">
                 <div className="flex justify-between items-center py-5 border-b border-white/20">
                     <Link href="/" aria-label="LexTalk World home">
-                        <Image src="/logo/lextalkworld-logo.png" width={494} height={150} alt="LexTalk World"
-                            className="h-8 sm:h-10 w-auto brightness-0 invert" priority />
+                        <Image src="/logo/lextalkworld-logo-light.png" width={494} height={150} alt="LexTalk World"
+                            className="h-9 sm:h-11 w-auto" priority />
                     </Link>
                     <Link href={event.ui.exploreHref} className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium hover:underline underline-offset-4">
                         <ArrowLeft size={16} /> Event overview
