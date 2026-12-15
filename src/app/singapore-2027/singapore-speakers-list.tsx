@@ -71,6 +71,12 @@ He is a member of the Chartered Institute for Securities & Investment (CISI) and
         bio: `Prem Kumar is a global Ethics & Compliance leader with extensive experience in governance, risk management and investigations across multiple regions. He has advised Boards and senior leadership on ethical culture, compliance transformation and risk-based decision-making. Prem has led over 100 complex investigations, forensic reviews and risk assessments, with expertise in cross-border investigations, remediation and AI-enabled risk monitoring. His industry experience spans pharmaceuticals, healthcare, financial services, telecom, oil & gas and manufacturing, helping organisations strengthen integrity, reduce compliance risks and build sustainable business environments.`,
     },
     {
+        name: "Subramanyam Yadav Daraboina",
+        title: "Special Public Prosecutor, Enforcement Directorate | Founder & Managing Partner, Prism Legal Associates",
+        image: "/mumbai-2026/Mumbai_Speakers/Subramanyam Yadav Daraboina.png",
+        bio: `Subramanyam Yadav Daraboina is the Founder and Managing Partner of Prism Legal Associates and a Special Public Prosecutor for India’s Enforcement Directorate. He has more than 26 years of legal experience and practises before the Supreme Court of India, the High Court of Telangana and courts across Hyderabad and Secunderabad. His practice spans constitutional, corporate, administrative, civil and criminal law.`,
+    },
+    {
         name: "Prerna Gandhi",
         title: "Associate General Counsel and Director, Amazon Consumer, Singapore",
         image: `${IMG}/v1791365144/lextalk/singapore-speakers/prerna-gandhi`,
