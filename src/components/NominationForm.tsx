@@ -331,7 +331,6 @@ export function NominationForm() {
                                                         <p className="text-amber-600 text-xs font-semibold uppercase tracking-wider mb-3">Pre-Conference</p>
                                                         <ul className="space-y-2 text-slate-600 text-xs">
                                                             <li>• Opportunity to write an article; promoted on social media and website</li>
-                                                            <li>• Article in Jurisprudence e-Magazine by Global Lawyers Association</li>
                                                         </ul>
                                                     </div>
                                                     <div className="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">

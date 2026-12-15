@@ -58,7 +58,7 @@ export function LegalHonorTerms({ conference, passUsd, nominationUsd = 50 }: { c
                     <p className="font-semibold text-slate-900 flex items-center gap-2 mb-4"><Star className="w-4 h-4 text-amber-500" /> Standard Awardee Pass benefits</p>
                     <div className="grid md:grid-cols-3 gap-5 text-[13px] text-slate-600">
                         {[
-                            ["Pre-Conference", ["Opportunity to write an article, promoted on social media and website", "Article in the upcoming editions of the Jurisprudence e-Magazine published by Global Lawyers Association"]],
+                            ["Pre-Conference", ["Opportunity to write an article, promoted on social media and website"]],
                             ["During Conference", ["Announcement of Awardees for each category", "Full event participation with networking opportunities", "Awardees listing in the event show guide", "Mic time on the stage", "Award plaque from the Guest of Honor"]],
                             ["Post-Conference", ["Social media announcement for Awardees", "Dedicated section in the Awardees List on our website", "E-certificate and e-badge of Honor", "PR announcements in 200+ international digital publications and news sites"]],
                         ].map(([title, items]) => (

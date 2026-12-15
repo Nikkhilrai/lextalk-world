@@ -293,7 +293,7 @@ export const SINGAPORE_EVENT = build({
     },
 });
 
-export const MALAYSIA_PASS_USD = 1000;
+export const MALAYSIA_PASS_USD = 1200;
 const malaysiaReview = [
     "The Legal Honor Global Awards Jury Panel will evaluate your nomination. The Awards Committee will email your scorecard. The qualifying score is 80 out of 100.",
     `If selected, you will need to register for the USD ${MALAYSIA_PASS_USD.toLocaleString("en-US")} Awardee Pass for LexTalk World Malaysia. Otherwise, we will refund your nomination fee in full.`,

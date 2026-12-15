@@ -106,7 +106,7 @@ export const MALAYSIA_AWARDEE: AwardeeEvent = {
     ticketPrefix: "KUL",
     confirmationHref: "/malaysia-awardee-confirmation-2027",
     awardName: "Legal Honor Global Awards",
-    passes: passesFor("malaysia-2027", [1000, 1500, 1800]),
+    passes: passesFor("malaysia-2027", [1200, 1500, 1800]),
 };
 
 export const AWARDEE_EVENTS: AwardeeEvent[] = [SINGAPORE_AWARDEE, MALAYSIA_AWARDEE];
