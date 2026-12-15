@@ -259,31 +259,13 @@ async function confirmAwardeePasses(orderId: string, paymentId: string, customer
                 data: { status: "paid" },
             }).catch(() => {});
 
-            // The PDF ticket: generate-ticket stores a ticket number and QR data on the order.
-            let ticketNumber = `${event.ticketPrefix}-${created.id.slice(0, 8).toUpperCase()}`;
-            let ticketUrl: string | null = null;
-            const ticketRes = await fetch(`${base}/api/tickets/generate-ticket`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    orderId: created.id, buyerName, buyerEmail,
-                    organization: customer?.organization, designation: customer?.designation,
-                    passType: pass.name, amount,
-                    conferenceDetails: { name: event.label, location: event.venue, year: 2027 },
-                }),
-            }).catch(() => null);
-            if (ticketRes?.ok) {
-                const t = await ticketRes.json();
-                // Keep the event prefix so the success page knows which event this was.
-                ticketNumber = `${event.ticketPrefix}-${t.ticketNumber}`;
-                ticketUrl = `/api/tickets/${ticketNumber}/download`;
-                await prisma.ticketOrder.update({
-                    where: { id: created.id },
-                    data: { ticketNumber, ticketPdfUrl: ticketUrl },
-                });
-            } else {
-                await prisma.ticketOrder.update({ where: { id: created.id }, data: { ticketNumber } });
-            }
+            // The PDF is built on demand by the download route from the saved order.
+            const ticketNumber = `${event.ticketPrefix}-LTW-2027-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
+            const ticketUrl = `/api/tickets/${ticketNumber}/download`;
+            await prisma.ticketOrder.update({
+                where: { id: created.id },
+                data: { ticketNumber, ticketPdfUrl: ticketUrl },
+            });
             ticketNumbers.push(ticketNumber);
 
             await fetch(`${base}/api/tickets/email-receipt`, {

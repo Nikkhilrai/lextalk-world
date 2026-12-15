@@ -1,5 +1,6 @@
 
 import { prisma } from "@/lib/prisma";
+import { AWARDEE_EVENTS } from "@/lib/awardee-passes";
 import { CheckCircle, XCircle, Calendar, MapPin, User, Briefcase } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -19,8 +20,9 @@ export default async function VerifyTicketPage(props: PageProps) {
 
     const ticket = await prisma.ticketOrder.findFirst({
         where: { ticketNumber },
-        include: { ticketType: true }
+        include: { ticketType: { include: { conference: true } } }
     });
+    const awardeeEvent = AWARDEE_EVENTS.find(e => e.slug === ticket?.ticketType.conference?.slug);
 
     const isValid = !!ticket && ticket.status !== "cancelled" && ticket.status !== "refunded";
 
@@ -50,8 +52,8 @@ export default async function VerifyTicketPage(props: PageProps) {
                     <div className="p-8 space-y-6">
 
                         <div className="text-center border-b border-slate-100 pb-6">
-                            <h2 className="text-xl font-serif font-bold text-slate-900 mb-1">Dubai 2026</h2>
-                            <p className="text-slate-500 text-sm">Global Legal Conference</p>
+                            <h2 className="text-xl font-serif font-bold text-slate-900 mb-1">{awardeeEvent?.label ?? "Dubai 2026"}</h2>
+                            <p className="text-slate-500 text-sm">{awardeeEvent?.awardName ?? "Global Legal Conference"}</p>
                         </div>
 
                         <div className="space-y-4">
@@ -74,7 +76,7 @@ export default async function VerifyTicketPage(props: PageProps) {
                                     </div>
                                     <div>
                                         <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Role</p>
-                                        <p className="font-medium text-slate-700">{ticket.notes}</p>
+                                        <p className="font-medium text-slate-700 whitespace-pre-line">{ticket.notes}</p>
                                     </div>
                                 </div>
                             )}

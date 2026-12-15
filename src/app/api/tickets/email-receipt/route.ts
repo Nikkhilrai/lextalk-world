@@ -114,7 +114,7 @@ export async function POST(request: NextRequest) {
                             <p style="margin: 0 0 20px; font-size: 16px; color: #1F2937;">Dear ${buyerName},</p>
                             
                             <p style="margin: 0 0 30px; font-size: 15px; line-height: 24px; color: #4B5563;">
-                                Thank you for registering for the <strong>${eventName}</strong>. Your payment has been successfully processed and your conference pass is confirmed.
+                                Thank you for registering for <strong>${awardee ? "" : "the "}${eventName}</strong>. Your payment has been successfully processed and your conference pass is confirmed.
                             </p>
 
                             <!-- Transaction Details -->
@@ -173,13 +173,15 @@ export async function POST(request: NextRequest) {
                             </table>
 
                             ${!isBangalore ? `
-                            <!-- Ticket Attachment Notice (Dubai only) -->
+                            <!-- Ticket Attachment Notice (all events except Bangalore) -->
                             <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom: 30px; background-color: #DBEAFE; border: 1px solid #3B82F6; border-radius: 6px; padding: 20px;">
                                 <tr>
                                     <td>
                                         <h3 style="margin: 0 0 10px; font-size: 16px; color: #1E40AF; font-weight: 600;">Your Conference Pass</h3>
                                         <p style="margin: 0; color: #1E3A8A; font-size: 14px; line-height: 22px;">
-                                            Your conference pass is attached to this email as a PDF. Please download and save it to your device. 
+                                            ${pdfBase64
+                                                ? "Your conference pass is attached to this email as a PDF. Please download and save it to your device."
+                                                : `Download your conference pass here: <a href="${baseUrl}/api/tickets/${ticketNumber}/download" style="color: #1E40AF; font-weight: 600;">Download pass (PDF)</a>.`}
                                             You'll need to present the QR code on your ticket at the registration desk for entry.
                                         </p>
                                     </td>

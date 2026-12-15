@@ -2,10 +2,24 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { AWARDEE_EVENTS } from "@/lib/awardee-passes";
-import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
+import { PDFDocument, rgb, StandardFonts, type PDFFont, type RGB } from "pdf-lib";
 import QRCode from "qrcode";
 import path from "path";
 import fs from "fs/promises";
+
+/** "Organization: X / Designation: Y" notes, or the older "Role at Org" form, as one line. */
+function roleFromNotes(notes: string | null): string {
+    if (!notes) return "Attendee";
+    const pick = (label: string) => {
+        const v = notes.match(new RegExp(`^${label}: (.*)$`, "m"))?.[1].trim();
+        return v && v !== "N/A" ? v : null;
+    };
+    const structured = [pick("Designation"), pick("Organization")].filter(Boolean);
+    if (structured.length) return structured.join(" | ");
+    if (/^(Organization|Designation): /m.test(notes)) return "Attendee";
+    const [role, ...org] = notes.split(" at ");
+    return org.length ? `${role} | ${org.join(" at ")}` : notes;
+}
 
 export async function GET(
     request: NextRequest,
@@ -35,6 +49,18 @@ export async function GET(
         const fontBody = await pdfDoc.embedFont(StandardFonts.Helvetica);
         const fontBodyBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
 
+        // The built-in PDF fonts only cover Western characters and throw on anything else
+        // (line breaks, Chinese names), so drop what they can't draw.
+        const supported = new Set(fontBody.getCharacterSet());
+        const safe = (text: string, fallback = "") => {
+            const keep = (t: string) => Array.from(t).filter(c => supported.has(c.codePointAt(0)!)).join("");
+            const out = Array.from(text.replace(/\s+/g, " "))
+                .map(c => keep(c) || keep(c.normalize("NFKD")))
+                .join("").replace(/ +/g, " ").trim();
+            return out || fallback;
+        };
+        const awardeeEvent = AWARDEE_EVENTS.find(e => e.slug === order.ticketType.conference?.slug);
+
         // Load logo
         let logoImage;
         const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://lextalkworld.in";
@@ -45,7 +71,12 @@ export async function GET(
                 const logoArrayBuffer = await logoRes.arrayBuffer();
                 logoImage = await pdfDoc.embedPng(logoArrayBuffer);
             }
-        } catch (err) { /* ignore */ }
+        } catch { /* ignore */ }
+        let headerLogo = logoImage;
+        try {
+            const lightRes = await fetch(`${baseUrl}/logo/lextalkworld-logo-light.png`);
+            if (lightRes.ok) headerLogo = await pdfDoc.embedPng(await lightRes.arrayBuffer());
+        } catch { /* keep the standard logo */ }
 
         // --- PDF DRAWING LOGIC (Professional Layout v3) ---
 
@@ -93,10 +124,10 @@ export async function GET(
         });
 
         // Logo Centered
-        if (logoImage) {
+        if (headerLogo) {
             const logoH = 55;
-            const logoW = logoImage.width * (logoH / logoImage.height);
-            page.drawImage(logoImage, {
+            const logoW = headerLogo.width * (logoH / headerLogo.height);
+            page.drawImage(headerLogo, {
                 x: (width - logoW) / 2,
                 y: cardY + cardHeight - 75,
                 width: logoW, height: logoH
@@ -111,13 +142,17 @@ export async function GET(
         });
 
         // Conference Title Helper
-        const drawCenteredText = (text: string, y: number, size: number, font: any, color: any) => {
+        const fit = (text: string, size: number, font: PDFFont, maxWidth: number) =>
+            Math.min(size, (size * maxWidth) / Math.max(1, font.widthOfTextAtSize(text, size)));
+        const drawCenteredText = (raw: string, y: number, maxSize: number, font: PDFFont, color: RGB) => {
+            const text = safe(raw);
+            const size = fit(text, maxSize, font, contentWidth - 40);
             const textWidth = font.widthOfTextAtSize(text, size);
             page.drawText(text, { x: (width - textWidth) / 2, y, size, font, color });
         };
 
-        drawCenteredText("DUBAI 2026", cardY + cardHeight - 110, 20, fontTitle, brandGold);
-        drawCenteredText("GLOBAL LEGAL CONFERENCE", cardY + cardHeight - 128, 9, fontBody, rgb(0.8, 0.8, 0.9));
+        drawCenteredText(awardeeEvent ? awardeeEvent.label.toUpperCase() : "DUBAI 2026", cardY + cardHeight - 110, 20, fontTitle, brandGold);
+        drawCenteredText(awardeeEvent ? awardeeEvent.awardName.toUpperCase() : "GLOBAL LEGAL CONFERENCE", cardY + cardHeight - 128, 9, fontBody, rgb(0.8, 0.8, 0.9));
 
         // -- Pass Type Badge (Split Line) --
         const passType = order.ticketType.name.replace(" Pass", "").toUpperCase();
@@ -154,19 +189,11 @@ export async function GET(
         const contentStartY = badgeY - 70; // Push content down a bit
 
         // Name
-        drawCenteredText(order.buyerName.toUpperCase(), contentStartY, 26, fontTitle, textDark);
+        drawCenteredText(safe(order.buyerName.toUpperCase(), "ATTENDEE"), contentStartY, 26, fontTitle, textDark);
 
         // Role & Org
-        let roleLine = "Attendee";
-        if (order.notes) {
-            const parts = order.notes.split(" at ");
-            if (parts.length >= 2) {
-                roleLine = `${parts[0]} | ${parts.slice(1).join(" at ")}`;
-            } else {
-                roleLine = order.notes;
-            }
-        }
-        if (roleLine.length > 50) roleLine = roleLine.substring(0, 48) + "...";
+        let roleLine = safe(roleFromNotes(order.notes), "Attendee");
+        if (roleLine.length > 90) roleLine = roleLine.substring(0, 88) + "...";
         drawCenteredText(roleLine, contentStartY - 30, 13, fontBody, textGrey);
 
         // Divider
@@ -182,15 +209,16 @@ export async function GET(
         const col2X = width / 2 + 30;
         const rowSpacing = 55; // Reduced from 60
 
-        const drawLabelValue = (label: string, value: string, x: number, y: number) => {
+        const drawLabelValue = (label: string, raw: string, x: number, y: number) => {
+            const value = safe(raw);
+            const size = fit(value, 12, fontBody, x === col1X ? col2X - col1X - 15 : width - margin - 20 - col2X);
             page.drawText(label, { x, y, size: 8, font: fontBodyBold, color: labelColor });
-            page.drawText(value, { x, y: y - 18, size: 12, font: fontBody, color: textDark });
+            page.drawText(value, { x, y: y - 18, size, font: fontBody, color: textDark });
         };
 
         // Row 1
         drawLabelValue("TICKET ID", ticketNumber, col1X, gridY);
         // Singapore and Malaysia 2027 awardee passes carry their own event details.
-        const awardeeEvent = AWARDEE_EVENTS.find(e => e.slug === order.ticketType.conference?.slug);
         drawLabelValue("DATE", awardeeEvent ? awardeeEvent.dateLabel : "Sep 9-10, 2026", col2X, gridY);
 
         // Row 2
