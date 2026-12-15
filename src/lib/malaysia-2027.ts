@@ -1,6 +1,6 @@
 // Set the confirmed date here in YYYY-MM-DD. Format in UTC to keep the same
 // calendar day in the public pages, confirmations and admin dashboard.
-const dateISO: string | null = null;
+const dateISO: string | null = "2027-04-29";
 const date = dateISO ? new Date(dateISO) : null;
 const month = date?.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" });
 const day = date?.getUTCDate().toString();
