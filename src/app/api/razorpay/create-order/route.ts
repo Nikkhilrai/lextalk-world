@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import Razorpay from "razorpay";
+import { customerToNotes } from "@/lib/awardee-confirm";
 import { awardeeCartTotalUsd, awardeeEventForCart, cartTouchesAwardeeEvents } from "@/lib/awardee-passes";
 
 export async function POST(request: NextRequest) {
@@ -19,7 +20,7 @@ export async function POST(request: NextRequest) {
         });
 
         const body = await request.json();
-        const { currency = "USD", cartItems } = body;
+        const { currency = "USD", cartItems, customerDetails } = body;
         let { amount } = body;
 
         // Mumbai 2026 concluded on 8 December 2026: its awardee packages are no longer sold.
@@ -52,8 +53,8 @@ export async function POST(request: NextRequest) {
             currency,
             receipt: `receipt_${Date.now()}`,
             notes: (cartTouchesAwardeeEvents(cartItems)
-                // Compact and authoritative: verify-payment rebuilds the order from this.
-                ? { awardeePasses: (cartItems as { id: string; quantity?: number }[]).map(i => `${i.id}:${Math.min(Math.max(1, Math.floor(Number(i.quantity) || 1)), 10)}`).join(",") }
+                // Compact and authoritative: lib/awardee-confirm rebuilds the order from this.
+                ? { ...customerToNotes(customerDetails), awardeePasses: (cartItems as { id: string; quantity?: number }[]).map(i => `${i.id}:${Math.min(Math.max(1, Math.floor(Number(i.quantity) || 1)), 10)}`).join(",") }
                 : { cartItems: JSON.stringify(cartItems) }) as Record<string, string>,
         };
 

@@ -73,7 +73,7 @@ export function AwardeeCheckout({ event, pass, theme }: { event: AwardeeEvent; p
         try {
             const res = await fetch("/api/razorpay/create-order", {
                 method: "POST", headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ currency: "USD", cartItems }),
+                body: JSON.stringify({ currency: "USD", cartItems, customerDetails: d }),
             });
             const order = await res.json();
             if (!res.ok) throw new Error(order.error || "We couldn't start the payment.");
