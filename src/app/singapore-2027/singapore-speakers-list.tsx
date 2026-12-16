@@ -236,6 +236,12 @@ A strong advocate for practical, risk-based privacy governance, Sam is particula
 
 He holds an LL.M. in International Business Law from Birmingham City University, a Bachelor's degree in Digital Business from University College Dublin, and an Advanced Diploma in Data Privacy from Singapore Management University. Sam is a regular speaker and contributor at professional forums on data privacy, cybersecurity, governance, regulatory compliance and emerging technologies.`,
     },
+    {
+        name: "Anand Sashidharan",
+        title: "Group General Counsel, Synergy Marine Group",
+        image: "/Singapore-2027/Speaker-images/anand-sashidharan.jpg",
+        bio: `A seasoned commercial lawyer with 24 years of legal experience, he has represented clients before the Supreme Court of India, various High Courts, tribunals and quasi-judicial authorities. He has served as Director and Judicial Member of the International Judicial Commission of the Fédération Internationale de Motocyclisme since 2011. He has also advised the Consulates General of Japan and Germany in Chennai and served on the National Stock Exchange’s panel of arbitrators. As former General Counsel of Synergy Marine Group, he led high-value mergers and acquisitions and managed legal matters for approximately 75 companies, representing multinational corporations in complex commercial, maritime and criminal litigation.`,
+    },
 ];
 
 export default function SingaporeSpeakersList() {
