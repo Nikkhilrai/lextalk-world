@@ -242,6 +242,18 @@ He holds an LL.M. in International Business Law from Birmingham City University,
         image: "/Singapore-2027/Speaker-images/anand-sashidharan.jpg",
         bio: `A seasoned commercial lawyer with 24 years of legal experience, he has represented clients before the Supreme Court of India, various High Courts, tribunals and quasi-judicial authorities. He has served as Director and Judicial Member of the International Judicial Commission of the Fédération Internationale de Motocyclisme since 2011. He has also advised the Consulates General of Japan and Germany in Chennai and served on the National Stock Exchange’s panel of arbitrators. As former General Counsel of Synergy Marine Group, he led high-value mergers and acquisitions and managed legal matters for approximately 75 companies, representing multinational corporations in complex commercial, maritime and criminal litigation.`,
     },
+    {
+        name: "Lily Tsen",
+        title: "Group General Counsel, StorHub Self Storage",
+        image: "/Singapore-2027/Speaker-images/lily-tsen.jpg",
+        bio: `A dynamic General Counsel and business leader with 20 years of experience advising Fortune 500 companies across M&A, corporate governance, compliance, and risk management. Experienced in leading multi-billion-dollar transactions and cross-functional teams across APAC. A multiple-time Legal 500 GC Powerlist honouree for Southeast Asia and Green Southeast Asia, recognised for commercial acumen, regulatory expertise, and strategic leadership. Passionate about legal innovation, sustainability, and fostering diversity, equity, and inclusion.`,
+    },
+    {
+        name: "Jatin Badiani",
+        title: "Director, Head of Regulatory Change & Governance Asia, Treasury & Trade Solutions, Citibank",
+        image: "/Singapore-2027/Speaker-images/jatin-badiani.jpg",
+        bio: `Jatin Badiani is a senior banking professional with over 25 years of industry experience. He serves as Head of Regulatory Change and Governance for Treasury and Trade Solutions Asia at Citibank Singapore, overseeing regional governance and collaborating with senior stakeholders across Asia. Previously, he held key roles at Deutsche Bank, Standard Chartered Bank, and JPMorgan. His expertise spans regulatory strategy, technology, payments, compliance, cloud adoption, tokenization, and artificial intelligence. He also contributes to industry thought leadership through co-authored white papers and publications.`,
+    },
 ];
 
 export default function SingaporeSpeakersList() {
