@@ -10,7 +10,7 @@ import { PhoneInput } from "@/components/PhoneInput";
 import { InterestPicker } from "@/components/InterestPicker";
 import { CountrySelect } from "@/components/CountrySelect";
 import { MIN_INTERESTS } from "@/lib/delegate-interests";
-import { SINGAPORE_PASS_PRICES } from "@/lib/singapore-pass-prices";
+import { SINGAPORE_PASS_PRICES, SINGAPORE_CURRENCY } from "@/lib/singapore-pass-prices";
 import { SINGAPORE_2027_VENUE } from "@/lib/singapore-2027";
 import {
     Briefcase, Scale, Cpu, Check, Calendar, MapPin, ArrowRight,
@@ -27,7 +27,7 @@ interface PassConfig {
     id: string;
     name: string;
     subtitle: string;
-    sgdPrice: number;
+    usdPrice: number;
     icon: React.ElementType;
     isPopular?: boolean;
     features: string[];
@@ -38,7 +38,7 @@ const PASSES: PassConfig[] = [
         id: "corporate-counsel",
         name: "Corporate Counsel",
         subtitle: "General Counsel, CPOs, CISOs and in-house legal, privacy, risk and AI leaders",
-        sgdPrice: SINGAPORE_PASS_PRICES["corporate-counsel"],
+        usdPrice: SINGAPORE_PASS_PRICES["corporate-counsel"],
         icon: Briefcase,
         features: [
             "Full Day Conference Access",
@@ -53,7 +53,7 @@ const PASSES: PassConfig[] = [
         id: "law-firm-partner",
         name: "Law Firm Partner",
         subtitle: "Law firm partners, independent lawyers and professional services advisors",
-        sgdPrice: SINGAPORE_PASS_PRICES["law-firm-partner"],
+        usdPrice: SINGAPORE_PASS_PRICES["law-firm-partner"],
         icon: Scale,
         isPopular: true,
         features: [
@@ -69,7 +69,7 @@ const PASSES: PassConfig[] = [
         id: "vendor",
         name: "Vendor",
         subtitle: "LegalTech, PrivacyTech, cybersecurity, GRC and advisory organisations",
-        sgdPrice: SINGAPORE_PASS_PRICES["vendor"],
+        usdPrice: SINGAPORE_PASS_PRICES["vendor"],
         icon: Cpu,
         features: [
             "Full Conference Access",
@@ -156,8 +156,8 @@ function RegistrationModal({ isOpen, onClose, pass }: { isOpen: boolean; onClose
                     passType: pass.id,
                     passCategory: "individual",
                     conferenceSlug: CONFERENCE_SLUG,
-                    originalPrice: pass.sgdPrice,
-                    discountedPrice: pass.sgdPrice,
+                    originalPrice: pass.usdPrice,
+                    discountedPrice: pass.usdPrice,
                     interests,
                     otherInterest,
                 }),
@@ -180,13 +180,13 @@ function RegistrationModal({ isOpen, onClose, pass }: { isOpen: boolean; onClose
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    amount: pass.sgdPrice, currency: "SGD",
+                    amount: pass.usdPrice, currency: SINGAPORE_CURRENCY,
                     passType: pass.id, passCategory: "individual",
                     paymentType: "international",
                     customerDetails: formData,
                     conferenceSlug: CONFERENCE_SLUG,
-                    originalPrice: pass.sgdPrice,
-                    discountedPrice: pass.sgdPrice,
+                    originalPrice: pass.usdPrice,
+                    discountedPrice: pass.usdPrice,
                     registrationId,
                 }),
             });
@@ -398,7 +398,7 @@ function RegistrationModal({ isOpen, onClose, pass }: { isOpen: boolean; onClose
                                             className="group relative w-full flex flex-col items-center justify-center p-6 bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 rounded-3xl hover:shadow-[0_15px_40px_-10px_rgba(245,158,11,0.5)] transition-all duration-300 active:scale-[0.98] disabled:opacity-50 shadow-lg"
                                         >
                                             <span className="text-[10px] font-black uppercase tracking-widest mb-1 text-slate-900/60">Total Amount</span>
-                                            <span className="text-3xl font-black">SGD ${pass.sgdPrice}</span>
+                                            <span className="text-3xl font-black">USD {pass.usdPrice}</span>
                                             <span className="mt-3 flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest">
                                                 {isProcessing ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} />}
                                                 {isProcessing ? "Processing…" : "Pay Securely"}
@@ -502,7 +502,7 @@ export default function Singapore2027DelegatePasses() {
                                         <h3 className="font-serif text-xl font-bold text-slate-900 mb-1.5">{pass.name}</h3>
                                         <p className="text-slate-500 text-xs leading-relaxed mb-4">{pass.subtitle}</p>
                                         <div className="flex items-baseline gap-1.5">
-                                            <span className="text-3xl font-black text-slate-900">SGD ${pass.sgdPrice}</span>
+                                            <span className="text-3xl font-black text-slate-900">USD {pass.usdPrice}</span>
                                         </div>
                                         <p className="text-slate-400 text-[10px] mt-1 font-medium">per attendee</p>
                                     </div>

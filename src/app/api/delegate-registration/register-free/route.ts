@@ -4,6 +4,7 @@ import { sendDelegateConfirmationEmail } from "@/lib/delegate-mail";
 import { triggerDelegateSync } from "@/lib/sheets-sync";
 import { mumbaiFixedPrice } from "@/lib/mumbai-pass-prices";
 import { isOpenConference, quotePass } from "@/lib/delegate-pricing";
+import { SINGAPORE_CURRENCY } from "@/lib/singapore-pass-prices";
 import { checkCoupon, consumeCoupon } from "@/lib/delegate-coupons";
 
 function generateTicketNumber(conferenceSlug: string): string {
@@ -42,7 +43,7 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ error: "This pass requires payment." }, { status: 403 });
         }
 
-        const currency = conferenceSlug === "singapore-2027" ? "SGD" : "INR";
+        const currency = conferenceSlug === "singapore-2027" ? SINGAPORE_CURRENCY : "INR";
         if (!quotePass(conferenceSlug, passType, currency).ok) {
             return NextResponse.json({ error: "Unknown pass type" }, { status: 400 });
         }
