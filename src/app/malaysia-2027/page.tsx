@@ -34,7 +34,7 @@ const BAND = "url(/malaysia-2027/songket-band.svg)";
 const facts = [
     { icon: CalendarDays, label: "Date", value: MALAYSIA_2027.dateLabel },
     { icon: MapPin, label: "Location", value: "Kuala Lumpur, Malaysia" },
-    { icon: Users, label: "Expected attendance", value: "250+ senior legal and commercial professionals" },
+    { icon: Users, label: "Expected attendance", value: "200 senior delegates, one in three at GC, C-suite or managing partner level" },
     { icon: Mic, label: "Speaker faculty", value: "50+ leaders from corporate legal, government, academia and private practice" },
 ];
 
@@ -85,7 +85,7 @@ export default function Malaysia2027Page() {
     const actions = [
         {
             icon: Ticket, title: "Register as a Delegate",
-            text: "Secure your pass to join 250+ senior legal and commercial leaders on 29 April 2027.",
+            text: "Secure your pass to join 200 senior legal and commercial leaders on 29 April 2027.",
             cta: "Register interest", onClick: () => setRegisterOpen(true),
         },
         {
@@ -133,9 +133,11 @@ export default function Malaysia2027Page() {
                             LexTalk World Conference APAC · Kuala Lumpur 2027
                         </p>
                         <h1 className="mt-6 font-serif text-[2.35rem] leading-[1.08] sm:text-5xl lg:text-[3.6rem] tracking-tight">
-                            Funding Megaprojects and Enforcing Awards{" "}
-                            <span className="italic" style={{ color: C.goldSoft }}>Across Asian Seats in Kuala Lumpur</span>
+                            The Boardroom{" "}
+                            <span className="italic" style={{ color: C.goldSoft }}>and the Courtroom</span>
                         </h1>
+                        <p className="mt-4 font-serif text-xl sm:text-2xl text-white/90">Where corporate strategy meets the courtroom.</p>
+                        <p className="mt-3 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-white/60">Corporate Law · Commercial Litigation · International Arbitration · Enterprise Risk &amp; Governance</p>
                         <p className="mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-white/80">
                             On 29 April 2027, senior legal leaders, corporate counsel, policymakers, scholars, and practitioners will gather in Kuala Lumpur, Malaysia for the LexTalk World Conference APAC, centered on <span className="font-semibold text-white">International Arbitration and Enterprise Risk</span>.
                         </p>
