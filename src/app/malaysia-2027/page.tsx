@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
-    ArrowRight, Building2, CalendarDays, Coins, FileWarning, Gavel, Landmark, MapPin,
+    ArrowRight, Building2, CalendarDays, Download, Coins, FileWarning, Gavel, Landmark, MapPin,
     Mic, Scale, ScanSearch, Ticket, Trophy, Users,
 } from "lucide-react";
 import { MALAYSIA_2027 } from "@/lib/malaysia-2027";
@@ -14,6 +14,8 @@ import { Footer } from "@/components/Footer";
 import { RegisterModal } from "@/components/RegisterModal";
 import { SponsorshipModal } from "@/components/SponsorshipModal";
 import { SpeakerApplyModal } from "@/components/SpeakerApplyModal";
+import { AgendaModal } from "@/components/AgendaModal";
+import { FloatingAgendaButton } from "@/components/FloatingAgendaButton";
 
 // Malaysia palette: deep emerald, songket gold, warm ivory and a touch of hibiscus red.
 const C = {
@@ -78,6 +80,7 @@ export default function Malaysia2027Page() {
     const [registerOpen, setRegisterOpen] = useState(false);
     const [speakerOpen, setSpeakerOpen] = useState(false);
     const [sponsorOpen, setSponsorOpen] = useState(false);
+    const [agendaOpen, setAgendaOpen] = useState(false);
 
     const actions = [
         {
@@ -147,6 +150,11 @@ export default function Malaysia2027Page() {
                                 <Trophy className="h-4 w-4" /> Nominate for the Awards
                             </Link>
                         </div>
+                        <button type="button" onClick={() => setAgendaOpen(true)}
+                            className="mt-5 inline-flex items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline focus-visible:outline-none focus-visible:underline"
+                            style={{ color: C.goldSoft }}>
+                            <Download className="h-4 w-4" /> Download the full agenda
+                        </button>
                     </motion.div>
                 </div>
             </section>
@@ -205,6 +213,18 @@ export default function Malaysia2027Page() {
                             </motion.article>
                         ))}
                     </div>
+
+                    <motion.div {...fadeUp} className="mt-10 flex flex-col items-start gap-5 rounded-3xl p-7 sm:flex-row sm:items-center sm:justify-between sm:p-8 text-white" style={{ background: `linear-gradient(120deg, ${C.emerald}, ${C.jade})` }}>
+                        <div>
+                            <p className="text-xs font-bold uppercase tracking-[0.22em]" style={{ color: C.goldSoft }}>One day · One track · 08:00 – 18:00 MYT</p>
+                            <p className="mt-2 font-serif text-xl sm:text-2xl leading-snug">See the full programme: keynotes, six panels, live demos and the awards ceremony.</p>
+                        </div>
+                        <button type="button" onClick={() => setAgendaOpen(true)}
+                            className="inline-flex shrink-0 items-center gap-2 rounded-full px-7 py-3.5 text-[15px] font-semibold text-slate-950 transition-all hover:brightness-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/30"
+                            style={{ background: C.gold }}>
+                            <Download className="h-4 w-4" /> Download the agenda
+                        </button>
+                    </motion.div>
                 </div>
             </section>
 
@@ -253,6 +273,8 @@ export default function Malaysia2027Page() {
             <RegisterModal isOpen={registerOpen} onClose={() => setRegisterOpen(false)} defaultConference={MALAYSIA_2027.leadLabel} />
             <SpeakerApplyModal isOpen={speakerOpen} onClose={() => setSpeakerOpen(false)} defaultConference="LexTalk World Malaysia 2027" />
             <SponsorshipModal isOpen={sponsorOpen} onClose={() => setSponsorOpen(false)} />
+            <AgendaModal isOpen={agendaOpen} onClose={() => setAgendaOpen(false)} eventSlug="malaysia-2027" fileName="LexTalk-World-Malaysia-2027-Agenda.pdf" />
+            <FloatingAgendaButton eventSlug="malaysia-2027" />
         </main>
     );
 }
