@@ -20,18 +20,21 @@ interface FormData {
 interface Props {
     isOpen: boolean;
     onClose: () => void;
+    /** Pre-selects this conference, e.g. on an event page. */
+    defaultConference?: string;
 }
 
 const CONFERENCES = [
     "LexTalk World Delhi 2027",
     "LexTalk World Singapore 2027",
+    "LexTalk World Malaysia 2027",
 ];
 
-export function SpeakerApplyModal({ isOpen, onClose }: Props) {
+export function SpeakerApplyModal({ isOpen, onClose, defaultConference }: Props) {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitted, setSubmitted] = useState(false);
 
-    const { register, handleSubmit, formState: { errors }, control, reset } = useForm<FormData>();
+    const { register, handleSubmit, formState: { errors }, control, reset } = useForm<FormData>({ defaultValues: { conference: defaultConference ?? "" } });
     const [legalHonors, setLegalHonors] = useState<boolean | null>(null);
     const [legalHonorsError, setLegalHonorsError] = useState<string | null>(null);
 
