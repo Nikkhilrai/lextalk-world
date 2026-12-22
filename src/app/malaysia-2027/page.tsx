@@ -216,7 +216,7 @@ export default function Malaysia2027Page() {
                         ))}
                     </div>
 
-                    <motion.div {...fadeUp} className="mt-10 flex flex-col items-start gap-5 rounded-3xl p-7 sm:flex-row sm:items-center sm:justify-between sm:p-8 text-white" style={{ background: `linear-gradient(120deg, ${C.emerald}, ${C.jade})` }}>
+                    <motion.div {...fadeUp} id="agenda" className="mt-10 scroll-mt-28 flex flex-col items-start gap-5 rounded-3xl p-7 sm:flex-row sm:items-center sm:justify-between sm:p-8 text-white" style={{ background: `linear-gradient(120deg, ${C.emerald}, ${C.jade})` }}>
                         <div>
                             <p className="text-xs font-bold uppercase tracking-[0.22em]" style={{ color: C.goldSoft }}>One day · One track · 08:00 – 18:00 MYT</p>
                             <p className="mt-2 font-serif text-xl sm:text-2xl leading-snug">See the full programme: keynotes, six panels, live demos and the awards ceremony.</p>

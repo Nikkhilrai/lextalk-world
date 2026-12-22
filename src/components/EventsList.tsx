@@ -40,14 +40,21 @@ export function EventsList() {
             days: MALAYSIA_2027.day,
             year: "2027",
             venue: "Kuala Lumpur, Malaysia",
-            tagline: "International Arbitration and Enterprise Risk",
+            tagline: "The Boardroom and the Courtroom",
             image: "/malaysia-2027/kuala-lumpur.jpg",
-            status: "Coming Soon",
+            status: "Details Live",
             region: "Asia Pacific",
-            description: `${MALAYSIA_2027.description} Nominations are open for the Legal Honor Global Awards.`,
+            description: "The Boardroom and the Courtroom: corporate law, commercial litigation, international arbitration and enterprise risk — 29 April 2027, Kuala Lumpur.",
             link: "/malaysia-2027",
-            agendaLink: "#",
-            stats: { delegates: "TBA", delegatesLabel: "Attendees", type: "Conference", duration: "1 Day" }
+            agendaLink: "/malaysia-2027#agenda",
+            publishedAgenda: true,
+            stats: { delegates: "200", delegatesLabel: "Senior Delegates", type: "Conference", duration: "1 Day" },
+            highlights: [
+                "200 Senior Delegates",
+                "Corporate Law & Commercial Litigation",
+                "International Arbitration & Enterprise Risk",
+                "One-Day Conference, Exhibition & Awards"
+            ]
         },
         {
             city: "Delhi",

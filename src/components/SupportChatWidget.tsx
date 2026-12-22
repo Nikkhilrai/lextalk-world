@@ -79,6 +79,7 @@ const LINK_LABELS: [string, string][] = [
     ["/dubai-2026", "Dubai 2026 event page"],
     ["/mumbai-2026", "Mumbai 2026 event page"],
     ["/singapore-2027", "Singapore 2027 event page"],
+    ["/malaysia-2027", "Malaysia 2027 event page"],
     ["/delhi-2027", "Delhi 2027 event page"],
 ];
 
