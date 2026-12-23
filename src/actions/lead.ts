@@ -115,6 +115,7 @@ async function sendNotificationEmail(data: any) {
 const DELEGATE_PAYMENT_PAGES: Record<string, string> = {
     "Mumbai India, Dec 8 2026": "https://lextalkworld.in/mumbai-delegate-registration-2026",
     "Singapore, Feb 4 2027": "https://lextalkworld.in/singapore-2027-delegate-passes",
+    [MALAYSIA_2027.leadLabel]: "https://lextalkworld.in/malaysia-2027-delegate-passes",
 };
 
 function eventPageFor(conference: string | undefined): string {

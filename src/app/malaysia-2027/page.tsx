@@ -6,12 +6,11 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import {
     ArrowRight, Building2, CalendarDays, Download, Coins, FileWarning, Gavel, Landmark, MapPin,
-    Mic, Scale, ScanSearch, Ticket, Trophy, Users,
+    Mic, Scale, ScanSearch, Ticket, Users,
 } from "lucide-react";
 import { MALAYSIA_2027 } from "@/lib/malaysia-2027";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { RegisterModal } from "@/components/RegisterModal";
 import { SponsorshipModal } from "@/components/SponsorshipModal";
 import { SpeakerApplyModal } from "@/components/SpeakerApplyModal";
 import { AgendaModal } from "@/components/AgendaModal";
@@ -77,7 +76,6 @@ const SongketBand = ({ className = "" }: { className?: string }) => (
 );
 
 export default function Malaysia2027Page() {
-    const [registerOpen, setRegisterOpen] = useState(false);
     const [speakerOpen, setSpeakerOpen] = useState(false);
     const [sponsorOpen, setSponsorOpen] = useState(false);
     const [agendaOpen, setAgendaOpen] = useState(false);
@@ -86,7 +84,7 @@ export default function Malaysia2027Page() {
         {
             icon: Ticket, title: "Register as a Delegate",
             text: "Secure your pass to join 200 senior legal and commercial leaders on 29 April 2027.",
-            cta: "Register interest", onClick: () => setRegisterOpen(true),
+            cta: "View delegate passes", href: "/malaysia-2027-delegate-passes",
         },
         {
             icon: Mic, title: "Apply to Speak",
@@ -97,11 +95,6 @@ export default function Malaysia2027Page() {
             icon: Landmark, title: "Sponsor or Exhibit",
             text: "Position your firm or organization directly in front of corporate legal heads, managing partners, and regional decision-makers.",
             cta: "Enquire now", onClick: () => setSponsorOpen(true),
-        },
-        {
-            icon: Trophy, title: "Nominate for the Legal Honor Global Awards",
-            text: "Put forward deserving individuals, law firms or legal teams for recognition at the closing awards ceremony.",
-            cta: "Submit a nomination", href: "/malaysia-2027/nominate",
         },
     ];
 
@@ -142,15 +135,15 @@ export default function Malaysia2027Page() {
                             On 29 April 2027, senior legal leaders, corporate counsel, policymakers, scholars, and practitioners will gather in Kuala Lumpur, Malaysia for the LexTalk World Conference APAC, centered on <span className="font-semibold text-white">International Arbitration and Enterprise Risk</span>.
                         </p>
                         <div className="mt-9 flex flex-col sm:flex-row gap-3 sm:gap-4">
-                            <button type="button" onClick={() => setRegisterOpen(true)}
+                            <Link href="/malaysia-2027-delegate-passes"
                                 className="group inline-flex h-13 items-center justify-center gap-2 rounded-full px-8 py-3.5 text-[15px] font-semibold text-slate-950 transition-all hover:brightness-105 hover:shadow-[0_12px_40px_-10px_rgba(217,173,91,0.7)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/30"
                                 style={{ background: C.gold }}>
-                                Register as a Delegate <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                            </button>
-                            <Link href="/malaysia-2027/nominate"
-                                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/[0.06] px-8 py-3.5 text-[15px] font-semibold text-white backdrop-blur transition-colors hover:bg-white hover:text-slate-900 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/30">
-                                <Trophy className="h-4 w-4" /> Nominate for the Awards
+                                Get your Delegate Pass <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                             </Link>
+                            <button type="button" onClick={() => setSpeakerOpen(true)}
+                                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/[0.06] px-8 py-3.5 text-[15px] font-semibold text-white backdrop-blur transition-colors hover:bg-white hover:text-slate-900 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/30">
+                                <Mic className="h-4 w-4" /> Apply to Speak
+                            </button>
                         </div>
                         <button type="button" onClick={() => setAgendaOpen(true)}
                             className="mt-5 inline-flex items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline focus-visible:outline-none focus-visible:underline"
@@ -243,7 +236,7 @@ export default function Malaysia2027Page() {
                         <p className="mt-4 text-white/70 text-base sm:text-[17px]">Be part of the conversation on international arbitration and enterprise risk in Asia.</p>
                     </motion.div>
 
-                    <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                    <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
                         {actions.map(({ icon: Icon, title, text, cta, onClick, href }, i) => {
                             const inner = (
                                 <>
@@ -272,7 +265,6 @@ export default function Malaysia2027Page() {
 
             <Footer />
 
-            <RegisterModal isOpen={registerOpen} onClose={() => setRegisterOpen(false)} defaultConference={MALAYSIA_2027.leadLabel} />
             <SpeakerApplyModal isOpen={speakerOpen} onClose={() => setSpeakerOpen(false)} defaultConference="LexTalk World Malaysia 2027" />
             <SponsorshipModal isOpen={sponsorOpen} onClose={() => setSponsorOpen(false)} />
             <AgendaModal isOpen={agendaOpen} onClose={() => setAgendaOpen(false)} eventSlug="malaysia-2027" fileName="LexTalk-World-Malaysia-2027-Agenda.pdf" />

@@ -51,6 +51,7 @@ export async function GET(
         const isBangalore = (registration.conferenceSlug || "").includes("bangalore");
         const isMumbai = (registration.conferenceSlug || "").includes("mumbai");
         const isSingapore = (registration.conferenceSlug || "").includes("singapore");
+        const isMalaysia = (registration.conferenceSlug || "").includes("malaysia");
 
         const eventName = isBangalore
             ? "LexTalk World Bangalore 2026"
@@ -58,21 +59,27 @@ export async function GET(
                 ? "LexTalk World Mumbai 2026"
                 : isSingapore
                     ? "LexTalk World APAC Singapore 2027"
-                    : "LexTalk World Dubai 2026";
+                    : isMalaysia
+                        ? "LexTalk World APAC Malaysia 2027"
+                        : "LexTalk World Dubai 2026";
         const eventDate = isBangalore
             ? "June 11, 2026"
             : isMumbai
                 ? "TBA"
                 : isSingapore
                     ? "February 4, 2027"
-                    : "9-10 September, 2026";
+                    : isMalaysia
+                        ? "April 29, 2027"
+                        : "9-10 September, 2026";
         const eventVenue = isBangalore
             ? "Radisson Blu Atria, 1 Palace Road, Bengaluru"
             : isMumbai
                 ? "TBA, Mumbai"
                 : isSingapore
                     ? SINGAPORE_2027_VENUE
-                    : "Crowne Plaza, Dubai, UAE";
+                    : isMalaysia
+                        ? "Kuala Lumpur, Malaysia"
+                        : "Crowne Plaza, Dubai, UAE";
 
         // Generate PDF
         const pdfBuffer = await generateTicketPDF({

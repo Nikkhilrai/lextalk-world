@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SINGAPORE_2027_VENUE } from "@/lib/singapore-2027";
+import { MALAYSIA_2027 } from "@/lib/malaysia-2027";
 import {
     Calendar,
     MapPin,
@@ -164,6 +165,36 @@ const EVENTS = [
             "1-Day Conference & Exhibition",
             "200+ Senior Professionals",
             "Executive Networking & Awards",
+        ],
+    },
+    {
+        id: "malaysia",
+        city: "Kuala Lumpur",
+        country: "Malaysia",
+        venue: MALAYSIA_2027.venue,
+        year: "2027",
+        tagline: "The Boardroom and the Courtroom",
+        date: "April 29, 2027",
+        day: "Thursday",
+        duration: "1 Day",
+        delegates: "200",
+        href: "/malaysia-2027-delegate-passes",
+        accent: "amber",
+        gradient: "from-amber-500 to-amber-600",
+        hoverGradient: "from-amber-400 to-amber-500",
+        bgGradient: "from-teal-950/80 via-slate-900 to-slate-950",
+        radialGlow: "rgba(217,173,91,0.15)",
+        borderHover: "hover:border-amber-500/40",
+        badgeBg: "bg-amber-500/10 border-amber-500/20 text-amber-400",
+        iconColor: "text-amber-400",
+        titleAccent: "text-amber-400",
+        btnClass:
+            "bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950",
+        shadowHover: "hover:shadow-amber-500/20",
+        features: [
+            "1-Day Conference & Exhibition",
+            "200 Senior Legal & Business Leaders",
+            "International Arbitration & Enterprise Risk",
         ],
     },
 ];

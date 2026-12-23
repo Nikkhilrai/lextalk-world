@@ -14,7 +14,9 @@ function generateTicketNumber(conferenceSlug: string): string {
             ? "LTW-BOM26-"
             : conferenceSlug?.includes("singapore")
                 ? "LTW-SIN27-"
-                : "LTW-DXB26-";
+                : conferenceSlug?.includes("malaysia")
+                    ? "LTW-KUL27-"
+                    : "LTW-DXB26-";
     let result = prefix;
     for (let i = 0; i < 6; i++) {
         result += chars.charAt(Math.floor(Math.random() * chars.length));

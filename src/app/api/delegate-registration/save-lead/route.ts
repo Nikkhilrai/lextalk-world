@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { triggerLeadsSync } from "@/lib/sheets-sync";
 import { sanitizeInterests } from "@/lib/delegate-interests";
 import { singaporePassPrice } from "@/lib/singapore-pass-prices";
+import { malaysiaPassPrice } from "@/lib/malaysia-pass-prices";
 import { mumbaiFixedPrice } from "@/lib/mumbai-pass-prices";
 
 function conferenceLabel(conferenceSlug: string): string {
@@ -12,6 +13,7 @@ function conferenceLabel(conferenceSlug: string): string {
         "bangalore-2026": "Bangalore 2026 (Delegate)",
         "mumbai-2026": "Mumbai 2026 (Delegate)",
         "singapore-2027": "Singapore 2027 (Delegate)",
+        "malaysia-2027": "Malaysia 2027 (Delegate)",
     };
     return map[conferenceSlug] || `${conferenceSlug} (Delegate)`;
 }
@@ -30,7 +32,12 @@ export async function POST(request: NextRequest) {
             otherInterest,
         } = body;
 
-        const serverPrice = typeof conferenceSlug === "string" && conferenceSlug.toLowerCase().includes("singapore") ? singaporePassPrice(passType) : null;
+        const slugLower = typeof conferenceSlug === "string" ? conferenceSlug.toLowerCase() : "";
+        const serverPrice = slugLower.includes("singapore")
+            ? singaporePassPrice(passType)
+            : slugLower.includes("malaysia")
+                ? malaysiaPassPrice(passType)
+                : null;
         const mumbaiFixed = mumbaiFixedPrice(conferenceSlug, passType);
         const originalPrice = mumbaiFixed?.originalPrice ?? serverPrice ?? bodyOriginalPrice;
         const discountedPrice = mumbaiFixed?.discountedPrice ?? serverPrice ?? bodyDiscountedPrice;

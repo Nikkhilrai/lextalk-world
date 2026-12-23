@@ -3,12 +3,13 @@
 import { MUMBAI_DELEGATE_PASSES, MUMBAI_GST_RATE } from "@/lib/mumbai-delegate-passes";
 import { mumbaiFixedPrice } from "@/lib/mumbai-pass-prices";
 import { SINGAPORE_PASS_PRICES, SINGAPORE_CURRENCY } from "@/lib/singapore-pass-prices";
+import { MALAYSIA_PASS_PRICES, MALAYSIA_CURRENCY } from "@/lib/malaysia-pass-prices";
 
 /** INR, excluding GST. Shown on /mumbai-corporate-counsel-pass. */
 export const MUMBAI_CORPORATE_COUNSEL_PRICE = 9999;
 
 /** Events still selling passes. Bangalore, Dubai and Mumbai 2026 are over. */
-export const OPEN_CONFERENCES = ["singapore-2027"];
+export const OPEN_CONFERENCES = ["singapore-2027", "malaysia-2027"];
 
 export const isOpenConference = (slug: unknown): slug is string =>
     typeof slug === "string" && OPEN_CONFERENCES.includes(slug);
@@ -29,6 +30,13 @@ export function quotePass(conferenceSlug: string, passType: unknown, currency: u
         if (!Object.hasOwn(SINGAPORE_PASS_PRICES, passType)) return unknownPass;
         const price = SINGAPORE_PASS_PRICES[passType];
         if (currency !== SINGAPORE_CURRENCY) return badCurrency;
+        return { ok: true, originalPrice: price, discountedPrice: price, amount: price, couponsAllowed: false };
+    }
+
+    if (conferenceSlug === "malaysia-2027") {
+        if (!Object.hasOwn(MALAYSIA_PASS_PRICES, passType)) return unknownPass;
+        const price = MALAYSIA_PASS_PRICES[passType];
+        if (currency !== MALAYSIA_CURRENCY) return badCurrency;
         return { ok: true, originalPrice: price, discountedPrice: price, amount: price, couponsAllowed: false };
     }
 
