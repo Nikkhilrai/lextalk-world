@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
-    ArrowRight, Building2, CalendarDays, Clock, Crown, Download, Coins, FileWarning, Gavel, Landmark, Mail, MapPin,
+    ArrowRight, Building2, CalendarDays, Crown, Download, Coins, FileWarning, Gavel, Landmark, Mail, MapPin,
     Mic, MonitorPlay, Scale, ScanSearch, Store, Ticket, Users, UtensilsCrossed,
 } from "lucide-react";
 import { MALAYSIA_2027 } from "@/lib/malaysia-2027";
@@ -64,6 +64,16 @@ const themes = [
     },
 ];
 
+// "Why Malaysia, why now?" — regulatory and market shifts from the brochure (page 2).
+const marketShifts = [
+    { title: "Third-party funding", text: "The 2026 Code of Practice and what it means for funding arbitration claims." },
+    { title: "AIAC Suite of Rules 2026", text: "Institutional reforms, the AIAC Court of Arbitration and Arb-Med-Arb." },
+    { title: "Court enforcement", text: "Foreign awards, procedural challenges and the limits of judicial review." },
+    { title: "Corporate governance", text: "The Malaysian Code on Corporate Governance 2026, effective 1 January 2027." },
+    { title: "A wider regulatory perimeter", text: "PDPA amendments and developments in ASEAN digital economy regulation." },
+    { title: "Commercial exposure", text: "MRT3, ECRL, the Johor–Singapore SEZ and data centres: risk across major investments." },
+];
+
 // Partnership options, from the Malaysia 2027 brochure (page 6). Benefits are as the
 // brochure states them; no prices or availability are promised on the page.
 const PARTNER_INTERESTS = {
@@ -81,11 +91,11 @@ const partnerOptions = [
         title: "Conference sponsorship",
         text: "Put your firm at the front of the conference, from naming rights to a seat on a panel.",
         tiers: [
-            { name: "Title Sponsor", detail: "Naming rights, opening remarks, prominent branding, delegate passes and priority exhibition space." },
-            { name: "Powered By", detail: "Recognition alongside the conference title in digital campaigns, on the website and at the venue." },
-            { name: "Diamond Sponsor", detail: "A speaking opportunity, prominent stage branding and a prime exhibition position." },
-            { name: "Platinum Sponsor", detail: "Session visibility, exhibition space and delegate passes." },
-            { name: "Gold Sponsor", detail: "One panel speaking opportunity, conference branding and delegate passes." },
+            "Title Sponsor",
+            "Powered By",
+            "Diamond Sponsor",
+            "Platinum Sponsor",
+            "Gold Sponsor",
         ],
     },
     {
@@ -93,9 +103,9 @@ const partnerOptions = [
         title: "Session and luncheon partnerships",
         text: "Attach your name to a session, the delegate luncheon or the lanyard every guest wears.",
         tiers: [
-            { name: "Session Sponsor", detail: "Branding for a selected session, a speaking or moderation role, an exhibition table and delegate passes." },
-            { name: "Exclusive Luncheon Partner", detail: "Exclusive branding for the networking lunch, recognition in the agenda and the chance to welcome guests." },
-            { name: "Lanyard Sponsor", detail: "Your logo on the delegate lanyards worn throughout the conference and exhibition." },
+            "Session Sponsor",
+            "Exclusive Luncheon Partner",
+            "Lanyard Sponsor",
         ],
     },
     {
@@ -103,8 +113,8 @@ const partnerOptions = [
         title: "Exhibition space",
         text: "Delegates visit the exhibition at breakfast, both coffee breaks and lunch.",
         tiers: [
-            { name: "Exhibitor", detail: "Tabletop or shell scheme space, delegate passes and a listing in the programme." },
-            { name: "Association Partner", detail: "Joint promotion, member outreach and content collaboration." },
+            "Exhibitor",
+            "Association Partner",
         ],
     },
 ];
@@ -224,6 +234,49 @@ export default function Malaysia2027Page() {
                 </motion.div>
             </section>
 
+            {/* ===================== WHY MALAYSIA, WHY NOW ===================== */}
+            <section aria-labelledby="why-title" className="relative pt-20 pb-16 sm:pt-28 sm:pb-20">
+                <div className="mx-auto max-w-6xl px-5 sm:px-6">
+                    <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+                        <motion.div {...fadeUp} className="lg:sticky lg:top-28 lg:self-start">
+                            <p className="text-xs font-bold uppercase tracking-[0.26em]" style={{ color: C.hibiscus }}>Regulatory and market shifts</p>
+                            <h2 id="why-title" className="mt-3 font-serif text-3xl sm:text-[2.6rem] leading-tight text-slate-900">
+                                Why Malaysia, <span className="italic" style={{ color: C.jade }}>why now?</span>
+                            </h2>
+                            <p className="mt-5 text-base sm:text-[17px] leading-relaxed text-slate-600">
+                                A construction claim can change a project budget long before it reaches a hearing. In Kuala Lumpur, we&rsquo;ll examine how companies choose an arbitration seat, fund a claim and recover assets across borders. The programme also looks at joint ventures and commercial disputes between Southeast Asia and the Gulf.
+                            </p>
+                            <div className="mt-8 rounded-2xl border-l-4 bg-white p-5 shadow-[0_18px_45px_-38px_rgba(4,33,30,0.5)]" style={{ borderColor: C.gold }}>
+                                <p className="text-[11px] font-bold uppercase tracking-[0.2em]" style={{ color: C.jade }}>Regional relevance</p>
+                                <p className="mt-2 text-[15px] leading-relaxed text-slate-700">
+                                    Shariah-compliant dispute resolution and growing commercial links between ASEAN and the Gulf bring distinct perspectives to the Malaysian market.
+                                </p>
+                            </div>
+                        </motion.div>
+
+                        <div>
+                            <ol className="grid grid-cols-1 sm:grid-cols-2 sm:gap-x-8">
+                                {marketShifts.map(({ title, text }, i) => (
+                                    <motion.li key={title} {...fadeUp} transition={{ ...fadeUp.transition, delay: (i % 2) * 0.06 }}
+                                        className="flex gap-4 border-t py-6" style={{ borderColor: `${C.jade}26` }}>
+                                        <span className="w-8 shrink-0 font-serif text-2xl leading-none tabular-nums" style={{ color: C.gold }}>{String(i + 1).padStart(2, "0")}</span>
+                                        <div>
+                                            <h3 className="text-[17px] font-semibold text-slate-900">{title}</h3>
+                                            <p className="mt-1.5 text-[14.5px] leading-relaxed text-slate-600">{text}</p>
+                                        </div>
+                                    </motion.li>
+                                ))}
+                            </ol>
+                            <p className="mt-2 border-t pt-4 text-xs text-slate-400" style={{ borderColor: `${C.jade}26` }}>
+                                Sources: BHEUU Code of Practice 2026; Securities Commission Malaysia, MCCG 2026.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <SongketBand className="opacity-40" />
+
             {/* ===================== WHAT WE'LL EXAMINE ===================== */}
             <section aria-labelledby="themes-title" className="relative pt-20 pb-20 sm:pt-28 sm:pb-28">
                 <div aria-hidden className="pointer-events-none absolute right-0 top-10 hidden h-[420px] w-[420px] opacity-[0.07] lg:block [mask-image:radial-gradient(circle,black,transparent_70%)]"
@@ -234,9 +287,6 @@ export default function Malaysia2027Page() {
                         <h2 id="themes-title" className="mt-3 font-serif text-3xl sm:text-[2.6rem] leading-tight text-slate-900">
                             What the conference will examine
                         </h2>
-                        <p className="mt-5 text-base sm:text-[17px] leading-relaxed text-slate-600">
-                            Commercial disputes in Asia have grown larger in value, wider in cross-border reach, and harder to separate from corporate governance and capital planning. LexTalk World Kuala Lumpur 2027 will move beyond doctrinal theory to examine how organizations will manage dispute risk before, during, and after proceedings.
-                        </p>
                     </motion.div>
 
                     <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
@@ -271,14 +321,14 @@ export default function Malaysia2027Page() {
             </section>
 
             {/* ===================== SPONSOR OR EXHIBIT ===================== */}
-            <section id="sponsor" aria-labelledby="sponsor-title" className="relative scroll-mt-24 bg-white py-20 sm:py-28">
+            <section id="sponsor" aria-labelledby="sponsor-title" className="relative scroll-mt-24 bg-white py-16 sm:py-24">
                 <SongketBand className="absolute inset-x-0 top-0 opacity-40" />
                 <div className="mx-auto max-w-6xl px-5 sm:px-6">
                     <motion.div {...fadeUp} className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
                         <div className="max-w-3xl">
                             <p className="text-xs font-bold uppercase tracking-[0.26em]" style={{ color: C.hibiscus }}>Sponsor or exhibit</p>
                             <h2 id="sponsor-title" className="mt-3 font-serif text-3xl sm:text-[2.6rem] leading-tight text-slate-900">
-                                Partner with LexTalk World in Kuala Lumpur
+                                Partner with us in Kuala Lumpur
                             </h2>
                             <p className="mt-5 text-base sm:text-[17px] leading-relaxed text-slate-600">
                                 Choose the role that fits your priorities, from contributing to a panel to hosting the conference luncheon. Pick an option and we&rsquo;ll send you the partnership proposal.
@@ -290,24 +340,25 @@ export default function Malaysia2027Page() {
                         </a>
                     </motion.div>
 
-                    <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+                    <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
                         {partnerOptions.map(({ key, icon: Icon, eyebrow, title, text, tiers }, i) => (
                             <motion.article key={key} {...fadeUp} transition={{ ...fadeUp.transition, delay: i * 0.08 }}
-                                className={`group relative flex flex-col overflow-hidden rounded-3xl p-7 ring-1 ring-slate-200/80 shadow-[0_18px_45px_-35px_rgba(4,33,30,0.4)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_60px_-34px_rgba(4,33,30,0.5)] ${i === 2 ? "md:col-span-2 lg:col-span-1" : ""}`}
+                                className={`group relative flex flex-col overflow-hidden rounded-3xl p-6 sm:p-7 ring-1 ring-slate-200/80 shadow-[0_18px_45px_-35px_rgba(4,33,30,0.4)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_60px_-34px_rgba(4,33,30,0.5)] ${i === 2 ? "md:col-span-2 lg:col-span-1" : ""}`}
                                 style={{ background: C.ivory }}>
                                 <div aria-hidden className="absolute inset-x-0 top-0 h-1" style={{ background: `linear-gradient(90deg, ${C.gold}, ${C.jade})` }} />
-                                <span className="flex h-12 w-12 items-center justify-center rounded-2xl text-white" style={{ background: `linear-gradient(150deg, ${C.jade}, ${C.emerald})` }}>
-                                    <Icon className="h-5 w-5" />
-                                </span>
-                                <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.2em]" style={{ color: C.jade }}>{eyebrow}</p>
-                                <h3 className="mt-2 font-serif text-[1.45rem] leading-snug text-slate-900">{title}</h3>
+                                <div className="flex items-center gap-3">
+                                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-white" style={{ background: `linear-gradient(150deg, ${C.jade}, ${C.emerald})` }}>
+                                        <Icon className="h-5 w-5" />
+                                    </span>
+                                    <p className="text-[11px] font-bold uppercase tracking-[0.2em]" style={{ color: C.jade }}>{eyebrow}</p>
+                                </div>
+                                <h3 className="mt-5 font-serif text-[1.4rem] leading-snug text-slate-900">{title}</h3>
                                 <p className="mt-2 text-[15px] leading-relaxed text-slate-600">{text}</p>
 
-                                <ul className="mt-6 flex-1 divide-y divide-slate-200/80 border-t border-slate-200/80">
+                                <ul className="mt-5 flex flex-1 flex-wrap content-start gap-2" aria-label={`${title} options`}>
                                     {tiers.map((t) => (
-                                        <li key={t.name} className="py-3.5">
-                                            <p className="text-[15px] font-semibold text-slate-900">{t.name}</p>
-                                            <p className="mt-1 text-[13.5px] leading-relaxed text-slate-500">{t.detail}</p>
+                                        <li key={t} className="rounded-full bg-white px-3 py-1.5 text-[12.5px] font-medium text-slate-700 ring-1 ring-slate-200">
+                                            {t}
                                         </li>
                                     ))}
                                 </ul>
@@ -323,37 +374,27 @@ export default function Malaysia2027Page() {
 
                     {/* DisputeTech Zone */}
                     <motion.div {...fadeUp}
-                        className="relative isolate mt-6 overflow-hidden rounded-3xl p-5 text-white sm:p-10 lg:mt-8"
+                        className="relative isolate mt-5 flex flex-col gap-5 overflow-hidden rounded-3xl px-6 py-6 text-white sm:px-8 lg:mt-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10"
                         style={{ background: `linear-gradient(125deg, ${C.night} 0%, ${C.emerald} 60%, ${C.jade} 100%)` }}>
                         <div aria-hidden className="absolute inset-0 -z-10 opacity-[0.08]" style={{ backgroundImage: SONGKET, backgroundSize: "72px 72px" }} />
-                        <div aria-hidden className="absolute -right-24 -top-24 -z-10 h-72 w-72 rounded-full blur-[110px] opacity-30" style={{ background: C.gold }} />
-                        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:gap-12">
-                            <div className="px-2 sm:px-0">
-                                <p className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em]"
-                                    style={{ background: `${C.gold}26`, color: C.goldSoft }}>
-                                    <MonitorPlay className="h-3.5 w-3.5" /> Feature · DisputeTech Zone
+                        <div className="flex items-start gap-4">
+                            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl" style={{ background: `${C.gold}26`, color: C.goldSoft }}>
+                                <MonitorPlay className="h-5 w-5" />
+                            </span>
+                            <div>
+                                <p className="text-[11px] font-bold uppercase tracking-[0.2em]" style={{ color: C.goldSoft }}>
+                                    DisputeTech Zone · <span className="whitespace-nowrap">15:20 – 15:40 MYT</span>
                                 </p>
-                                <h3 className="mt-5 font-serif text-2xl sm:text-[2rem] leading-tight">
-                                    Show your technology to the people who buy it
-                                </h3>
-                                <p className="mt-4 max-w-xl text-[15px] sm:text-base leading-relaxed text-white/75">
-                                    Live demonstrations of digital evidence, document review and investigations tools, in front of general counsel, disputes partners and risk leaders. The DisputeTech Zone Partner gets showcase branding and a dedicated demonstration slot.
+                                <p className="mt-1.5 text-[15px] leading-relaxed text-white/85">
+                                    Live demos of digital evidence, document review and investigations tools. The zone partner gets showcase branding and a demo slot.
                                 </p>
-                            </div>
-                            <div className="rounded-2xl bg-white/[0.06] p-4 sm:p-6 ring-1 ring-white/10 backdrop-blur">
-                                <p className="flex items-center gap-2 text-sm font-semibold" style={{ color: C.goldSoft }}>
-                                    <Clock className="h-4 w-4" /> 15:20 – 15:40 MYT
-                                </p>
-                                <p className="mt-2 text-[15px] leading-relaxed text-white/80">
-                                    Three five-minute live demos during the afternoon coffee and exhibition break.
-                                </p>
-                                <button type="button" onClick={() => openProposal(PARTNER_INTERESTS.disputeTech)}
-                                    className="mt-5 inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 py-3.5 text-[13px] sm:px-6 sm:text-sm font-semibold text-slate-950 transition-all hover:brightness-105 hover:shadow-[0_12px_36px_-10px_rgba(217,173,91,0.8)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/30"
-                                    style={{ background: C.gold }}>
-                                    Request partnership proposal <ArrowRight className="h-4 w-4" />
-                                </button>
                             </div>
                         </div>
+                        <button type="button" onClick={() => openProposal(PARTNER_INTERESTS.disputeTech)}
+                            className="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-3 text-[13px] sm:text-sm font-semibold text-slate-950 transition-all hover:brightness-105 hover:shadow-[0_12px_36px_-10px_rgba(217,173,91,0.8)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/30"
+                            style={{ background: C.gold }}>
+                            Request partnership proposal <ArrowRight className="h-4 w-4" />
+                        </button>
                     </motion.div>
 
                     <p className="mt-6 text-center text-xs leading-relaxed text-slate-400">
