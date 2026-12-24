@@ -25,7 +25,8 @@ export async function POST(request: NextRequest) {
             .join("\n");
 
         // Validate required fields
-        if (!fullName || !email || !contactNumber || !country || !organization || !designation) {
+        // Phone is optional.
+        if (!fullName || !email || !country || !organization || !designation) {
             return NextResponse.json(
                 { success: false, error: "Missing required fields" },
                 { status: 400 }
@@ -37,7 +38,7 @@ export async function POST(request: NextRequest) {
             data: {
                 fullName,
                 email,
-                contactNumber,
+                contactNumber: typeof contactNumber === "string" ? contactNumber : "",
                 country,
                 organization,
                 designation,

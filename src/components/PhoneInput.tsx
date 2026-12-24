@@ -13,7 +13,7 @@ interface PhoneInputProps {
     required?: boolean;
     defaultCountry?: string;
     dropdownDirection?: "up" | "down";
-    variant?: "underlined" | "pill";
+    variant?: "underlined" | "pill" | "boxed";
 }
 
 export function PhoneInput({ value, onChange, name, id, required, defaultCountry, dropdownDirection = "down", variant = "underlined" }: PhoneInputProps) {
@@ -71,7 +71,8 @@ export function PhoneInput({ value, onChange, name, id, required, defaultCountry
         <div className="relative group" ref={wrapperRef}>
             <div className={cn(
                 "flex items-center gap-2",
-                variant === "pill" && "bg-slate-50 rounded-xl px-2 focus-within:ring-2 focus-within:ring-slate-900/5 transition-all"
+                variant === "pill" && "bg-slate-50 rounded-xl px-2 focus-within:ring-2 focus-within:ring-slate-900/5 transition-all",
+                variant === "boxed" && "px-2"
             )}>
                 {/* Country Code Selector */}
                 <div className="relative">
@@ -85,7 +86,7 @@ export function PhoneInput({ value, onChange, name, id, required, defaultCountry
                         )}
                     >
                         <span className="text-lg leading-none">{selectedCountry.flag}</span>
-                        <span className="text-base text-slate-700 font-bold">{selectedCountry.dialCode}</span>
+                        <span className={cn("text-slate-700", variant === "boxed" ? "text-sm font-semibold" : "text-base font-bold")}>{selectedCountry.dialCode}</span>
                         <ChevronDown className={cn(
                             "w-3.5 h-3.5 text-slate-400 transition-transform duration-200",
                             isOpen && "rotate-180 text-amber-500"
@@ -156,10 +157,11 @@ export function PhoneInput({ value, onChange, name, id, required, defaultCountry
                         value={phoneNumber}
                         onChange={(e) => updatePhone(selectedCountry, e.target.value.replace(/[^0-9]/g, ""))}
                         className={cn(
-                            "peer w-full py-2 bg-transparent text-slate-900 transition-all outline-none text-base font-medium px-1",
+                            "peer w-full py-2 bg-transparent text-slate-900 transition-all outline-none px-1",
+                            variant === "boxed" ? "text-sm" : "text-base font-medium",
                             variant === "underlined" ? "border-b border-slate-300 focus:border-amber-500 placeholder-transparent" : "border-0 placeholder:text-slate-300 py-3",
                         )}
-                        placeholder={variant === "pill" ? "Enter number" : "Phone Number"}
+                        placeholder={variant !== "underlined" ? "Enter number" : "Phone Number"}
                     />
                     {variant === "underlined" && (
                         <label

@@ -9,7 +9,7 @@ interface CountrySelectProps {
     value?: string;
     onChange?: (value: string) => void;
     id?: string;
-    variant?: "underlined" | "pill";
+    variant?: "underlined" | "pill" | "boxed";
 }
 
 export function CountrySelect({ value, onChange, id, variant = "underlined" }: CountrySelectProps) {
@@ -57,17 +57,17 @@ export function CountrySelect({ value, onChange, id, variant = "underlined" }: C
             >
                 <div className={cn(
                     "peer w-full py-2 bg-transparent transition-all text-sm sm:text-base flex items-center justify-between",
-                    variant === "underlined" ? (isOpen ? "border-b border-amber-500" : "border-b border-slate-300 group-hover:border-slate-400") : "bg-slate-50 border-0 rounded-xl px-4 py-3 focus-within:ring-2 focus-within:ring-slate-900/5"
+                    variant === "underlined" ? (isOpen ? "border-b border-amber-500" : "border-b border-slate-300 group-hover:border-slate-400") : variant === "boxed" ? "border-0 px-4 py-2.5" : "bg-slate-50 border-0 rounded-xl px-4 py-3 focus-within:ring-2 focus-within:ring-slate-900/5"
                 )}>
                     <div className="flex items-center gap-2">
                         {selectedCountry && (
                             <span className="text-lg leading-none">{selectedCountry.flag}</span>
                         )}
                         <span className={cn(
-                            "text-base sm:text-lg font-medium",
+                            variant === "boxed" ? "text-sm" : "text-base sm:text-lg font-medium",
                             value ? "text-slate-900" : "text-slate-300"
                         )}>
-                            {value || (variant === "pill" ? "Select Country" : "")}
+                            {value || (variant !== "underlined" ? "Select Country" : "")}
                         </span>
                     </div>
                     <ChevronDown className={cn(
