@@ -6,7 +6,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import {
     ArrowRight, Building2, CalendarDays, Crown, Download, Coins, FileWarning, Gavel, Landmark, Mail, MapPin,
-    Mic, MonitorPlay, Scale, ScanSearch, Store, Ticket, Trophy, Users, UtensilsCrossed,
+    Mic, MonitorPlay, Scale, ScanSearch, Store, Ticket, Users, UtensilsCrossed,
 } from "lucide-react";
 import { MALAYSIA_2027 } from "@/lib/malaysia-2027";
 import { Navbar } from "@/components/Navbar";
@@ -221,10 +221,6 @@ export default function Malaysia2027Page() {
                                 className="inline-flex items-center gap-2 text-white/80 underline-offset-4 hover:text-white hover:underline focus-visible:outline-none focus-visible:underline">
                                 <Mic className="h-4 w-4" /> Apply to Speak
                             </button>
-                            <Link href="/malaysia-2027/nominate"
-                                className="inline-flex items-center gap-2 text-white/80 underline-offset-4 hover:text-white hover:underline focus-visible:outline-none focus-visible:underline">
-                                <Trophy className="h-4 w-4" /> Submit a Nomination
-                            </Link>
                         </div>
                     </motion.div>
                 </div>
