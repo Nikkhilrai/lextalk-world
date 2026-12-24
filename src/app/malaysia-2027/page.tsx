@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -141,6 +141,62 @@ const fadeUp = {
 const SongketBand = ({ className = "" }: { className?: string }) => (
     <div aria-hidden className={`h-4 w-full opacity-70 ${className}`} style={{ backgroundImage: BAND, backgroundRepeat: "repeat-x", backgroundSize: "48px 16px" }} />
 );
+
+/**
+ * A ring that fills to `share` percent. It is drawn in full by default; only when
+ * the browser can animate, motion isn't reduced and the ring starts below the fold
+ * does it reset to empty and draw in (with the number counting up) once scrolled into view.
+ */
+function MixRing({ share, color, label }: { share: number; color: string; label: string }) {
+    const ref = useRef<SVGSVGElement>(null);
+    const [phase, setPhase] = useState<"static" | "armed" | "play">("static");
+    const [shown, setShown] = useState(share);
+
+    useEffect(() => {
+        const el = ref.current;
+        if (!el || typeof IntersectionObserver === "undefined") return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return; // already on screen
+        setPhase("armed");
+        setShown(0);
+        const io = new IntersectionObserver(([e]) => {
+            if (e.isIntersecting) { setPhase("play"); io.disconnect(); }
+        }, { threshold: 0.5 });
+        io.observe(el);
+        return () => io.disconnect();
+    }, []);
+
+    useEffect(() => {
+        if (phase !== "play") return;
+        let raf = 0;
+        const t0 = performance.now();
+        const tick = (t: number) => {
+            const p = Math.min((t - t0) / 1100, 1);
+            setShown(Math.round((1 - Math.pow(1 - p, 3)) * share));
+            if (p < 1) raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+        return () => cancelAnimationFrame(raf);
+    }, [phase, share]);
+
+    const r = 52;
+    const circ = 2 * Math.PI * r;
+    const offset = phase === "armed" ? circ : circ * (1 - share / 100);
+
+    return (
+        <div className="relative h-28 w-28 shrink-0 sm:h-32 sm:w-32">
+            <svg ref={ref} viewBox="0 0 128 128" className="h-full w-full -rotate-90" role="img" aria-label={`${share}% ${label}`}>
+                <circle cx="64" cy="64" r={r} fill="none" stroke="#eef2f1" strokeWidth="10" />
+                <circle cx="64" cy="64" r={r} fill="none" stroke={color} strokeWidth="10" strokeLinecap="round"
+                    strokeDasharray={circ} strokeDashoffset={offset}
+                    style={{ transition: phase === "play" ? "stroke-dashoffset 1.1s cubic-bezier(0.22, 1, 0.36, 1)" : "none" }} />
+            </svg>
+            <span aria-hidden className="absolute inset-0 flex items-center justify-center font-serif text-3xl sm:text-[2.1rem] tabular-nums text-slate-900">
+                {shown}<span className="text-lg sm:text-xl">%</span>
+            </span>
+        </div>
+    );
+}
 
 export default function Malaysia2027Page() {
     const [speakerOpen, setSpeakerOpen] = useState(false);
@@ -321,24 +377,17 @@ export default function Malaysia2027Page() {
                         </div>
                     </motion.div>
 
-                    {/* Projected mix: one bar, three labelled columns */}
+                    {/* Projected mix: three animated rings */}
                     <motion.div {...fadeUp} className="mt-12">
                         <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">Projected delegate mix</p>
-                        <div role="img" aria-label={`Projected delegate mix: ${delegateMix.map((d) => `${d.share}% ${d.label}`).join(", ")}`}
-                            className="mt-3 flex h-2.5 w-full gap-1">
+                        <ul className="mt-6 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-10">
                             {delegateMix.map((d) => (
-                                <span key={d.label} title={`${d.label}: ${d.share}%`} className="h-full rounded-full" style={{ width: `${d.share}%`, background: d.color }} />
-                            ))}
-                        </div>
-                        <ul className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-10">
-                            {delegateMix.map((d) => (
-                                <li key={d.label}>
-                                    <p className="flex items-center gap-2.5">
-                                        <span className="h-2.5 w-2.5 rounded-full" style={{ background: d.color }} />
-                                        <span className="font-serif text-4xl leading-none tabular-nums text-slate-900">{d.share}%</span>
-                                    </p>
-                                    <h3 className="mt-3 text-[17px] font-semibold leading-snug text-slate-900">{d.label}</h3>
-                                    <p className="mt-2 text-[14.5px] leading-relaxed text-slate-600">{d.text}</p>
+                                <li key={d.label} className="flex items-start gap-5 md:flex-col md:gap-0">
+                                    <MixRing share={d.share} color={d.color} label={d.label} />
+                                    <div className="md:mt-5">
+                                        <h3 className="text-[17px] font-semibold leading-snug text-slate-900">{d.label}</h3>
+                                        <p className="mt-2 text-[14.5px] leading-relaxed text-slate-600">{d.text}</p>
+                                    </div>
                                 </li>
                             ))}
                         </ul>
