@@ -6,7 +6,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import {
     ArrowRight, CalendarDays, Clock, Crown, Download, Info, Landmark, Mail, MapPin,
-    Mic, MonitorPlay, Store, Ticket, UserRound, Users, UtensilsCrossed,
+    Mic, MonitorPlay, Store, Ticket, Users, UtensilsCrossed,
 } from "lucide-react";
 import { MALAYSIA_2027 } from "@/lib/malaysia-2027";
 import { ALL_SESSIONS } from "@/lib/malaysia-2027-agenda";
@@ -43,17 +43,17 @@ const facts = [
 // colour-blind checks; every part is also labelled in text.
 const delegateMix = [
     {
-        share: 40, color: "#1a8a72", ink: "#ffffff", short: "In-house",
+        share: 40, color: "#1a8a72", ink: "#ffffff",
         label: "In-house counsel and legal leaders",
         text: "General Counsel, chief legal officers, heads of legal and corporate counsel responsible for contracts, disputes or compliance.",
     },
     {
-        share: 30, color: "#d49a2a", ink: "#1c1917", short: "Law firms",
+        share: 30, color: "#d49a2a", ink: "#1c1917",
         label: "Law firm partners and counsel",
         text: "Litigation partners, arbitrators and construction claims specialists.",
     },
     {
-        share: 30, color: "#c2333d", ink: "#ffffff", short: "Risk and advisory",
+        share: 30, color: "#c2333d", ink: "#ffffff",
         label: "Risk, advisory and disputes specialists",
         text: "CFOs, risk officers and internal auditors, investigators, forensic advisers and asset recovery professionals.",
     },
@@ -150,7 +150,6 @@ export default function Malaysia2027Page() {
     const [sponsorInterest, setSponsorInterest] = useState<string | undefined>(undefined);
     const openProposal = (interest?: string) => { setSponsorInterest(interest); setSponsorOpen(true); };
     const [agendaOpen, setAgendaOpen] = useState(false);
-    const [mixActive, setMixActive] = useState(0);
 
     const actions = [
         {
@@ -303,142 +302,72 @@ export default function Malaysia2027Page() {
             </section>
 
             {/* ===================== 2. WHO YOU'LL MEET ===================== */}
-            <section aria-labelledby="meet-title" className="relative isolate overflow-hidden py-20 sm:py-28">
-                <div aria-hidden className="absolute -left-40 top-24 -z-10 h-[420px] w-[420px] rounded-full blur-[140px] opacity-[0.18]" style={{ background: C.gold }} />
+            <section aria-labelledby="meet-title" className="bg-white py-20 sm:py-24">
                 <div className="mx-auto max-w-6xl px-5 sm:px-6">
-                    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-0">
-                        {/* Heading: first on phones, top-right on desktop */}
-                        <motion.div {...fadeUp} className="lg:col-start-2 lg:row-start-1">
-                                <p className="text-xs font-bold uppercase tracking-[0.26em]" style={{ color: C.hibiscus }}>Delegate profile</p>
-                                <h2 id="meet-title" className="mt-3 font-serif text-3xl sm:text-[2.6rem] leading-tight text-slate-900">
-                                    Who you&rsquo;ll meet <span className="italic" style={{ color: C.jade }}>in Kuala Lumpur</span>
-                                </h2>
-                                <p className="mt-5 text-base sm:text-[17px] leading-relaxed text-slate-600">
-                                    The people who carry legal exposure, and those who resolve it, in one room for a day.
-                                </p>
-                            </motion.div>
-
-                        {/* Photo with headline figures */}
-                        <motion.div {...fadeUp} className="relative lg:col-start-1 lg:row-span-2 lg:row-start-1 min-h-[420px] overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-45px_rgba(4,33,30,0.7)] sm:min-h-[520px]">
-                            <Image src="/malaysia-2027/delegates.jpg" alt="Two senior executives in conversation in a Kuala Lumpur office lobby"
-                                fill sizes="(min-width: 1024px) 480px, 100vw" className="object-cover object-[42%_center]" />
-                            <div aria-hidden className="absolute inset-0" style={{ background: `linear-gradient(180deg, transparent 35%, ${C.night}cc 72%, ${C.night} 100%)` }} />
-
-                            <div className="absolute right-4 top-4 max-w-[220px] rounded-2xl bg-white/90 p-4 shadow-lg backdrop-blur sm:right-5 sm:top-5">
-                                <div className="flex items-center gap-1.5" aria-hidden>
-                                    {[0, 1, 2].map((i) => (
-                                        <UserRound key={i} className="h-5 w-5" strokeWidth={2.2} style={{ color: i === 0 ? C.gold : "#cbd5e1" }} />
-                                    ))}
-                                    <span className="ml-1 font-serif text-xl leading-none" style={{ color: C.emerald }}>1 in 3</span>
-                                </div>
-                                <p className="mt-2 text-[12.5px] leading-snug text-slate-600">
-                                    We aim for one in three delegates to be a <span className="font-semibold text-slate-900">GC, C-suite executive or managing partner</span>.
-                                </p>
-                            </div>
-
-                            <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-8">
-                                <p className="text-[11px] font-bold uppercase tracking-[0.22em]" style={{ color: C.goldSoft }}>Target attendance</p>
-                                <p className="mt-1 flex items-baseline gap-3">
-                                    <span className="font-serif text-7xl sm:text-8xl leading-none tabular-nums">200</span>
-                                    <span className="text-[15px] font-medium leading-snug text-white/80">senior delegates<br />in one room</span>
-                                </p>
-                            </div>
-                        </motion.div>
-
-                        {/* Interactive mix and tiles */}
-                        <div className="flex flex-col lg:col-start-2 lg:row-start-2">
-
-                            <motion.div {...fadeUp} className="rounded-3xl bg-white p-5 lg:mt-8 ring-1 ring-slate-200/80 shadow-[0_24px_60px_-42px_rgba(4,33,30,0.5)] sm:p-7">
-                                <p className="text-[11px] font-bold uppercase tracking-[0.2em]" style={{ color: C.jade }}>Projected delegate mix</p>
-                                <div className="mt-5 grid grid-cols-1 items-center gap-6 sm:grid-cols-[176px_1fr] sm:gap-8">
-                                    {/* Donut: 40 / 30 / 30, with a small gap between parts */}
-                                    <div className="relative mx-auto h-44 w-44">
-                                        <svg viewBox="0 0 200 200" className="h-full w-full -rotate-90" role="img"
-                                            aria-label={`Projected delegate mix: ${delegateMix.map((d) => `${d.share}% ${d.label}`).join(", ")}`}>
-                                            {(() => {
-                                                const r = 80, circ = 2 * Math.PI * r, gap = 3;
-                                                let offset = 0;
-                                                return delegateMix.map((d, i) => {
-                                                    const len = (d.share / 100) * circ;
-                                                    const el = (
-                                                        <circle key={d.label} cx="100" cy="100" r={r} fill="none"
-                                                            stroke={d.color} strokeWidth={mixActive === i ? 30 : 24}
-                                                            strokeDasharray={`${len - gap} ${circ - len + gap}`} strokeDashoffset={-offset}
-                                                            className="cursor-pointer transition-[stroke-width,opacity] duration-300"
-                                                            style={{ opacity: mixActive === i ? 1 : 0.55 }}
-                                                            onMouseEnter={() => setMixActive(i)} onClick={() => setMixActive(i)}>
-                                                            <title>{`${d.label}: ${d.share}%`}</title>
-                                                        </circle>
-                                                    );
-                                                    offset += len;
-                                                    return el;
-                                                });
-                                            })()}
-                                        </svg>
-                                        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-                                            <span className="font-serif text-4xl leading-none tabular-nums text-slate-900">{delegateMix[mixActive].share}%</span>
-                                            <span className="mt-1.5 max-w-[100px] text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">{delegateMix[mixActive].short}</span>
-                                        </div>
-                                    </div>
-
-                                    <ul className="space-y-2">
-                                        {delegateMix.map((d, i) => {
-                                            const active = mixActive === i;
-                                            return (
-                                                <li key={d.label}>
-                                                    <button type="button" aria-pressed={active}
-                                                        onMouseEnter={() => setMixActive(i)} onFocus={() => setMixActive(i)} onClick={() => setMixActive(i)}
-                                                        className={`w-full rounded-2xl px-4 py-3 text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f5a50]/40 ${active ? "bg-[#f8f4ea]" : "hover:bg-slate-50"}`}>
-                                                        <span className="flex items-center gap-3">
-                                                            <span className="h-3 w-3 shrink-0 rounded-full" style={{ background: d.color }} />
-                                                            <span className="w-11 shrink-0 font-serif text-xl tabular-nums text-slate-900">{d.share}%</span>
-                                                            <span className={`text-[15px] leading-snug ${active ? "font-semibold text-slate-900" : "text-slate-600"}`}>{d.label}</span>
-                                                        </span>
-                                                        <span className={`grid transition-all duration-300 ${active ? "mt-2 grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
-                                                            <span className="overflow-hidden pl-[68px] text-[13.5px] leading-relaxed text-slate-500">{d.text}</span>
-                                                        </span>
-                                                    </button>
-                                                </li>
-                                            );
-                                        })}
-                                    </ul>
-                                </div>
-                            </motion.div>
-
-                            <motion.div {...fadeUp} className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                                <div className="rounded-2xl p-5 text-white" style={{ background: `linear-gradient(140deg, ${C.jade}, ${C.emerald})` }}>
-                                    <p className="flex items-baseline gap-2">
-                                        <span className="font-serif text-4xl leading-none" style={{ color: C.goldSoft }}>50+</span>
-                                        <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.16em] text-white/80">Target</span>
-                                    </p>
-                                    <p className="mt-2 text-[13.5px] leading-relaxed text-white/75">Speakers from corporate legal, government, academia and private practice, announced as they&rsquo;re confirmed.</p>
-                                </div>
-                                <div className="rounded-2xl bg-white p-5 ring-1 ring-slate-200/80">
-                                    <Landmark className="h-5 w-5" style={{ color: C.jade }} />
-                                    <p className="mt-2 text-[13.5px] leading-relaxed text-slate-600">
-                                        <span className="font-semibold text-slate-900">Also joining:</span> regulators, arbitration institutions and LegalTech providers.
-                                    </p>
-                                </div>
-                            </motion.div>
+                    {/* Heading + headline figure */}
+                    <motion.div {...fadeUp} className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+                        <div className="max-w-2xl">
+                            <p className="text-xs font-bold uppercase tracking-[0.26em]" style={{ color: C.hibiscus }}>Delegate profile</p>
+                            <h2 id="meet-title" className="mt-3 font-serif text-3xl sm:text-[2.6rem] leading-tight text-slate-900">
+                                Who you&rsquo;ll meet in Kuala Lumpur
+                            </h2>
+                            <p className="mt-4 text-base sm:text-[17px] leading-relaxed text-slate-600">
+                                The people who carry legal exposure, and those who resolve it, in one room for a day.
+                            </p>
                         </div>
-                    </div>
-
-                    {/* Industries ribbon */}
-                    <motion.div {...fadeUp} className="relative isolate mt-12 overflow-hidden rounded-3xl py-6 text-white sm:flex sm:items-center" style={{ background: `linear-gradient(110deg, ${C.night}, ${C.emerald})` }}>
-                        <div aria-hidden className="absolute inset-0 -z-10 opacity-[0.07]" style={{ backgroundImage: SONGKET, backgroundSize: "64px 64px" }} />
-                        <p className="shrink-0 px-6 pb-4 text-[11px] font-bold uppercase tracking-[0.22em] sm:pb-0 sm:pr-2 sm:pl-8" style={{ color: C.goldSoft }}>
-                            Industries<br className="hidden sm:block" /> in focus
-                        </p>
-                        <div className="group relative flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_6%,black_94%,transparent)]">
-                            <ul className="flex w-max animate-marquee gap-3 pr-3 group-hover:[animation-play-state:paused] motion-reduce:w-auto motion-reduce:animate-none motion-reduce:flex-wrap motion-reduce:px-6">
-                                {[...industries, ...industries].map((i, n) => (
-                                    <li key={n} aria-hidden={n >= industries.length}
-                                        className={`shrink-0 whitespace-nowrap rounded-full bg-white/[0.08] px-4 py-2 text-[13.5px] font-medium text-white/90 ring-1 ring-white/15 ${n >= industries.length ? "motion-reduce:hidden" : ""}`}>
-                                        {i}
-                                    </li>
-                                ))}
-                            </ul>
+                        <div className="shrink-0 sm:text-right">
+                            <p className="font-serif text-6xl leading-none tabular-nums" style={{ color: C.emerald }}>200</p>
+                            <p className="mt-2 text-sm font-semibold text-slate-700">senior delegates <span className="font-normal text-slate-400">(target)</span></p>
                         </div>
+                    </motion.div>
+
+                    {/* Projected mix: one bar, three labelled columns */}
+                    <motion.div {...fadeUp} className="mt-12">
+                        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">Projected delegate mix</p>
+                        <div role="img" aria-label={`Projected delegate mix: ${delegateMix.map((d) => `${d.share}% ${d.label}`).join(", ")}`}
+                            className="mt-3 flex h-2.5 w-full gap-1">
+                            {delegateMix.map((d) => (
+                                <span key={d.label} title={`${d.label}: ${d.share}%`} className="h-full rounded-full" style={{ width: `${d.share}%`, background: d.color }} />
+                            ))}
+                        </div>
+                        <ul className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-10">
+                            {delegateMix.map((d) => (
+                                <li key={d.label}>
+                                    <p className="flex items-center gap-2.5">
+                                        <span className="h-2.5 w-2.5 rounded-full" style={{ background: d.color }} />
+                                        <span className="font-serif text-4xl leading-none tabular-nums text-slate-900">{d.share}%</span>
+                                    </p>
+                                    <h3 className="mt-3 text-[17px] font-semibold leading-snug text-slate-900">{d.label}</h3>
+                                    <p className="mt-2 text-[14.5px] leading-relaxed text-slate-600">{d.text}</p>
+                                </li>
+                            ))}
+                        </ul>
+                    </motion.div>
+
+                    {/* Key facts row */}
+                    <motion.div {...fadeUp} className="mt-12 grid grid-cols-1 divide-y divide-slate-200 border-y border-slate-200 md:grid-cols-3 md:divide-x md:divide-y-0">
+                        <div className="py-5 md:pr-8">
+                            <p className="font-serif text-2xl" style={{ color: C.emerald }}>1 in 3</p>
+                            <p className="mt-1 text-[14.5px] leading-relaxed text-slate-600">Our aim: one in three delegates at General Counsel, C-suite or managing partner level.</p>
+                        </div>
+                        <div className="py-5 md:px-8">
+                            <p className="font-serif text-2xl" style={{ color: C.emerald }}>50+ <span className="align-middle font-sans text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">Target</span></p>
+                            <p className="mt-1 text-[14.5px] leading-relaxed text-slate-600">Speakers from corporate legal, government, academia and private practice, announced as they&rsquo;re confirmed.</p>
+                        </div>
+                        <div className="py-5 md:pl-8">
+                            <p className="font-serif text-2xl" style={{ color: C.emerald }}>Also joining</p>
+                            <p className="mt-1 text-[14.5px] leading-relaxed text-slate-600">Regulators, arbitration institutions and LegalTech providers.</p>
+                        </div>
+                    </motion.div>
+
+                    {/* Industries */}
+                    <motion.div {...fadeUp} className="mt-10">
+                        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">Industries in focus</p>
+                        <ul className="mt-4 flex flex-wrap gap-2">
+                            {industries.map((i) => (
+                                <li key={i} className="rounded-full px-3.5 py-2 text-[13.5px] text-slate-700 ring-1 ring-slate-200" style={{ background: C.ivory }}>{i}</li>
+                            ))}
+                        </ul>
                     </motion.div>
                 </div>
             </section>
