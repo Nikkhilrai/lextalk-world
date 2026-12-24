@@ -9,15 +9,27 @@ import { PhoneInput } from "@/components/PhoneInput";
 interface SponsorshipModalProps {
     isOpen: boolean;
     onClose: () => void;
+    /** Event the enquiry is for, saved with it, e.g. "Malaysia 2027". */
+    event?: string;
+    /** Partnership options to choose from. Shows a required "Partnership interest" field when set. */
+    interestOptions?: string[];
+    /** Option selected when the form opens. */
+    defaultInterest?: string;
 }
 
-export function SponsorshipModal({ isOpen, onClose }: SponsorshipModalProps) {
+export function SponsorshipModal({ isOpen, onClose, event, interestOptions, defaultInterest }: SponsorshipModalProps) {
     const [mounted, setMounted] = useState(false);
     const [selectedCountry, setSelectedCountry] = useState("");
     const [contactNumber, setContactNumber] = useState("");
     const [isLoading, setIsLoading] = useState(false);
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [fileName, setFileName] = useState("");
+    const [interest, setInterest] = useState(defaultInterest ?? "");
+
+    // Each "Request partnership proposal" button opens the form with its own option selected.
+    useEffect(() => {
+        if (isOpen) setInterest(defaultInterest ?? "");
+    }, [isOpen, defaultInterest]);
 
     const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
@@ -44,6 +56,8 @@ export function SponsorshipModal({ isOpen, onClose }: SponsorshipModalProps) {
             organization: formData.get("organization"),
             designation: formData.get("designation"),
             additionalInfo: formData.get("additionalInfo"),
+            ...(event ? { event } : {}),
+            ...(interestOptions?.length ? { interest } : {}),
         };
 
         try {
@@ -137,14 +151,35 @@ export function SponsorshipModal({ isOpen, onClose }: SponsorshipModalProps) {
                             {/* Header */}
                             <div className="text-center mb-8">
                                 <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900 mb-2">
-                                    Sponsorship Inquiry
+                                    {interestOptions?.length ? "Request Partnership Proposal" : "Sponsorship Inquiry"}
                                 </h2>
                                 <p className="text-slate-500 text-sm sm:text-base">
-                                    Let's discuss the perfect sponsorship package for your brand
+                                    {event
+                                        ? `Tell us how you'd like to take part in LexTalk World ${event} and we'll send you the proposal.`
+                                        : "Let's discuss the perfect sponsorship package for your brand"}
                                 </p>
                             </div>
 
                             <form className="space-y-6" onSubmit={handleSubmit}>
+                                {interestOptions?.length ? (
+                                    <div className="space-y-2">
+                                        <label htmlFor="partnershipInterest" className="block text-sm font-semibold text-slate-700">
+                                            Partnership interest*
+                                        </label>
+                                        <select
+                                            id="partnershipInterest"
+                                            name="interest"
+                                            required
+                                            value={interest}
+                                            onChange={(e) => setInterest(e.target.value)}
+                                            className="w-full px-6 py-4 bg-[#1a2b4b] text-white border-0 rounded-md focus:ring-2 focus:ring-amber-500 transition-all outline-none text-base"
+                                        >
+                                            <option value="" disabled>Choose an option</option>
+                                            {interestOptions.map((o) => <option key={o} value={o}>{o}</option>)}
+                                        </select>
+                                    </div>
+                                ) : null}
+
                                 {/* Form Fields - Matching Screenshot Design */}
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     {/* Full Name */}

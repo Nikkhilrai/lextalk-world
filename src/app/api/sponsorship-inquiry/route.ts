@@ -12,7 +12,17 @@ export async function POST(request: NextRequest) {
             organization,
             designation,
             additionalInfo,
+            event,
+            interest,
         } = body;
+
+        // Event and chosen option are saved at the top of the notes, so the team can
+        // see at a glance which proposal to send. No schema change needed.
+        const clean = (v: unknown) => (typeof v === "string" ? v.trim().slice(0, 120) : "");
+        const tag = [clean(event), clean(interest)].filter(Boolean).join(" · ");
+        const notes = [tag && `[${tag}]`, typeof additionalInfo === "string" ? additionalInfo.trim() : ""]
+            .filter(Boolean)
+            .join("\n");
 
         // Validate required fields
         if (!fullName || !email || !contactNumber || !country || !organization || !designation) {
@@ -31,7 +41,7 @@ export async function POST(request: NextRequest) {
                 country,
                 organization,
                 designation,
-                additionalInfo: additionalInfo || null,
+                additionalInfo: notes || null,
                 status: "New",
             },
         });
@@ -40,7 +50,7 @@ export async function POST(request: NextRequest) {
         await prisma.notification.create({
             data: {
                 type: "SPONSORSHIP",
-                message: `New sponsorship inquiry from ${fullName} - ${organization}`,
+                message: `New sponsorship inquiry from ${fullName} - ${organization}${tag ? ` (${tag})` : ""}`,
                 referenceId: inquiry.id,
                 link: `/admin/sponsorship-inquiries`,
             }
