@@ -12,11 +12,15 @@ interface RegisterModalProps {
     isOpen: boolean;
     onClose: () => void;
     defaultConference?: string;
+    /** "Join as" option ticked when the form opens, e.g. "Register as Delegate". */
+    defaultJoinAs?: string;
+    successTitle?: string;
+    successMessage?: string;
 }
 
 import { createLead } from "@/actions/lead";
 
-export function RegisterModal({ isOpen, onClose, defaultConference }: RegisterModalProps) {
+export function RegisterModal({ isOpen, onClose, defaultConference, defaultJoinAs, successTitle, successMessage }: RegisterModalProps) {
     const [mounted, setMounted] = useState(false);
     const [selectedCountry, setSelectedCountry] = useState("");
     const [contactNumber, setContactNumber] = useState("");
@@ -185,10 +189,10 @@ export function RegisterModal({ isOpen, onClose, defaultConference }: RegisterMo
                                         <Check className="w-8 h-8 text-green-600" />
                                     </div>
                                     <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900 mb-2">
-                                        Registration Successful!
+                                        {successTitle ?? "Registration Successful!"}
                                     </h2>
                                     <p className="text-slate-500 text-sm sm:text-base mb-8 max-w-md mx-auto">
-                                        Thank you for your interest. We have received your details and will be in touch shortly.
+                                        {successMessage ?? "Thank you for your interest. We have received your details and will be in touch shortly."}
                                     </p>
                                     <button
                                         onClick={onClose}
@@ -321,6 +325,7 @@ export function RegisterModal({ isOpen, onClose, defaultConference }: RegisterMo
                                                                     name="joinAs"
                                                                     value={option}
                                                                     required
+                                                                    defaultChecked={option === defaultJoinAs}
                                                                     className="peer appearance-none w-4 h-4 border border-slate-400 rounded-full checked:border-amber-500 checked:bg-amber-500 transition-all duration-300"
                                                                 />
                                                                 <div className="absolute w-1.5 h-1.5 bg-white rounded-full opacity-0 peer-checked:opacity-100 transition-opacity" />

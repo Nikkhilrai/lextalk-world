@@ -115,7 +115,6 @@ async function sendNotificationEmail(data: any) {
 const DELEGATE_PAYMENT_PAGES: Record<string, string> = {
     "Mumbai India, Dec 8 2026": "https://lextalkworld.in/mumbai-delegate-registration-2026",
     "Singapore, Feb 4 2027": "https://lextalkworld.in/singapore-2027-delegate-passes",
-    [MALAYSIA_2027.leadLabel]: "https://lextalkworld.in/malaysia-2027-delegate-passes",
 };
 
 function eventPageFor(conference: string | undefined): string {
@@ -136,15 +135,19 @@ async function sendConfirmationEmail(data: any) {
     const paymentUrl = isDelegate ? DELEGATE_PAYMENT_PAGES[data.conference as string] : undefined;
     const eventUrl = eventPageFor(data.conference);
 
-    const heading = isDelegate ? "You're Almost In! 🎟️" : "Thank You! 🎉";
-    const subheading = isDelegate
+    // A payment link only exists once a conference's booking is open.
+    const canPay = isDelegate && !!paymentUrl;
+    const heading = canPay ? "You're Almost In! 🎟️" : "Thank You! 🎉";
+    const subheading = canPay
         ? "One step left — complete your delegate registration"
         : "Your registration of interest has been received";
-    const subject = isDelegate
+    const subject = canPay
         ? `Complete Your Delegate Registration — LexTalk World`
         : `Thank You for Your Interest in LexTalk World Summit! 🌟`;
 
-    const introParagraph = isDelegate
+    const introParagraph = isDelegate && !paymentUrl
+        ? `Thank you for registering your interest as a delegate for <strong>${data.conference || "LexTalk World"}</strong>. We have your details.`
+        : isDelegate
         ? `Thank you for registering your interest as a delegate for <strong>${data.conference || "LexTalk World"}</strong>. To secure your seat, please complete your registration and payment using the button below.`
         : `Thank you for expressing your interest in attending the <strong>LexTalk World Summit</strong>! We're excited to have you join our global community of legal professionals.`;
 
