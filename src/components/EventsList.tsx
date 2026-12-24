@@ -46,7 +46,7 @@ export function EventsList() {
             region: "Asia Pacific",
             description: "The Boardroom and the Courtroom: corporate law, commercial litigation, international arbitration and enterprise risk — 29 April 2027, Kuala Lumpur.",
             link: "/malaysia-2027",
-            agendaLink: "/malaysia-2027#agenda",
+            agendaLink: "/malaysia-2027/agenda",
             publishedAgenda: true,
             stats: { delegates: "200", delegatesLabel: "Senior Delegates", type: "Conference", duration: "1 Day" },
             highlights: [
