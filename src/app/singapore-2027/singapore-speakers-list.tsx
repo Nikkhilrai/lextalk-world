@@ -254,6 +254,14 @@ He holds an LL.M. in International Business Law from Birmingham City University,
         image: "/Singapore-2027/Speaker-images/jatin-badiani.jpg",
         bio: `Jatin Badiani is a senior banking professional with over 25 years of industry experience. He serves as Head of Regulatory Change and Governance for Treasury and Trade Solutions Asia at Citibank Singapore, overseeing regional governance and collaborating with senior stakeholders across Asia. Previously, he held key roles at Deutsche Bank, Standard Chartered Bank, and JPMorgan. His expertise spans regulatory strategy, technology, payments, compliance, cloud adoption, tokenization, and artificial intelligence. He also contributes to industry thought leadership through co-authored white papers and publications.`,
     },
+    {
+        name: "Akanksha Arora",
+        title: "Chief Product & Brand Officer, Rainmaker",
+        image: "/Singapore-2027/Speaker-images/akanksha-arora.jpg",
+        bio: `Akanksha Arora is the Chief Product & Brand Officer at Rainmaker, where she oversees legal operations and leads the design of enterprise compliance, governance, and workplace culture solutions across India and international markets. She works closely with leadership teams across legal, technology, HR, and business functions to translate regulatory requirements, including data protection and privacy (DPDP and GDPR), governance, and ethics, into practical, accountable operational frameworks.
+
+An alumna of Gujarat National Law University, Akanksha began her career as a legal practitioner and dispute resolution professional handling commercial, regulatory, intellectual property, and cybercrime matters. This enforcement-first foundation shapes her approach to technology and data governance as a core risk and accountability discipline rather than a paper exercise. She is a licensed Certified Cyber Crime Investigator and Digital Evidence Analyst. Prior to Rainmaker, she founded LexQuest Foundation, a New Delhi-based law and public policy think tank, where she collaborated with Ministries, senior government officials, and NITI Aayog on legislative and governance frameworks.`,
+    },
 ];
 
 export default function SingaporeSpeakersList() {
