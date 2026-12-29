@@ -56,7 +56,7 @@ function AnimatedCounter({ target, suffix = "", duration = 2000 }: { target: num
 
 export function Hero() {
     const [isRegisterOpen, setIsRegisterOpen] = useState(false);
-    const [topCard, setTopCard] = useState<"singapore" | "mumbai" | "malaysia">("singapore");
+    const [topCard, setTopCard] = useState<"singapore" | "delhi" | "malaysia">("singapore");
 
     return (
         <section className="relative min-h-[75svh] md:min-h-[90svh] lg:min-h-screen flex items-start md:items-center pt-32 md:pt-72 lg:pt-40 pb-2 md:pb-8 overflow-hidden bg-slate-900">
@@ -191,53 +191,53 @@ export function Hero() {
                             <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 bg-blue-400 rounded-full shadow-lg shadow-blue-400/60" />
                         </div>
 
-                        {/* Card 1: Mumbai */}
+                        {/* Card 1: Delhi */}
                         <motion.div
                             className="absolute top-[15%] left-[5%] lg:left-[10%] hidden xl:block"
                             style={{ zIndex: 40 }}
-                            animate={{ rotate: topCard === "mumbai" ? 0 : -8 }}
+                            animate={{ rotate: topCard === "delhi" ? 0 : -8 }}
                             whileHover={{ scale: 1.1, y: -16, transition: { type: "spring", stiffness: 350, damping: 20 } }}
-                            onHoverStart={() => setTopCard("mumbai")}
+                            onHoverStart={() => setTopCard("delhi")}
                             onHoverEnd={() => setTopCard("singapore")}
                         >
                             {/* Glow ring */}
                             <motion.div
                                 className="absolute -inset-[3px] rounded-2xl lg:rounded-3xl pointer-events-none"
-                                animate={{ opacity: topCard === "mumbai" ? 1 : 0, scale: topCard === "mumbai" ? 1 : 0.95 }}
+                                animate={{ opacity: topCard === "delhi" ? 1 : 0, scale: topCard === "delhi" ? 1 : 0.95 }}
                                 transition={{ duration: 0.3 }}
                                 style={{ background: "linear-gradient(135deg, #f59e0b, #fbbf24, #f59e0b)", padding: 2 }}
                             >
                                 <div className="w-full h-full rounded-2xl lg:rounded-3xl bg-slate-800" />
                             </motion.div>
-                            <Link href="/mumbai-2026" className="w-48 lg:w-56 h-60 lg:h-72 bg-slate-800 rounded-2xl lg:rounded-3xl overflow-hidden group cursor-pointer block relative"
-                                style={{ boxShadow: topCard === "mumbai" ? "0 30px 70px rgba(245,158,11,0.35), 0 10px 30px rgba(0,0,0,0.4)" : "0 20px 40px rgba(0,0,0,0.3)" }}>
+                            <Link href="/delhi-2027" className="w-48 lg:w-56 h-60 lg:h-72 bg-slate-800 rounded-2xl lg:rounded-3xl overflow-hidden group cursor-pointer block relative"
+                                style={{ boxShadow: topCard === "delhi" ? "0 30px 70px rgba(245,158,11,0.35), 0 10px 30px rgba(0,0,0,0.4)" : "0 20px 40px rgba(0,0,0,0.3)" }}>
                                 <Image
-                                    src="https://images.unsplash.com/photo-1566552881560-0be862a7c445?q=80&w=800&auto=format&fit=crop"
-                                    alt="Mumbai"
+                                    src="https://images.unsplash.com/photo-1587474260584-136574528ed5?q=80&w=800&auto=format&fit=crop"
+                                    alt="Delhi"
                                     fill
                                     className="object-cover opacity-70 group-hover:opacity-90 group-hover:scale-110 transition-all duration-700"
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/20 to-transparent" />
                                 {/* Shimmer sweep */}
                                 <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out bg-gradient-to-r from-transparent via-white/15 to-transparent skew-x-12 pointer-events-none" />
-                                <div className="absolute top-3 right-3 px-2.5 py-1 bg-slate-600/90 text-white text-[10px] font-bold uppercase tracking-wider rounded-full shadow-lg">
-                                    Concluded
+                                <div className="absolute top-3 right-3 px-2.5 py-1 bg-amber-500/95 text-slate-950 text-[10px] font-bold uppercase tracking-wider rounded-full shadow-lg">
+                                    Upcoming
                                 </div>
                                 <div className="absolute bottom-0 left-0 right-0 p-4 lg:p-5">
                                     <div className="flex items-center gap-2 mb-2">
                                         <Calendar className="w-3 h-3 lg:w-3.5 lg:h-3.5 text-amber-400" />
-                                        <span className="text-amber-400 font-semibold text-xs uppercase tracking-widest">Dec 8, 2026</span>
+                                        <span className="text-amber-400 font-semibold text-xs uppercase tracking-widest">July 2027</span>
                                     </div>
-                                    <h3 className="text-white font-serif text-lg lg:text-xl font-bold">Mumbai</h3>
+                                    <h3 className="text-white font-serif text-lg lg:text-xl font-bold">Delhi</h3>
                                     <div className="flex items-center gap-1.5 text-slate-300 text-[10px] lg:text-xs mt-0.5">
                                         <MapPin className="w-3 h-3" />
-                                        <span>Radisson Blu Mumbai International Airport</span>
+                                        <span>New Delhi, India</span>
                                     </div>
                                 </div>
                             </Link>
                         </motion.div>
 
-                        {/* Card 2: Malaysia — upcoming, mirrors Mumbai on the right */}
+                        {/* Card 2: Malaysia — upcoming, mirrors Delhi on the right */}
                         <motion.div
                             className="absolute top-[15%] right-[5%] lg:right-[10%]"
                             style={{ zIndex: 35 }}
