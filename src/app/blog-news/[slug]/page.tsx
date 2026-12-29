@@ -206,6 +206,8 @@ export default async function BlogPostPage({
     const { slug } = await params;
     const post = await getPost(slug);
 
+    // Posts live in the paused main database: a temporary error, not a 404, keeps them in Google.
+    if (!post && process.env.TEMP_DATABASE_URL) throw new Error("Blog temporarily unavailable");
     if (!post) notFound();
 
     const [author, relatedPosts] = await Promise.all([

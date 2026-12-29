@@ -4,7 +4,8 @@ import { google } from "googleapis";
 import path from "path";
 import fs from "fs";
 
-const SHEET_NAME = "Interest Form (Website)";
+// The sync clears its tab first, so the temporary database must never write to the real one.
+const SHEET_NAME = "Interest Form (Website)" + (process.env.TEMP_DATABASE_URL ? " (Temp)" : "");
 
 const HEADERS = [
     "First Name", "Last Name", "Email", "Phone", "Organisation",

@@ -89,15 +89,27 @@ export async function POST(req: NextRequest) {
     addSection("PAID REGISTRATIONS", paid);
     addSection("REGISTERED — PAYMENT PENDING", pending);
 
+    // The sync clears its tab first, so the temporary database must never write to the real one.
+    const sheetName = process.env.TEMP_DATABASE_URL ? "Delegates (Temp)" : "Sheet1";
+    if (process.env.TEMP_DATABASE_URL) {
+        const spreadsheet = await sheets.spreadsheets.get({ spreadsheetId });
+        if (!spreadsheet.data.sheets?.some(s => s.properties?.title === sheetName)) {
+            await sheets.spreadsheets.batchUpdate({
+                spreadsheetId,
+                requestBody: { requests: [{ addSheet: { properties: { title: sheetName } } }] },
+            });
+        }
+    }
+
     // Clear sheet then write
     await sheets.spreadsheets.values.clear({
         spreadsheetId,
-        range: "Sheet1",
+        range: sheetName,
     });
 
     await sheets.spreadsheets.values.update({
         spreadsheetId,
-        range: "Sheet1!A1",
+        range: `${sheetName}!A1`,
         valueInputOption: "RAW",
         requestBody: { values: rows },
     });

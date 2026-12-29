@@ -55,7 +55,8 @@ export async function POST(req: NextRequest) {
     rows.push(SHEET_HEADERS);
     all.forEach(r => rows.push(rowValues(r)));
 
-    const sheetName = "Agenda Downloads";
+    // The sync clears its tab first, so the temporary database must never write to the real one.
+    const sheetName = "Agenda Downloads" + (process.env.TEMP_DATABASE_URL ? " (Temp)" : "");
 
     // 2. Ensure sheet exists
     try {

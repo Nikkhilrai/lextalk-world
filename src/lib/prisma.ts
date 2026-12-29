@@ -9,7 +9,9 @@ const globalForPrisma = global as unknown as {
 
 // Create a function to instantiate the client to avoid connection issues in dev
 function createPrismaClient() {
-    const connectionString = process.env.DATABASE_URL;
+    // While the main Neon database is paused, production runs on a temporary one.
+    // To switch back: disconnect lextalk-temp-db in Vercel (removes TEMP_*) and redeploy.
+    const connectionString = process.env.TEMP_DATABASE_URL || process.env.DATABASE_URL;
     const pool = new Pool({ connectionString });
     const adapter = new PrismaPg(pool);
     return new PrismaClient({ adapter });
