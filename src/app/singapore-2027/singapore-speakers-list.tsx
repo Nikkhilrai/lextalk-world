@@ -262,6 +262,16 @@ He holds an LL.M. in International Business Law from Birmingham City University,
 
 An alumna of Gujarat National Law University, Akanksha began her career as a legal practitioner and dispute resolution professional handling commercial, regulatory, intellectual property, and cybercrime matters. This enforcement-first foundation shapes her approach to technology and data governance as a core risk and accountability discipline rather than a paper exercise. She is a licensed Certified Cyber Crime Investigator and Digital Evidence Analyst. Prior to Rainmaker, she founded LexQuest Foundation, a New Delhi-based law and public policy think tank, where she collaborated with Ministries, senior government officials, and NITI Aayog on legislative and governance frameworks.`,
     },
+    {
+        name: "Sanil Khatri",
+        title: "Partner, Wilson Sonsini Goodrich & Rosati",
+        image: "/Singapore-2027/Speaker-images/sanil-khatri.jpg",
+        bio: `Sanil Khatri is a partner in the Singapore office of Wilson Sonsini Goodrich & Rosati and a member of the firm's data, privacy, and cybersecurity practice. He advises multinational companies and high-growth start-ups on the legal issues where data, technology, and regulation intersect across Asia Pacific. His practice spans cross-border data governance and compliance, regulatory inquiries and investigations, cybersecurity and incident response, AI and emerging technology, and the data protection aspects of commercial transactions.
+
+Sanil designs and implements data protection programs that harmonise APAC requirements with global frameworks such as the GDPR and U.S. state laws, builds incident response playbooks, and manages cross-border data breaches from start to finish. He also counsels clients on generative AI products, AI governance, cloud adoption, and data centre operations, and handles technology outsourcing, SaaS and platform agreements, and regulatory and IP work on M&A and private equity transactions involving technology targets.
+
+Sanil is dual-qualified to practise in Australia and as a Singapore Registered Foreign Practitioner, and holds the Certified Information Privacy Professional/Asia (CIPP/A) designation. He has been recognised as a "Next Generation Partner" by Legal 500 Asia Pacific and a "Rising Star" by IP Stars.`,
+    },
 ];
 
 export default function SingaporeSpeakersList() {
