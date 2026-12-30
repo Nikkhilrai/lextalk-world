@@ -29,6 +29,16 @@ He currently serves as Partner at AMADI, a leading legal and corporate advisory 
 He is a member of the Chartered Institute for Securities & Investment (CISI) and a Certified CIPP/E of the IAPP, a law graduate and distinguished member of the ICSI, and Editor of Corporate Governance Magazine. His accolades include the Champion of Governance Award (Kenya), recognition among the 50 Best Legal Falcons, Best In-House Legal Team (Middle East), and the 50 Best Corporate Governance Professional and Global Achiever Awards. He is also a mental well-being advocate, organising stress-elimination courses under the Art of Living initiative across India, the UAE, and Africa, and leads community service and food distribution initiatives for underprivileged communities in Kenya and Nigeria.`,
     },
     {
+        name: "Sanil Khatri",
+        title: "Partner, Wilson Sonsini Goodrich & Rosati",
+        image: "/Singapore-2027/Speaker-images/sanil-khatri.jpg",
+        bio: `Sanil Khatri is a partner in the Singapore office of Wilson Sonsini Goodrich & Rosati and a member of the firm's data, privacy, and cybersecurity practice. He advises multinational companies and high-growth start-ups on the legal issues where data, technology, and regulation intersect across Asia Pacific. His practice spans cross-border data governance and compliance, regulatory inquiries and investigations, cybersecurity and incident response, AI and emerging technology, and the data protection aspects of commercial transactions.
+
+Sanil designs and implements data protection programs that harmonise APAC requirements with global frameworks such as the GDPR and U.S. state laws, builds incident response playbooks, and manages cross-border data breaches from start to finish. He also counsels clients on generative AI products, AI governance, cloud adoption, and data centre operations, and handles technology outsourcing, SaaS and platform agreements, and regulatory and IP work on M&A and private equity transactions involving technology targets.
+
+Sanil is dual-qualified to practise in Australia and as a Singapore Registered Foreign Practitioner, and holds the Certified Information Privacy Professional/Asia (CIPP/A) designation. He has been recognised as a "Next Generation Partner" by Legal 500 Asia Pacific and a "Rising Star" by IP Stars.`,
+    },
+    {
         name: "Jishnu Nair",
         title: "Counsel, ASEAN Compliance Officer, IBM",
         image: `${IMG}/v1791365134/lextalk/singapore-speakers/jishnu-nair`,
@@ -261,16 +271,6 @@ He holds an LL.M. in International Business Law from Birmingham City University,
         bio: `Akanksha Arora is the Chief Product & Brand Officer at Rainmaker, where she oversees legal operations and leads the design of enterprise compliance, governance, and workplace culture solutions across India and international markets. She works closely with leadership teams across legal, technology, HR, and business functions to translate regulatory requirements, including data protection and privacy (DPDP and GDPR), governance, and ethics, into practical, accountable operational frameworks.
 
 An alumna of Gujarat National Law University, Akanksha began her career as a legal practitioner and dispute resolution professional handling commercial, regulatory, intellectual property, and cybercrime matters. This enforcement-first foundation shapes her approach to technology and data governance as a core risk and accountability discipline rather than a paper exercise. She is a licensed Certified Cyber Crime Investigator and Digital Evidence Analyst. Prior to Rainmaker, she founded LexQuest Foundation, a New Delhi-based law and public policy think tank, where she collaborated with Ministries, senior government officials, and NITI Aayog on legislative and governance frameworks.`,
-    },
-    {
-        name: "Sanil Khatri",
-        title: "Partner, Wilson Sonsini Goodrich & Rosati",
-        image: "/Singapore-2027/Speaker-images/sanil-khatri.jpg",
-        bio: `Sanil Khatri is a partner in the Singapore office of Wilson Sonsini Goodrich & Rosati and a member of the firm's data, privacy, and cybersecurity practice. He advises multinational companies and high-growth start-ups on the legal issues where data, technology, and regulation intersect across Asia Pacific. His practice spans cross-border data governance and compliance, regulatory inquiries and investigations, cybersecurity and incident response, AI and emerging technology, and the data protection aspects of commercial transactions.
-
-Sanil designs and implements data protection programs that harmonise APAC requirements with global frameworks such as the GDPR and U.S. state laws, builds incident response playbooks, and manages cross-border data breaches from start to finish. He also counsels clients on generative AI products, AI governance, cloud adoption, and data centre operations, and handles technology outsourcing, SaaS and platform agreements, and regulatory and IP work on M&A and private equity transactions involving technology targets.
-
-Sanil is dual-qualified to practise in Australia and as a Singapore Registered Foreign Practitioner, and holds the Certified Information Privacy Professional/Asia (CIPP/A) designation. He has been recognised as a "Next Generation Partner" by Legal 500 Asia Pacific and a "Rising Star" by IP Stars.`,
     },
 ];
 
