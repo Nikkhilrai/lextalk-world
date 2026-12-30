@@ -893,7 +893,7 @@ export default function Singapore2027Page() {
                             <div className="w-8 h-px bg-amber-500" />
                         </div>
                         <div className="flex justify-center">
-                            <div className="w-full max-w-sm bg-slate-50/50 rounded-2xl p-6 border border-slate-100 flex items-center justify-center hover:bg-white hover:shadow-lg transition-all duration-300">
+                            <a href="https://www.amadi.io/" target="_blank" rel="noopener noreferrer" className="w-full max-w-sm bg-slate-50/50 rounded-2xl p-6 border border-slate-100 flex items-center justify-center hover:bg-white hover:shadow-lg transition-all duration-300">
                                 <div className="relative w-full aspect-[2/1]">
                                     <Image
                                         src="/dubai-event/sponsors/Amadi.jpg"
@@ -902,7 +902,7 @@ export default function Singapore2027Page() {
                                         className="object-contain mix-blend-multiply brightness-[1.04]"
                                     />
                                 </div>
-                            </div>
+                            </a>
                         </div>
                     </motion.div>
                 </div>
@@ -923,7 +923,7 @@ export default function Singapore2027Page() {
                             <div className="w-8 h-px bg-amber-500" />
                         </div>
                         <div className="flex justify-center">
-                            <div className="w-full max-w-sm bg-slate-50/50 rounded-2xl p-6 border border-slate-100 flex items-center justify-center hover:bg-white hover:shadow-lg transition-all duration-300">
+                            <a href="https://www.wsgr.com/" target="_blank" rel="noopener noreferrer" className="w-full max-w-sm bg-slate-50/50 rounded-2xl p-6 border border-slate-100 flex items-center justify-center hover:bg-white hover:shadow-lg transition-all duration-300">
                                 <div className="relative w-full aspect-[2/1]">
                                     <Image
                                         src="/Singapore-2027/sponsors/wilson-sonsini.jpg"
@@ -932,7 +932,7 @@ export default function Singapore2027Page() {
                                         className="object-contain mix-blend-multiply"
                                     />
                                 </div>
-                            </div>
+                            </a>
                         </div>
                     </motion.div>
                 </div>
@@ -953,7 +953,7 @@ export default function Singapore2027Page() {
                             <div className="w-8 h-px bg-amber-500" />
                         </div>
                         <div className="flex justify-center">
-                            <div className="w-full max-w-sm bg-slate-50/50 rounded-2xl p-6 border border-slate-100 flex items-center justify-center hover:bg-white hover:shadow-lg transition-all duration-300">
+                            <a href="https://rainmaker.co.in/" target="_blank" rel="noopener noreferrer" className="w-full max-w-sm bg-slate-50/50 rounded-2xl p-6 border border-slate-100 flex items-center justify-center hover:bg-white hover:shadow-lg transition-all duration-300">
                                 <div className="relative w-full aspect-[2/1]">
                                     <Image
                                         src="/dubai-event/sponsors/rainmaker.png"
@@ -962,7 +962,7 @@ export default function Singapore2027Page() {
                                         className="object-contain"
                                     />
                                 </div>
-                            </div>
+                            </a>
                         </div>
                     </motion.div>
                 </div>
@@ -1013,7 +1013,7 @@ export default function Singapore2027Page() {
                             <div className="w-8 h-px bg-amber-500" />
                         </div>
                         <div className="flex justify-center">
-                            <div className="w-full max-w-sm bg-slate-50/50 rounded-2xl p-6 border border-slate-100 flex items-center justify-center hover:bg-white hover:shadow-lg transition-all duration-300">
+                            <a href="https://fairaigle.in/" target="_blank" rel="noopener noreferrer" className="w-full max-w-sm bg-slate-50/50 rounded-2xl p-6 border border-slate-100 flex items-center justify-center hover:bg-white hover:shadow-lg transition-all duration-300">
                                 <div className="relative w-full aspect-[2/1]">
                                     <Image
                                         src="/dubai-event/sponsors/fairaigle-legal-consultancy-llp.jpg"
@@ -1022,7 +1022,7 @@ export default function Singapore2027Page() {
                                         className="object-contain mix-blend-multiply"
                                     />
                                 </div>
-                            </div>
+                            </a>
                         </div>
                     </motion.div>
                 </div>
@@ -1043,7 +1043,7 @@ export default function Singapore2027Page() {
                             <div className="w-8 h-px bg-amber-500" />
                         </div>
                         <div className="flex justify-center">
-                            <div className="w-full max-w-sm bg-slate-50/50 rounded-2xl p-6 border border-slate-100 flex items-center justify-center hover:bg-white hover:shadow-lg transition-all duration-300">
+                            <a href="https://thepatent.news/" target="_blank" rel="noopener noreferrer" className="w-full max-w-sm bg-slate-50/50 rounded-2xl p-6 border border-slate-100 flex items-center justify-center hover:bg-white hover:shadow-lg transition-all duration-300">
                                 <div className="relative w-full aspect-[10/3]">
                                     <Image
                                         src="/mumbai-2026/sponsor/the-patent-invention-magazine.png"
@@ -1052,7 +1052,7 @@ export default function Singapore2027Page() {
                                         className="object-contain mix-blend-multiply"
                                     />
                                 </div>
-                            </div>
+                            </a>
                         </div>
                     </motion.div>
                 </div>

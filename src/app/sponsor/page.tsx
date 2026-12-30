@@ -551,36 +551,8 @@ export default function SponsorshipPage() {
                         <div className="w-20 h-1 bg-gradient-to-r from-transparent via-amber-500 to-transparent mx-auto rounded-full" />
                     </div>
 
-                    {/* Current events: Mumbai 2026 and Singapore 2027 */}
+                    {/* Current event: Singapore 2027 */}
                     {[
-                        {
-                            event: "Mumbai 2026",
-                            subtitle: "LexTalk World Mumbai, December 2026",
-                            href: "/mumbai-2026",
-                            tiers: [
-                                { label: "Supported By", wide: true, sponsors: [
-                                    { name: "Indian National Association of Legal Professionals", logo: "/mumbai-2026/sponsor/inalp-indian-national-association-of-legal-professionals.png", href: null },
-                                ] },
-                                { label: "Diamond Sponsors", sponsors: [
-                                    { name: "CaseDocker", logo: "/sponsor/sponsor-logos/diamond/CasedockerLogo.webp", href: "https://www.casedocker.com/landing/" },
-                                    { name: "LexCorp", logo: "/sponsor/sponsor-logos/diamond/lexcorp-logo.webp", href: "https://home.lexcorp.org.in/" },
-                                ] },
-                                { label: "Knowledge Partners", sponsors: [
-                                    { name: "Fairaigle Legal & Consultancy LLP", logo: "/dubai-event/sponsors/fairaigle-legal-consultancy-llp.jpg", href: null },
-                                    { name: "Prism Legal Associates", logo: "/mumbai-2026/sponsor/prism-legal-associates.jpg", href: null },
-                                ] },
-                                { label: "Official Media Sponsor", sponsors: [
-                                    { name: "The Patent Invention Magazine", logo: "/mumbai-2026/sponsor/the-patent-invention-magazine.png", href: null },
-                                ] },
-                                { label: "Exhibitors", sponsors: [
-                                    { name: "Melento", logo: "/dubai-event/sponsors/Melento.png", href: "https://melento.ai" },
-                                    { name: "LawQube", logo: "/bangalore-2026/Sponsor/lawqube-logo.png", href: null },
-                                ] },
-                                { label: "Wellness & Consciousness Partner", sponsors: [
-                                    { name: "MysticVerse Global", logo: "/images/footer/mysticverseglobal.png", href: "https://mysticverseglobal.com/" },
-                                ] },
-                            ],
-                        },
                         {
                             event: "Singapore 2027",
                             subtitle: "LexTalk World Singapore, 2027",
@@ -589,17 +561,20 @@ export default function SponsorshipPage() {
                                 { label: "Platinum Sponsor", sponsors: [
                                     { name: "Amadi", logo: "/sponsor/sponsor-logos/platinum/amadi-logo.webp", href: "https://www.amadi.io/" },
                                 ] },
+                                { label: "Diamond Sponsor", sponsors: [
+                                    { name: "Wilson Sonsini Goodrich & Rosati", logo: "/Singapore-2027/sponsors/wilson-sonsini.jpg", href: "https://www.wsgr.com/" },
+                                ] },
                                 { label: "Gold Sponsor", sponsors: [
                                     { name: "Rainmaker", logo: "/dubai-event/sponsors/rainmaker.png", href: "https://rainmaker.co.in/" },
                                 ] },
                                 { label: "Ecosystem Partner", sponsors: [
-                                    { name: "Fairaigle Legal & Consultancy LLP", logo: "/dubai-event/sponsors/fairaigle-legal-consultancy-llp.jpg", href: null },
+                                    { name: "Fairaigle Legal & Consultancy LLP", logo: "/dubai-event/sponsors/fairaigle-legal-consultancy-llp.jpg", href: "https://fairaigle.in/" },
                                 ] },
                                 { label: "Knowledge Partner", sponsors: [
                                     { name: "Prism Legal Associates", logo: "/mumbai-2026/sponsor/prism-legal-associates.jpg", href: null },
                                 ] },
                                 { label: "Official Media Sponsor", sponsors: [
-                                    { name: "The Patent Invention Magazine", logo: "/mumbai-2026/sponsor/the-patent-invention-magazine.png", href: null },
+                                    { name: "The Patent Invention Magazine", logo: "/mumbai-2026/sponsor/the-patent-invention-magazine.png", href: "https://thepatent.news/" },
                                 ] },
                             ],
                         },
@@ -621,7 +596,7 @@ export default function SponsorshipPage() {
                                         <p className="text-center text-xs md:text-sm font-bold text-slate-400 uppercase tracking-[0.2em] mb-6">{tier.label}</p>
                                         <div className="flex flex-wrap justify-center gap-8">
                                             {tier.sponsors.map((sponsor) => {
-                                                const cardClasses = `group relative w-full ${"wide" in tier && tier.wide ? "sm:w-[560px]" : "sm:w-[320px]"} h-40 bg-white rounded-2xl shadow-lg border-2 border-slate-100 hover:border-amber-200 p-6 flex items-center justify-center hover:-translate-y-2 transition-all duration-500`;
+                                                const cardClasses = "group relative w-full sm:w-[320px] h-40 bg-white rounded-2xl shadow-lg border-2 border-slate-100 hover:border-amber-200 p-6 flex items-center justify-center hover:-translate-y-2 transition-all duration-500";
                                                 const inner = (
                                                     <div className="relative w-full h-full">
                                                         <Image src={sponsor.logo} alt={`${sponsor.name} - ${tier.label}`} fill className="object-contain mix-blend-multiply brightness-[1.04]" />
@@ -639,6 +614,64 @@ export default function SponsorshipPage() {
                             </div>
                         </div>
                     ))}
+
+                    {/* Mumbai 2026 — Past Sponsors */}
+                    <div className="mb-24">
+                        <div className="flex flex-col items-center mb-10">
+                            <div className="transform hover:scale-105 transition-transform duration-500">
+                                <div className="relative px-8 py-2.5 bg-gradient-to-r from-amber-100 via-white to-amber-100 border-2 border-amber-200 rounded-full shadow-[0_10px_25px_-5px_rgba(245,158,11,0.12)]">
+                                    <h3 className="text-base md:text-lg font-serif font-bold text-slate-800 uppercase tracking-widest whitespace-nowrap">
+                                        Mumbai 2026 — Past Sponsors
+                                    </h3>
+                                </div>
+                            </div>
+                            <Link href="/mumbai-2026" className="text-sm text-slate-500 hover:text-amber-700 mt-3 font-medium transition-colors">LexTalk World Mumbai, December 2026</Link>
+                        </div>
+                        <div className="space-y-10 px-4">
+                            {[
+                                { tierLabel: "Supported By", wide: true, sponsors: [
+                                    { name: "Indian National Association of Legal Professionals", logo: "/mumbai-2026/sponsor/inalp-indian-national-association-of-legal-professionals.png", href: null },
+                                ] },
+                                { tierLabel: "Diamond Sponsors", sponsors: [
+                                    { name: "CaseDocker", logo: "/sponsor/sponsor-logos/diamond/CasedockerLogo.webp", href: "https://www.casedocker.com/landing/" },
+                                    { name: "LexCorp", logo: "/sponsor/sponsor-logos/diamond/lexcorp-logo.webp", href: "https://home.lexcorp.org.in/" },
+                                ] },
+                                { tierLabel: "Knowledge Partners", sponsors: [
+                                    { name: "Fairaigle Legal & Consultancy LLP", logo: "/dubai-event/sponsors/fairaigle-legal-consultancy-llp.jpg", href: "https://fairaigle.in/" },
+                                    { name: "Prism Legal Associates", logo: "/mumbai-2026/sponsor/prism-legal-associates.jpg", href: null },
+                                ] },
+                                { tierLabel: "Official Media Sponsor", sponsors: [
+                                    { name: "The Patent Invention Magazine", logo: "/mumbai-2026/sponsor/the-patent-invention-magazine.png", href: "https://thepatent.news/" },
+                                ] },
+                                { tierLabel: "Exhibitors", sponsors: [
+                                    { name: "Melento", logo: "/dubai-event/sponsors/Melento.png", href: "https://melento.ai" },
+                                    { name: "LawQube", logo: "/bangalore-2026/Sponsor/lawqube-logo.png", href: null },
+                                ] },
+                                { tierLabel: "Wellness & Consciousness Partner", sponsors: [
+                                    { name: "MysticVerse Global", logo: "/images/footer/mysticverseglobal.png", href: "https://mysticverseglobal.com/" },
+                                ] },
+                            ].map((tier) => (
+                                <div key={tier.tierLabel}>
+                                    <p className="text-center text-xs font-semibold text-slate-400 uppercase tracking-widest mb-4">{tier.tierLabel}</p>
+                                    <div className="flex flex-wrap justify-center gap-5">
+                                        {tier.sponsors.map((sponsor) => {
+                                            const cardClasses = `group relative ${"wide" in tier && tier.wide ? "w-full max-w-[380px]" : "w-[180px]"} h-[110px] bg-white rounded-xl shadow-md border border-slate-200/50 p-3 flex items-center justify-center hover:shadow-lg hover:border-amber-300/60 hover:-translate-y-1 transition-all duration-300`;
+                                            const inner = (
+                                                <div className="relative w-full h-full">
+                                                    <Image src={sponsor.logo} alt={sponsor.name} fill className="object-contain opacity-90 group-hover:opacity-100 transition-opacity" />
+                                                </div>
+                                            );
+                                            return sponsor.href ? (
+                                                <a key={sponsor.name} href={sponsor.href} target="_blank" rel="noopener noreferrer" className={cardClasses}>{inner}</a>
+                                            ) : (
+                                                <div key={sponsor.name} className={cardClasses}>{inner}</div>
+                                            );
+                                        })}
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
 
                     {/* Dubai 2026 — Past Sponsors */}
                     <div className="mb-24">
@@ -669,7 +702,7 @@ export default function SponsorshipPage() {
                                 ] },
                                 { tierLabel: "Knowledge Partners", sponsors: [
                                     { name: "BGK Law Associates", logo: "/dubai-event/sponsors/bgk-law-associates.jpg", href: null },
-                                    { name: "Fairaigle Legal & Consultancy LLP", logo: "/dubai-event/sponsors/fairaigle-legal-consultancy-llp.jpg", href: null },
+                                    { name: "Fairaigle Legal & Consultancy LLP", logo: "/dubai-event/sponsors/fairaigle-legal-consultancy-llp.jpg", href: "https://fairaigle.in/" },
                                 ] },
                             ].map((tier) => (
                                 <div key={tier.tierLabel}>
