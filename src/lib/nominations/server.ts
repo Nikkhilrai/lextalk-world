@@ -61,7 +61,7 @@ export async function nominationFee(currency: "USD" | "INR", ev: NominationEvent
 /* ------------------------------------------------------------------ */
 
 const FROM = "LexTalk World <noreply@lextalkworld.in>";
-export const NOMINATION_TEAM = ["nikhil@mantranexvista.com", "abhishek.gourav@mantranexvista.com", "nitesh@mantranexvista.com"];
+export const NOMINATION_TEAM = ["nikhil@mantranexvista.com", "abhishek.gourav@mantranexvista.com", "nitesh@mantranexvista.com", "kriti@mantranexvista.com"];
 
 function esc(s: string): string {
     return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

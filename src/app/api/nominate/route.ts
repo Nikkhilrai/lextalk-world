@@ -172,7 +172,7 @@ export async function POST(req: Request) {
                 // Also send notification to admin
                 const { error: adminError } = await resend.emails.send({
                     from: "LexTalk World <noreply@lextalkworld.in>",
-                    to: ["nikhil@mantranexvista.com", "abhishek@mantranexvista.com"],
+                    to: ["nikhil@mantranexvista.com", "abhishek@mantranexvista.com", "kriti@mantranexvista.com"],
                     subject: `🔔 New Nomination: ${nomineeName} - ${category}`,
                     html: `
                         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
